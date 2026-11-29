@@ -11,11 +11,16 @@ import de.niclasl.herobrines_world_api.structure.ArenaBox;
 import de.niclasl.herobrines_world_api.structure.BossArena;
 import de.niclasl.herobrines_world_api.structure.StructureAPI;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
@@ -68,8 +73,7 @@ public class ModEvents {
             map.markSyncDirty();
         }
 
-        if (level.dimension() == ModDimensions.UNDERWORLD
-                && !map.hasSpawnEntity303Temple) {
+        if (level.dimension() == ModDimensions.UNDERWORLD && !map.hasSpawnEntity303Temple) {
 
             int x = 1000;
             int z = 1000;
@@ -151,5 +155,19 @@ public class ModEvents {
                 new ArenaBox(20, 0, 45, 26, 20, 45),
                 new ArenaBox(22, 0, 46, 24, 20, 46)
         );
+    }
+
+    @SubscribeEvent
+    public static void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.SERVER_DATA) {
+            event.addPackFinders(
+                    Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "datapacks/experimental_pack"),
+                    PackType.SERVER_DATA,
+                    Component.literal("Experimental Pack"),
+                    PackSource.FEATURE,
+                    false,
+                    Pack.Position.TOP
+            );
+        }
     }
 }

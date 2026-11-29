@@ -69,6 +69,8 @@
   "commands.three_hearts.enabled": "Drei Herzen %s",
   "commands.three_hearts.query": "%s hat %s Herzen",
 
+  "dataPack.experimental.description": "Aktiviert das experimentelle System",
+
   "effect.herobrines_world.bad_herobrine_effect": "Böser Herobrine",
   "effect.herobrines_world.good_herobrine_effect": "Guter Herobrine",
 

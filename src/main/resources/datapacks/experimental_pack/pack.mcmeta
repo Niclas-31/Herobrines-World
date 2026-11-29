@@ -1,0 +1,14 @@
+{
+  "features": {
+    "enabled": [
+      "herobrines_world:experimental"
+    ]
+  },
+  "pack": {
+    "description": {
+      "translate": "dataPack.experimental.description"
+    },
+    "min_format": 107,
+    "max_format": [107, 1]
+  }
+}
