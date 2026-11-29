@@ -1,0 +1,28 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#portal"
+        },
+        "west": {
+          "texture": "#portal"
+        }
+      },
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "herobrines_world:block/herobrines_realm_portal",
+    "portal": "herobrines_world:block/herobrines_realm_portal"
+  }
+}
