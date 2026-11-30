@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=east,mode=and,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 270
+    },
+    "facing=east,mode=and,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 270
+    },
+    "facing=east,mode=not,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 270
+    },
+    "facing=east,mode=not,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 270
+    },
+    "facing=east,mode=or,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 270
+    },
+    "facing=east,mode=or,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 270
+    },
+    "facing=east,mode=xor,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 270
+    },
+    "facing=east,mode=xor,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 270
+    },
+    "facing=north,mode=and,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 180
+    },
+    "facing=north,mode=and,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 180
+    },
+    "facing=north,mode=not,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 180
+    },
+    "facing=north,mode=not,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 180
+    },
+    "facing=north,mode=or,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 180
+    },
+    "facing=north,mode=or,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 180
+    },
+    "facing=north,mode=xor,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 180
+    },
+    "facing=north,mode=xor,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 180
+    },
+    "facing=south,mode=and,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block"
+    },
+    "facing=south,mode=and,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on"
+    },
+    "facing=south,mode=not,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block"
+    },
+    "facing=south,mode=not,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on"
+    },
+    "facing=south,mode=or,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block"
+    },
+    "facing=south,mode=or,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on"
+    },
+    "facing=south,mode=xor,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block"
+    },
+    "facing=south,mode=xor,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on"
+    },
+    "facing=west,mode=and,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 90
+    },
+    "facing=west,mode=and,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 90
+    },
+    "facing=west,mode=not,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 90
+    },
+    "facing=west,mode=not,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 90
+    },
+    "facing=west,mode=or,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 90
+    },
+    "facing=west,mode=or,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 90
+    },
+    "facing=west,mode=xor,powered=false": {
+      "model": "herobrines_world:block/logic_gate_block",
+      "y": 90
+    },
+    "facing=west,mode=xor,powered=true": {
+      "model": "herobrines_world:block/logic_gate_block_on",
+      "y": 90
+    }
+  }
+}

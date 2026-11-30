@@ -1,0 +1,283 @@
+{
+  "display": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -135,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "translation": [
+        0,
+        2.75,
+        0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "translation": [
+        0,
+        2.75,
+        0
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -90,
+        0,
+        0
+      ],
+      "scale": [
+        0.75,
+        0.5,
+        0.75
+      ],
+      "translation": [
+        0,
+        0,
+        -3
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        -135,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "on_shelf": {
+      "rotation": [
+        0,
+        -180,
+        0
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "translation": [
+        0,
+        2.5,
+        2.5
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ],
+      "translation": [
+        0,
+        2.5,
+        2.5
+      ]
+    }
+  },
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#slab"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#slab"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#slab"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#slab"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#slab"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        2,
+        7
+      ],
+      "to": [
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "north": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "south": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        },
+        "up": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#unlit",
+          "uv": [
+            7.0,
+            6.0,
+            9.0,
+            11.0
+          ]
+        }
+      },
+      "from": [
+        11,
+        2,
+        7
+      ],
+      "to": [
+        13,
+        7,
+        9
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "herobrines_world:block/logic_gate_block",
+    "slab": "minecraft:block/smooth_stone",
+    "top": "herobrines_world:block/logic_gate_block",
+    "unlit": "minecraft:block/redstone_torch_off"
+  }
+}
