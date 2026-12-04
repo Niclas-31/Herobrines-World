@@ -142,71 +142,8 @@ public class HerobrinesWorldAdvancements implements AdvancementSubProvider {
                 )
                 .save(consumer, "herobrines_world:herobrines_world/mine_herobrine_diamond");
 
-        AdvancementHolder storageController = Builder.advancement()
-                .parent(advancementHolder4)
-                .display(
-                        ModBlocks.STORAGE_CONTROLLER,
-                        Component.translatable("advancements.herobrines_world.storage_controller.title"),
-                        Component.translatable("advancements.herobrines_world.storage_controller.descr"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion(
-                        "storage_controller",
-                        InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.STORAGE_CONTROLLER)
-                )
-                .save(
-                        consumer,
-                        "herobrines_world:herobrines_world/storage_controller"
-                );
-
-        AdvancementHolder cardReader = Builder.advancement()
-                .parent(storageController)
-                .display(
-                        ModBlocks.CARD_READER,
-                        Component.translatable("advancements.herobrines_world.card_reader.title"),
-                        Component.translatable("advancements.herobrines_world.card_reader.descr"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion(
-                        "card_reader",
-                        InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.CARD_READER)
-                )
-                .save(
-                        consumer,
-                        "herobrines_world:herobrines_world/card_reader"
-                );
-
-        AdvancementHolder keyCard = Builder.advancement()
-                .parent(cardReader)
-                .display(
-                        ModItems.KEY_CARD,
-                        Component.translatable("advancements.herobrines_world.key_card.title"),
-                        Component.translatable("advancements.herobrines_world.key_card.descr"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion(
-                        "key_card",
-                        InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.KEY_CARD)
-                )
-                .save(
-                        consumer,
-                        "herobrines_world:herobrines_world/key_card"
-                );
-
         Builder.advancement()
-                .parent(keyCard)
+                .parent(advancementHolder4)
                 .display(
                         ModItems.WAYPOINT_COMPASS,
                         Component.translatable("advancements.herobrines_world.waypoint.title"),

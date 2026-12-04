@@ -29,14 +29,6 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register("battery_charger", () -> new BlockEntityType<>(
                     BatteryChargerBlockEntity::new, ModBlocks.BATTERY_CHARGER.get()));
 
-    public static final Supplier<BlockEntityType<StorageControllerBlockEntity>> STORAGE_CONTROLLER =
-            BLOCK_ENTITIES.register("storage_controller",  () -> new BlockEntityType<>(
-                    StorageControllerBlockEntity::new, ModBlocks.STORAGE_CONTROLLER.get()));
-
-    public static final Supplier<BlockEntityType<CardReaderBlockEntity>> CARD_READER =
-            BLOCK_ENTITIES.register("card_reader", () -> new BlockEntityType<>(
-                    CardReaderBlockEntity::new, ModBlocks.CARD_READER.get()));
-
     public static final Supplier<BlockEntityType<BossSpawnBlockEntity>> BOSS_SPAWNER =
             BLOCK_ENTITIES.register("boss_spawner", () -> new BlockEntityType<>(
                     BossSpawnBlockEntity::new, ModBlocks.BOSS_SPAWNER.get()));

@@ -16,7 +16,7 @@ public class BossImpl {
 
     public static void registerBosses(Identifier id, BossFactory factory) {
         if (HWRegistries.BOSSES.contains(id)) {
-            throw new IllegalStateException("Bosses with id " + id + " already exists");
+            throw new IllegalStateException("Boss with id " + id + " already exists");
         }
 
         HWRegistries.BOSSES.register(id, factory);

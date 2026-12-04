@@ -283,11 +283,6 @@ public class ModItems {
 			(properties) -> new Item(properties.rarity(Rarity.RARE))
 	);
 
-	public static final DeferredItem<Item> KEY_CARD = ITEMS.registerItem(
-			"key_card",
-			(properties) -> new KeyCard(properties.rarity(Rarity.EPIC).stacksTo(1))
-	);
-
 	public static final DeferredItem<Item> HEROBRINE_BOSS_FRAGMENT = ITEMS.registerItem(
 			"herobrine_boss_fragment",
 			(properties) -> new BossSpawnItem(properties.stacksTo(1), Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_boss"))

@@ -3,9 +3,8 @@ package de.niclasl.herobrines_world.common.registries;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
 import de.niclasl.herobrines_world.common.boss.entity.BossImpl;
 import de.niclasl.herobrines_world.common.boss.entity.HerobrineBoss;
+import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
 import de.niclasl.herobrines_world.common.leaderboard.RewardTypeImpl;
-import de.niclasl.herobrines_world.common.network.access.AccessModeImpl;
-import de.niclasl.herobrines_world.common.network.transfer.TransferModeImpl;
 import de.niclasl.herobrines_world.common.registries.blocks.ModBlocks;
 import de.niclasl.herobrines_world.common.registries.blocks.entities.ModBlockEntities;
 import de.niclasl.herobrines_world.common.registries.components.ModDataComponents;
@@ -30,9 +29,8 @@ public class ModRegistries {
 
     public static void register(IEventBus eventBus) {
         RewardTypeImpl.register();
-        TransferModeImpl.register();
-        AccessModeImpl.register();
         HWStructureTypes.register();
+        BossTypeImpl.register();
         BossImpl.register();
 
         HWRegistries.registerStructureAPI(new StructureManager());

@@ -44,9 +44,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.AUTO_FARMER.get()))
                 .add(ModBlocks.getRK(ModBlocks.BATTERY_CHARGER.get()))
                 .add(ModBlocks.getRK(ModBlocks.PLATINE_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_PLATIN_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.STORAGE_CONTROLLER.get()))
-                .add(ModBlocks.getRK(ModBlocks.CARD_READER.get()));
+                .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_PLATIN_ORE.get()));
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(ModBlocks.getRK(ModBlocks.ASH_BLOCK.get()));
@@ -74,9 +72,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.PLATINE_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_PLATIN_ORE.get()));
         tag(ModTags.Blocks.NEEDS_ASH_TOOLS);
-        tag(ModTags.Blocks.NEEDS_FIRE_TOOL)
-                .add(ModBlocks.getRK(ModBlocks.STORAGE_CONTROLLER.get()))
-                .add(ModBlocks.getRK(ModBlocks.CARD_READER.get()));
+        tag(ModTags.Blocks.NEEDS_FIRE_TOOL);
         tag(ModTags.Blocks.NEEDS_PLATIN_TOOL);
         tag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL);
 

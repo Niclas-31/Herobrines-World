@@ -97,9 +97,6 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModBlocks.BATTERY_CHARGER);
 											tabData.accept(ModItems.SMART_CHIP);
 											tabData.accept(ModItems.SMART_CHIP_CASE);
-											tabData.accept(ModBlocks.STORAGE_CONTROLLER);
-											tabData.accept(ModItems.KEY_CARD);
-											tabData.accept(ModBlocks.CARD_READER);
 										}).build());
 		CREATIVE_MODE_TAB.register("herobrine_tools_and_utilities",
 						() -> CreativeModeTab.builder()

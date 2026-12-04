@@ -13,7 +13,6 @@ import de.niclasl.herobrines_world.common.registries.items.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
@@ -96,8 +95,6 @@ public class ModModelProvider extends ModelProvider {
         generateLogicGate(blockModels);
         generateAutoFarmer(blockModels);
         generateBatteryCharger(blockModels);
-        generateStorageController(blockModels);
-        generateCardReader(blockModels);
         generateBossSpawner(blockModels);
 
         itemModels.generateFlatItem(ModItems.HEROBRINE_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
@@ -218,7 +215,6 @@ public class ModModelProvider extends ModelProvider {
         );
 
         itemModels.generateFlatItem(ModItems.PLATIN_INGOT.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.KEY_CARD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEROBRINE_BOSS_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ENTITY_303_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateSpear(ModItems.NATURE_SPEAR.get());
@@ -1100,48 +1096,6 @@ public class ModModelProvider extends ModelProvider {
                                 .select(Direction.WEST, true, BlockModelGenerators.plainVariant(batteryChargerOn).with(BlockModelGenerators.Y_ROT_90))
                         )
         );
-    }
-
-    private void generateStorageController(BlockModelGenerators blockModels) {
-        Block block = ModBlocks.STORAGE_CONTROLLER.get();
-        TextureMapping textureMapping = new TextureMapping()
-                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front"))
-                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_bottom"));
-        TextureMapping textureMapping1 = new TextureMapping()
-                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front_on"))
-                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side_on"))
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block, "_bottom"));
-        Identifier identifier = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(block, textureMapping, blockModels.modelOutput);
-        MultiVariant multiVariant = BlockModelGenerators.plainVariant(identifier);
-        MultiVariant multiVariant1 = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.createWithSuffix(block, "_on", textureMapping1, blockModels.modelOutput));
-        blockModels.blockStateOutput
-                .accept(
-                        MultiVariantGenerator.dispatch(block).with(BlockModelGenerators.createBooleanModelDispatch(StorageControllerBlock.POWERED, multiVariant1, multiVariant)).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT)
-                );
-    }
-
-    private void generateCardReader(BlockModelGenerators blockModels) {
-        Block block = ModBlocks.CARD_READER.get();
-        TextureMapping textureMapping = new TextureMapping()
-                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front"))
-                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block));
-        TextureMapping textureMapping1 = new TextureMapping()
-                .put(TextureSlot.FRONT, TextureMapping.getBlockTexture(block, "_front_on"))
-                .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block))
-                .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block));
-        Identifier identifier = ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.create(block, textureMapping, blockModels.modelOutput);
-        MultiVariant multivariant = BlockModelGenerators.plainVariant(identifier);
-        MultiVariant multivariant1 = BlockModelGenerators.plainVariant(ModelTemplates.CUBE_ORIENTABLE_TOP_BOTTOM.createWithSuffix(block, "_on", textureMapping1, blockModels.modelOutput));
-        blockModels.blockStateOutput
-                .accept(
-                        MultiVariantGenerator.dispatch(block).with(BlockModelGenerators.createBooleanModelDispatch(CardReaderBlock.POWERED, multivariant1, multivariant)).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING_ALT)
-                );
     }
 
     private void generateBossSpawner(BlockModelGenerators blockModels) {

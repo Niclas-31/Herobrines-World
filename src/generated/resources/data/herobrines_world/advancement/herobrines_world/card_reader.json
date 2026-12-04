@@ -1,5 +1,5 @@
 {
-  "parent": "herobrines_world:herobrines_world/storage_controller",
+  "parent": "herobrines_world:herobrines_world/magma_tools",
   "criteria": {
     "card_reader": {
       "conditions": {

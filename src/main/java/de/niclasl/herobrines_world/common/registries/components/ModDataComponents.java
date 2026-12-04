@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -14,7 +15,7 @@ import java.util.UUID;
 import java.util.function.UnaryOperator;
 
 public class ModDataComponents {
-    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES =
+    public static final DeferredRegister.DataComponents DATA_COMPONENT_TYPES =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, HerobrinesWorld.MOD_ID);
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> ENERGY = register(
@@ -25,10 +26,6 @@ public class ModDataComponents {
             "transfer",
             builder -> builder.persistent(SmartChipData.Transfer.CODEC));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SmartChipData.Access>> ACCESS = register(
-            "access",
-            builder -> builder.persistent(SmartChipData.Access.CODEC));
-
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RelicData>> RELIC_DATA = register(
             "relic_data",
             builder -> builder.persistent(RelicData.CODEC));
@@ -38,16 +35,12 @@ public class ModDataComponents {
             builder -> builder.persistent(Codec.STRING));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<SavedWaypoint>>> WAYPOINTS = register(
-            "waypoint",
+            "waypoints",
             builder -> builder.persistent(Codec.list(SavedWaypoint.CODEC)));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> SELECTED_WAYPOINT = register(
             "selected_waypoint",
             builder -> builder.persistent(UUIDUtil.CODEC));
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<KeyCardData>> KEY_CARD_DATA = register(
-            "key_card_data",
-            builder -> builder.persistent(KeyCardData.CODEC));
 
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name,
                                                                                            UnaryOperator<DataComponentType.Builder<T>> builderOperator) {

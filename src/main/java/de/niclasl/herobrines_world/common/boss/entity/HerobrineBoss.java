@@ -3,6 +3,7 @@ package de.niclasl.herobrines_world.common.boss.entity;
 import de.niclasl.herobrines_world.common.boss.BossFightManager;
 import de.niclasl.herobrines_world.common.boss.BossManager;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
+import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
 import de.niclasl.herobrines_world.common.registries.components.ModDataComponents;
 import de.niclasl.herobrines_world.common.registries.components.RelicData;
 import de.niclasl.herobrines_world.common.registries.entities.ModEntities;
@@ -232,7 +233,7 @@ public class HerobrineBoss extends Boss {
 
 	@Override
 	public BossType getBossType() {
-		return BossType.HEROBRINE_BOSS;
+		return BossTypeImpl.HEROBRINE_BOSS;
 	}
 
 	@Override
@@ -304,7 +305,7 @@ public class HerobrineBoss extends Boss {
 		}
 
 		if (getHealth() - amount <= 0) {
-			if (phase != BossPhase.PHASE_4) {
+			if (phase != BossPhase.PHASE_3) {
 				nextPhase();
 				return false;
 			}
@@ -322,8 +323,7 @@ public class HerobrineBoss extends Boss {
 		switch (phase) {
 			case PHASE_1 -> phase = BossPhase.PHASE_2;
 			case PHASE_2 -> phase = BossPhase.PHASE_3;
-			case PHASE_3 -> phase = BossPhase.PHASE_4;
-			case PHASE_4 -> {
+			case PHASE_3 -> {
                 return;
             }
 		}
@@ -341,7 +341,6 @@ public class HerobrineBoss extends Boss {
             case PHASE_1 -> setPhaseAttributes(6.0, 0.3, 0.3);
             case PHASE_2 -> setPhaseAttributes(10.0, 0.4, 0.5);
             case PHASE_3 -> setPhaseAttributes(14.0, 0.5, 0.6);
-            case PHASE_4 -> setPhaseAttributes(18.0, 0.6, 0.7);
         }
     }
 
@@ -361,7 +360,7 @@ public class HerobrineBoss extends Boss {
 				&& minionMode
 				&& minions.isEmpty()
 		) {
-			List<EntityType<?>> entities = List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON);
+			List<EntityType<?>> entities = List.of(EntityTypes.ZOMBIE);
 
 			AbilityImpl.SUMMON.execute(bossContext, 2, entities);
 		}
@@ -370,14 +369,7 @@ public class HerobrineBoss extends Boss {
 			AbilityImpl.FIREBALL.execute(bossContext, 3);
 		}
 
-		if (phase == BossPhase.PHASE_4) {
-			AbilityImpl.TELEPORT.execute(bossContext, 10);
-		}
-
-		if (phase == BossPhase.PHASE_2
-						|| phase == BossPhase.PHASE_3
-						|| phase == BossPhase.PHASE_4) {
-
+		if (phase == BossPhase.PHASE_2 || phase == BossPhase.PHASE_3) {
 			AbilityImpl.HEALING.execute(bossContext, 10);
 		}
 	}

@@ -4,7 +4,6 @@ import com.mojang.logging.LogUtils;
 import de.niclasl.herobrines_world.common.leaderboard.LeaderboardApiImpl;
 import de.niclasl.herobrines_world.common.network.ModMessage;
 import de.niclasl.herobrines_world.common.registries.ModRegistries;
-import de.niclasl.herobrines_world.common.registries.ModResolverRegistries;
 import de.niclasl.herobrines_world.config.Config;
 import de.niclasl.herobrines_world_api.leaderboard.LeaderboardAPIHolder;
 import net.neoforged.bus.api.IEventBus;
@@ -23,8 +22,6 @@ public class HerobrinesWorld {
 		modEventBus.addListener(ModMessage::register);
 
 		LeaderboardAPIHolder.init(new LeaderboardApiImpl());
-
-		ModResolverRegistries.register();
 
 		ModRegistries.register(modEventBus);
 

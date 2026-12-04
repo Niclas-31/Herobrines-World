@@ -1,15 +1,11 @@
 package de.niclasl.herobrines_world.common.registries.blocks.entities;
 
-import de.niclasl.herobrines_world.common.network.transfer.ItemTransferSystem;
-import de.niclasl.herobrines_world.common.network.transfer.wrapper.AutoFarmerWrapper;
 import de.niclasl.herobrines_world.common.registries.blocks.custom.AutoFarmerBlock;
 import de.niclasl.herobrines_world.common.registries.blocks.properties.FarmerMode;
 import de.niclasl.herobrines_world.common.registries.components.ModDataComponents;
 import de.niclasl.herobrines_world.common.registries.components.SmartChipData;
 import de.niclasl.herobrines_world.common.registries.items.custom.BatteryItem;
 import de.niclasl.herobrines_world.common.registries.menus.AutoFarmerMenu;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
-import de.niclasl.herobrines_world_api.transfer.wrapper.InventoryWrapper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -25,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -41,7 +36,6 @@ import java.util.List;
 
 public class AutoFarmerBlockEntity extends BlockEntity implements Container, MenuProvider {
     private NonNullList<ItemStack> items = NonNullList.withSize(29, ItemStack.EMPTY);
-    private int cleanupTimer = 0;
     private int ticks = 0;
 
     public AutoFarmerBlockEntity(BlockPos pos, BlockState state) {
@@ -133,7 +127,7 @@ public class AutoFarmerBlockEntity extends BlockEntity implements Container, Men
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, AutoFarmerBlockEntity be) {
-        if (!(level instanceof ServerLevel serverLevel)) return;
+        if (!(level instanceof ServerLevel)) return;
 
         ItemStack chipStack = be.items.get(28);
         SmartChipData.Transfer chip = chipStack.getOrDefault(ModDataComponents.TRANSFER, SmartChipData.Transfer.DEFAULT);
@@ -185,50 +179,6 @@ public class AutoFarmerBlockEntity extends BlockEntity implements Container, Men
             be.useEnergyOfBattery();
             be.ticks = 0;
         }
-
-        be.cleanupTimer++;
-
-        if (be.cleanupTimer >= workDelay) {
-            be.transferAndFilter(serverLevel, chip);
-            be.cleanupTimer = 0;
-        }
-    }
-
-    private void transferAndFilter(ServerLevel level, SmartChipData.Transfer chip) {
-        InventoryWrapper source = new AutoFarmerWrapper(this.items);
-
-        ServerLevel targetLevel = level.getServer().getLevel(chip.dim());
-
-        if (targetLevel == null) {
-            return;
-        }
-
-        InventoryWrapper target = HWRegistries.RESOLVERS.resolve(InventoryWrapper.class, targetLevel, chip.pos());
-
-        applyBufferRules(chip.voidTrash());
-
-        ItemTransferSystem.tick(source, target, chip.mode(), 27, chip.keepAmount());
-    }
-
-    private void applyBufferRules(boolean voidTrash) {
-        for (int i = 0; i < 27; i++) {
-
-            ItemStack stack = items.get(i);
-            if (stack.isEmpty()) continue;
-
-            if (voidTrash && isTrash(stack)) {
-                items.set(i, ItemStack.EMPTY);
-            }
-        }
-
-        setChanged();
-    }
-
-    private boolean isTrash(ItemStack stack) {
-        return stack.is(Items.POISONOUS_POTATO)
-                || stack.is(Items.ROTTEN_FLESH)
-                || stack.is(Items.DIRT)
-                || stack.is(Items.COBBLESTONE);
     }
 
     private void useEnergyOfBattery() {

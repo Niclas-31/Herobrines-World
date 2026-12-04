@@ -2,9 +2,6 @@ package de.niclasl.herobrines_world.client.screen;
 
 import de.niclasl.herobrines_world.common.network.message.SyncChipPacket;
 import de.niclasl.herobrines_world.common.registries.menus.SmartChipMenu;
-import de.niclasl.herobrines_world_api.access.AccessMode;
-import de.niclasl.herobrines_world_api.transfer.TransferMode;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,42 +10,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.UUID;
 
 public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
 
-    private enum Tab {
-        TRANSFER,
-        ACCESS
-    }
-
-    private Tab currentTab = Tab.TRANSFER;
-
-    private TransferMode transferMode;
     private int range;
     private int speed;
     private int keepAmount;
-    private boolean voidTrash;
 
-    private AccessMode accessMode;
-    private UUID owner;
-    private int level;
-
-    private Button modeButton;
     private EditBox rangeBox;
     private EditBox speedBox;
     private EditBox keepAmountBox;
-    private Button voidTrashButton;
-
-    private Button accessButton;
-    private EditBox tierBox;
-    private EditBox ownerBox;
 
     public SmartChipScreen(SmartChipMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -59,143 +31,43 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
         super.init();
 
         loadData();
-        rebuildTab();
+
+        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(rangeBox, -1, 16))
+                .bounds(this.leftPos + 10, row(0), 20, 20).build());
+        rangeBox = new EditBox(this.font, this.leftPos + 35, row(0), 80, 20, Component.literal("Range"));
+        rangeBox.setValue(String.valueOf(range));
+        addNumberLimiter(rangeBox, 4, 16);
+        addRenderableWidget(rangeBox);
+        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(rangeBox, 1, 16))
+                .bounds(this.leftPos + 120, row(0), 20, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(speedBox, -1, 2))
+                .bounds(this.leftPos + 10, row(1), 20, 20).build());
+        speedBox = new EditBox(this.font, this.leftPos + 35, row(1), 80, 20, Component.literal("Speed"));
+        speedBox.setValue(String.valueOf(speed));
+        addNumberLimiter(speedBox, 0, 2);
+        addRenderableWidget(speedBox);
+        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(speedBox, 1, 2))
+                .bounds(this.leftPos + 120, row(1), 20, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(keepAmountBox, -1, 64))
+                .bounds(this.leftPos + 10, row(2), 20, 20).build());
+        keepAmountBox = new EditBox(this.font, this.leftPos + 35, row(2), 80, 20, Component.literal("KeepAmount"));
+        keepAmountBox.setValue(String.valueOf(keepAmount));
+        addNumberLimiter(keepAmountBox, 1, 64);
+        addRenderableWidget(keepAmountBox);
+        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(keepAmountBox, 1, 64))
+                .bounds(this.leftPos + 120, row(2), 20, 20).build());
+
+        buildSaveButton(row(5));
     }
 
     private void loadData() {
         var transfer = menu.getTransferData();
 
-        transferMode = transfer.mode();
-
         speed = transfer.speed();
         range = transfer.range();
         keepAmount = transfer.keepAmount();
-
-        voidTrash = transfer.voidTrash();
-
-        var access = menu.getAccessData();
-
-        accessMode = access.mode();
-
-        owner = access.owner();
-        level = access.level();
-    }
-
-    private void rebuildTab() {
-        clearWidgets();
-
-        int half = this.imageWidth / 2;
-
-        addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.transfer"),
-                _ -> {
-                    saveCurrentInputs();
-                    currentTab = Tab.TRANSFER;
-                    rebuildTab();
-                }
-        ).bounds(this.leftPos, this.topPos, half, 20).build());
-
-        addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.access"),
-                _ -> {
-                    saveCurrentInputs();
-                    currentTab = Tab.ACCESS;
-                    rebuildTab();
-                }
-        ).bounds(this.leftPos + half, this.topPos, half, 20).build());
-
-        switch (currentTab) {
-            case TRANSFER -> buildTransferTab();
-            case ACCESS -> buildAccessTab();
-        }
-    }
-
-    private void buildTransferTab() {
-        modeButton = addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.transfer_mode",
-                        Component.translatable(
-                                "gui.herobrines_world.smart_chip.transfer_mode." + transferMode.id().getPath())),
-                _ -> {
-                    transferMode = nextMode(transferMode);
-                    updateTransferButtons();
-                }
-        ).bounds(this.leftPos + 10, row(0), 160, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(rangeBox, -1, 16))
-                .bounds(this.leftPos + 10, row(1), 20, 20).build());
-        rangeBox = new EditBox(this.font, this.leftPos + 35, row(1), 80, 20, Component.literal("Range"));
-        rangeBox.setValue(String.valueOf(range));
-        addNumberLimiter(rangeBox, 4, 16);
-        addRenderableWidget(rangeBox);
-        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(rangeBox, 1, 16))
-                .bounds(this.leftPos + 120, row(1), 20, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(speedBox, -1, 2))
-                .bounds(this.leftPos + 10, row(2), 20, 20).build());
-        speedBox = new EditBox(this.font, this.leftPos + 35, row(2), 80, 20, Component.literal("Speed"));
-        speedBox.setValue(String.valueOf(speed));
-        addNumberLimiter(speedBox, 0, 2);
-        addRenderableWidget(speedBox);
-        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(speedBox, 1, 2))
-                .bounds(this.leftPos + 120, row(2), 20, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(keepAmountBox, -1, 64))
-                .bounds(this.leftPos + 10, row(3), 20, 20).build());
-        keepAmountBox = new EditBox(this.font, this.leftPos + 35, row(3), 80, 20, Component.literal("KeepAmount"));
-        keepAmountBox.setValue(String.valueOf(keepAmount));
-        addNumberLimiter(keepAmountBox, 1, 64);
-        addRenderableWidget(keepAmountBox);
-        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(keepAmountBox, 1, 64))
-                .bounds(this.leftPos + 120, row(3), 20, 20).build());
-
-        voidTrashButton = addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.transfer.void_trash",
-                        voidTrash),
-                _ -> {
-                    voidTrash = !voidTrash;
-                    updateTransferButtons();
-                }
-        ).bounds(this.leftPos + 10, row(4), 160, 20).build());
-
-        buildSaveButton(row(5));
-    }
-
-    private void buildAccessTab() {
-        accessButton = addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.access_mode",
-                        Component.translatable(
-                                "gui.herobrines_world.smart_chip.access_mode." + accessMode.id().getPath()
-                        )),
-                _ -> {
-                    accessMode = nextAccess(accessMode);
-                    updateAccessButtons();
-                }
-        ).bounds(this.leftPos + 10, row(0), 160, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(tierBox, -1, 10))
-                .bounds(this.leftPos + 10, row(1), 20, 20).build());
-        tierBox = new EditBox(this.font, this.leftPos + 35, row(1), 80, 20, Component.literal("Tier"));
-        tierBox.setValue(String.valueOf(level));
-        addNumberLimiter(tierBox, 0, 10);
-        addRenderableWidget(tierBox);
-        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(tierBox, 1, 10))
-                .bounds(this.leftPos + 120, row(1), 20, 20).build());
-
-        ownerBox = new EditBox(this.font, this.leftPos + 10, row(2), 120, 20, Component.literal("Owner UUID"));
-        ownerBox.setMaxLength(36);
-        ownerBox.setValue(owner == null ? "" : owner.toString());
-        addRenderableWidget(ownerBox);
-        addRenderableWidget(Button.builder(
-                Component.translatable("gui.herobrines_world.smart_chip.me"),
-                _ -> {
-                    if (minecraft.player != null) {
-                        owner = minecraft.player.getUUID();
-                        ownerBox.setValue(owner.toString());
-                    }
-                }
-        ).bounds(this.leftPos + 135, row(2), 40, 20).build());
-
-        buildSaveButton(row(3));
     }
 
     private void buildSaveButton(int row) {
@@ -204,10 +76,17 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
     }
 
     private void saveAll() {
-        switch (currentTab) {
-            case TRANSFER -> saveTransfer();
-            case ACCESS -> saveAccess();
-        }
+        int range = parseBox(rangeBox);
+        int speed = parseBox(speedBox);
+        int keepAmount = parseBox(keepAmountBox);
+
+        ClientPacketDistributor.sendToServer(
+                new SyncChipPacket(
+                        range,
+                        speed,
+                        keepAmount
+                )
+        );
     }
 
     public void addNumberLimiter(@NotNull EditBox box, int min, int max) {
@@ -264,14 +143,6 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
         }
     }
 
-    private @Nullable UUID parseBoxOwner(@NotNull EditBox box) {
-        try {
-            return UUID.fromString(box.getValue());
-        } catch (IllegalArgumentException e) {
-            return null;
-        }
-    }
-
     private void adjustBox(@NotNull EditBox box, int delta, int max) {
         try {
             int value = Integer.parseInt(box.getValue());
@@ -282,117 +153,6 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
         } catch (NumberFormatException e) {
             box.setValue("0");
         }
-    }
-
-    private void saveCurrentInputs() {
-        if (ownerBox != null) {
-            owner = parseBoxOwner(ownerBox);
-        }
-
-        if (tierBox != null) {
-            level = parseBox(tierBox);
-        }
-
-        if (rangeBox != null) {
-            range = parseBox(rangeBox);
-        }
-
-        if (speedBox != null) {
-            speed = parseBox(speedBox);
-        }
-
-        if (keepAmountBox != null) {
-            keepAmount = parseBox(keepAmountBox);
-        }
-    }
-
-    private void updateTransferButtons() {
-        if (modeButton != null) {
-            modeButton.setMessage(Component.translatable(
-                    "gui.herobrines_world.smart_chip.transfer_mode",
-                    Component.translatable(
-                            "gui.herobrines_world.smart_chip.transfer_mode." + transferMode.id().getPath()
-                    )));
-        }
-
-        if (voidTrashButton != null) {
-            voidTrashButton.setMessage(Component.translatable("gui.herobrines_world.smart_chip.transfer.void_trash", voidTrash));
-        }
-    }
-
-    private void updateAccessButtons() {
-        accessButton.setMessage(Component.translatable(
-                "gui.herobrines_world.smart_chip.access_mode",
-                Component.translatable(
-                        "gui.herobrines_world.smart_chip.access_mode." + accessMode.id().getPath()
-                )));
-    }
-
-    private void saveTransfer() {
-        int range = parseBox(rangeBox);
-        int speed = parseBox(speedBox);
-        int keepAmount = parseBox(keepAmountBox);
-
-        ClientPacketDistributor.sendToServer(
-                new SyncChipPacket(
-                        transferMode,
-                        range,
-                        speed,
-                        accessMode,
-                        level,
-                        owner,
-                        keepAmount,
-                        voidTrash
-                )
-        );
-    }
-
-    private void saveAccess() {
-        int level = parseBox(tierBox);
-        UUID owner = parseBoxOwner(ownerBox);
-
-        ClientPacketDistributor.sendToServer(
-                new SyncChipPacket(
-                        transferMode,
-                        range,
-                        speed,
-                        accessMode,
-                        level,
-                        owner,
-                        keepAmount,
-                        voidTrash
-                )
-        );
-    }
-
-    private TransferMode nextMode(TransferMode current) {
-        List<TransferMode> modes =
-                new ArrayList<>(HWRegistries.TRANSFER_MODES.values());
-
-        modes.sort(Comparator.comparingInt(TransferMode::priority));
-
-        int index = modes.indexOf(current);
-
-        if (index == -1) {
-            return modes.getFirst();
-        }
-
-        return modes.get((index + 1) % modes.size());
-    }
-
-    private AccessMode nextAccess(AccessMode current) {
-        List<AccessMode> modes =
-                new ArrayList<>(HWRegistries.ACCESS_MODES.values());
-
-        modes.sort(Comparator.comparingInt(AccessMode::priority));
-
-        int index = modes.indexOf(current);
-
-        if (index == -1) {
-            return modes.getFirst();
-        }
-
-        return modes.get((index + 1) % modes.size());
     }
 
     private int row(int index) {

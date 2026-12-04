@@ -27,7 +27,7 @@
     "1.7.3": "Leaderboard has been updated, one Command removed"
   },
   "26.2": {
-    "2.0": "Boss Update"
+    "2.0.0": "Boss Update"
   },
   "promos": {
     "1.20.1-latest": "1.2",
@@ -38,7 +38,7 @@
     "1.21.10-recommended": "1.7",
     "1.21.11-latest": "1.7.3",
     "1.21.11-recommended": "1.7.3",
-    "26.2-latest": "2.0",
-    "26.2-recommended": "2.0"
+    "26.2-latest": "2.0.0",
+    "26.2-recommended": "2.0.0"
   }
 }

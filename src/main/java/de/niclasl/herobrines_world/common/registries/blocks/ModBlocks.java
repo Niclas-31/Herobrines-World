@@ -121,12 +121,6 @@ public class ModBlocks {
 	public static final DeferredBlock<Block> BATTERY_CHARGER = registerBlock("battery_charger",
 			(properties) -> new BatteryChargerBlock(properties.strength(20f).requiresCorrectToolForDrops()));
 
-	public static final DeferredBlock<Block> STORAGE_CONTROLLER = registerBlock("storage_controller",
-			(properties) -> new StorageControllerBlock(properties.strength(3f).requiresCorrectToolForDrops()));
-
-	public static final DeferredBlock<Block> CARD_READER = registerBlock("card_reader",
-			(properties) -> new CardReaderBlock(properties.strength(6f).requiresCorrectToolForDrops()));
-
 	public static final DeferredBlock<Block> BOSS_SPAWNER = registerBlock("boss_spawner",
 			(properties) -> new BossSpawnBlock(properties.strength(-1f, 3600000f).noLootTable()));
 
