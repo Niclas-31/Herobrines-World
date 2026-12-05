@@ -1,5 +1,5 @@
 {
-  "parent": "herobrines_world:herobrines_world/key_card",
+  "parent": "herobrines_world:herobrines_world/magma_tools",
   "criteria": {
     "waypoint": {
       "conditions": {
