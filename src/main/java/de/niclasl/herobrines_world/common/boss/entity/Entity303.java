@@ -3,6 +3,7 @@ package de.niclasl.herobrines_world.common.boss.entity;
 import de.niclasl.herobrines_world.common.boss.BossFightManager;
 import de.niclasl.herobrines_world.common.boss.BossManager;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
+import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
 import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
 import de.niclasl.herobrines_world_api.boss.*;
@@ -136,7 +137,6 @@ public class Entity303 extends Boss {
 
         output.putInt("abilityCooldown", bossContext.getAbilityCooldown());
         output.putInt("minionCooldown", bossContext.getMinionCooldown());
-        output.putInt("teleportCooldown", bossContext.getTeleportCooldown());
         output.putInt("healCooldown", bossContext.getHealCooldown());
         output.putInt("healChargeTicks", bossContext.getHealChargeTicks());
         output.putBoolean("healing", bossContext.isHealing());
@@ -154,7 +154,6 @@ public class Entity303 extends Boss {
 
         bossContext.setAbilityCooldown(input.getIntOr("abilityCooldown", 0));
         bossContext.setMinionCooldown(input.getIntOr("minionCooldown", 0));
-        bossContext.setTeleportCooldown(input.getIntOr("teleportCooldown", 0));
         bossContext.setHealCooldown(input.getIntOr("healCooldown", 0));
         bossContext.setHealChargeTicks(input.getIntOr("healChargeTicks", 0));
         bossContext.setHealing(input.getBooleanOr("healing", false));
@@ -177,7 +176,7 @@ public class Entity303 extends Boss {
 
     @Override
     public BossType getBossType() {
-        return BossType.HEROBRINE_BOSS;
+        return BossTypeImpl.ENTITY_303;
     }
 
     @Override
@@ -243,7 +242,7 @@ public class Entity303 extends Boss {
         }
 
         if (getHealth() - amount <= 0) {
-            if (phase != BossPhase.PHASE_4) {
+            if (phase != BossPhase.PHASE_3) {
                 nextPhase();
                 return false;
             }
@@ -261,8 +260,7 @@ public class Entity303 extends Boss {
         switch (phase) {
             case PHASE_1 -> phase = BossPhase.PHASE_2;
             case PHASE_2 -> phase = BossPhase.PHASE_3;
-            case PHASE_3 -> phase = BossPhase.PHASE_4;
-            case PHASE_4 -> {
+            case PHASE_3 -> {
                 return;
             }
         }
@@ -280,7 +278,6 @@ public class Entity303 extends Boss {
             case PHASE_1 -> setPhaseAttributes(6.0, 0.3, 0.3);
             case PHASE_2 -> setPhaseAttributes(10.0, 0.4, 0.5);
             case PHASE_3 -> setPhaseAttributes(14.0, 0.5, 0.6);
-            case PHASE_4 -> setPhaseAttributes(18.0, 0.6, 0.7);
         }
     }
 
@@ -306,13 +303,7 @@ public class Entity303 extends Boss {
             AbilityImpl.FIREBALL.execute(bossContext, 3);
         }
 
-        if (phase == BossPhase.PHASE_4) {
-            AbilityImpl.TELEPORT.execute(bossContext, 10);
-        }
-
-        if (phase == BossPhase.PHASE_2
-                || phase == BossPhase.PHASE_3
-                || phase == BossPhase.PHASE_4) {
+        if (phase == BossPhase.PHASE_2 || phase == BossPhase.PHASE_3) {
 
             AbilityImpl.HEALING.execute(bossContext, 10);
         }
@@ -336,7 +327,7 @@ public class Entity303 extends Boss {
         if (source.getEntity() instanceof ServerPlayer player && !map.isEntity303Dead) {
             map.isEntity303Dead = true;
             map.markSyncDirty();
-            player.sendSystemMessage(Component.translatable("entity.herobrines_world.herobrine_boss.defeated"));
+            player.sendSystemMessage(Component.translatable("entity.herobrines_world.entity_303.defeated"));
         }
 
         NeoForge.EVENT_BUS.post(new BossDeathEvent(level, blockPosition(), this.getBossType(), this));

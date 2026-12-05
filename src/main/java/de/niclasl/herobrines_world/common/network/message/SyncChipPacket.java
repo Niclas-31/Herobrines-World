@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jspecify.annotations.NonNull;
 
-public record SyncChipPacket(int range, int speed, int keepAmount) implements CustomPacketPayload {
+public record SyncChipPacket(int range, int speed) implements CustomPacketPayload {
 
     public static final Type<SyncChipPacket> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "sync_chip"));
@@ -26,15 +26,12 @@ public record SyncChipPacket(int range, int speed, int keepAmount) implements Cu
     private static void encode(RegistryFriendlyByteBuf buf, SyncChipPacket msg) {
         buf.writeInt(msg.range());
         buf.writeInt(msg.speed());
-
-        buf.writeInt(msg.keepAmount());
     }
 
     private static SyncChipPacket decode(RegistryFriendlyByteBuf buf) {
         int range = buf.readInt();
         int speed = buf.readInt();
-        int keepAmount = buf.readInt();
-        return new SyncChipPacket(range, speed, keepAmount);
+        return new SyncChipPacket(range, speed);
     }
 
     @Override
@@ -50,15 +47,10 @@ public record SyncChipPacket(int range, int speed, int keepAmount) implements Cu
 
             if (!(stack.getItem() instanceof SmartChip)) return;
 
-            SmartChipData.Transfer oldTransfer = stack.getOrDefault(ModDataComponents.TRANSFER.get(), SmartChipData.Transfer.DEFAULT);
-
-            stack.set(ModDataComponents.TRANSFER.get(),
-                    new SmartChipData.Transfer(
+            stack.set(ModDataComponents.SMART_CHIP_DATA.get(),
+                    new SmartChipData(
                             msg.range(),
-                            oldTransfer.pos(),
-                            oldTransfer.dim(),
-                            msg.speed(),
-                            msg.keepAmount()
+                            msg.speed()
                     )
             );
         });

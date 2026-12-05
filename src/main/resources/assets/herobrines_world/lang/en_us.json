@@ -15,7 +15,6 @@
   "advancements.herobrines_world.upgrade_tools.title": "Upgrade Tools",
   "advancements.herobrines_world.waypoint.descr": "Craft a Waypoint Compass.",
   "advancements.herobrines_world.waypoint.title": "Waypoints!!!",
-
   "biome.herobrines_world.abyssal_wastes": "Abyssal Wastes",
   "biome.herobrines_world.ash_desert": "Ash Desert",
   "biome.herobrines_world.cursed_forest": "Cursed Forest",
@@ -23,7 +22,6 @@
   "biome.herobrines_world.frozen_forest": "Frozen Forest",
   "biome.herobrines_world.misty_chasms": "Misty Chasms",
   "biome.herobrines_world.void_depths": "Void Depths",
-
   "block.herobrines_world.abyssal_block": "Abyssal Block",
   "block.herobrines_world.ash_block": "Ash Block",
   "block.herobrines_world.ash_ore": "Ash Ore",
@@ -55,35 +53,30 @@
   "block.herobrines_world.lumberjack_table": "Lumberjack Table",
   "block.herobrines_world.platin_ore": "Platin Ore",
   "block.herobrines_world.signal": "Signal",
-
   "commands.souls.query.levels": "%s has %s soul levels",
   "commands.souls.query.points": "%s has %s soul points",
   "commands.three_hearts.enabled": "Three Hearts %s",
   "commands.three_hearts.query": "%s Hearts: %s",
-
   "dataPack.experimental.description": "Activates the experimental system",
-
   "effect.herobrines_world.bad_herobrine_effect": "Bad Herobrine",
   "effect.herobrines_world.good_herobrine_effect": "Good Herobrine",
-
   "enchantment.herobrines_world.heart_of_the_forest": "Heart Of The Forest",
   "enchantment.herobrines_world.herobrine": "Herobrine",
   "enchantment.herobrines_world.more_souls": "More Souls",
   "enchantment.herobrines_world.roots_of_the_earth": "Roots Of The Earth",
   "enchantment.herobrines_world.wilderness_acumen": "Wilderness Acumen",
-
   "entity.herobrines_world.bad_herobrine": "Bad Herobrine",
   "entity.herobrines_world.christmas_niclasl": "Christmas Niclasl",
   "entity.herobrines_world.entity_303": "Entity 303",
+  "entity.herobrines_world.entity_303.defeated": "You have defeated Entity 303!",
   "entity.herobrines_world.good_herobrine": "Good Herobrine",
   "entity.herobrines_world.herobrine_boss": "Herobrine Boss",
   "entity.herobrines_world.herobrine_boss.defeated": "You have defeated Herobrine!",
   "entity.herobrines_world.niclasl": "Niclasl",
-  "entity.herobrines_world.red_crystal": "Red Crystal",
-  "entity.herobrines_world.statue_entity_303": "Statue Entity 303",
   "entity.minecraft.villager.herobrines_world.lumberjack": "Lumberjack",
   "entity.villager.herobrines_world.lumberjack": "Lumberjack",
-
+  "gamerule.minecraft.three_hearts": "Three Hearts",
+  "gamerule.minecraft.three_hearts.disabled": "GameRule is disabled!",
   "gui.herobrines_world.delayer.button.save": "Save",
   "gui.herobrines_world.rewards.claim_all": "Claim All",
   "gui.herobrines_world.rewards.souls": "Souls",
@@ -107,11 +100,9 @@
   "gui.herobrines_world.waypoint.edit": "Edit",
   "gui.herobrines_world.waypoint.save": "Save",
   "gui.herobrines_world.waypoint.title": "Waypoints",
-
   "herobrines_world.configuration.section.herobrines.world.common.toml": "General",
   "herobrines_world.configuration.section.herobrines.world.common.toml.title": "General Settings",
   "herobrines_world.configuration.title": "Herobrines World Configuration",
-
   "item.herobrines_world.ash_ingot": "Ash Ingot",
   "item.herobrines_world.ash_pickaxe": "Ash Pickaxe",
   "item.herobrines_world.bad_herobrine_spawn_egg": "Bad Herobrine Spawn Egg",
@@ -185,7 +176,6 @@
   "item.herobrines_world.underworld": "Underworld",
   "item.herobrines_world.waypoint_compass": "Waypoint Compass",
   "item.herobrines_world.waypoint_compass.waypoint_saved": "Waypoint saved!",
-
   "item.minecraft.lingering_potion.effect.bad_herobrine_omen": "Lingering Potion of Bad Herobrine Omen",
   "item.minecraft.lingering_potion.effect.good_herobrine_omen": "Lingering Potion of Good Herobrine Omen",
   "item.minecraft.potion.effect.bad_herobrine_omen": "Potion of Bad Herobrine Omen",
@@ -194,7 +184,6 @@
   "item.minecraft.splash_potion.effect.good_herobrine_omen": "Splash Potion of Good Herobrine Omen",
   "item.minecraft.tipped_arrow.effect.bad_herobrine_omen": "Arrow of Bad Herobrine Omen",
   "item.minecraft.tipped_arrow.effect.good_herobrine_omen": "Arrow of Good Herobrine Omen",
-
   "itemGroup.herobrine_building_blocks": "Herobrine Building Blocks",
   "itemGroup.herobrine_colored_blocks": "Herobrine Colored Blocks",
   "itemGroup.herobrine_combat": "Herobrine Combat",
@@ -204,6 +193,5 @@
   "itemGroup.herobrine_redstone_blocks": "Herobrines Redstone Blocks",
   "itemGroup.herobrine_spawn_eggs": "Herobrines Mod Spawn Eggs",
   "itemGroup.herobrine_tools_and_utilities": "Herobrines Tools & Utilities",
-
   "key.herobrines_world.toggle_overlay": "Toggle Time Overlay"
 }

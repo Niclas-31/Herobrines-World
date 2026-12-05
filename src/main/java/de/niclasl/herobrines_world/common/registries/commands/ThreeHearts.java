@@ -129,7 +129,7 @@ public class ThreeHearts {
 		PlayerVariables vars = player.getData(ModVariables.PLAYER_VARIABLES);
 
 		if (isThreeHeartsEnabled(player)) {
-			player.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+			player.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			return;
 		}
 		player.sendSystemMessage(Component.translatable("commands.three_hearts.query", player.getName().getString(), vars.hearts), true);
@@ -139,7 +139,7 @@ public class ThreeHearts {
 		PlayerVariables vars = player.getData(ModVariables.PLAYER_VARIABLES);
 
 		if (isThreeHeartsEnabled(player)) {
-			player.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+			player.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			return;
 		}
 
@@ -151,7 +151,7 @@ public class ThreeHearts {
 		PlayerVariables vars = player.getData(ModVariables.PLAYER_VARIABLES);
 
 		if (isThreeHeartsEnabled(player)) {
-			player.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+			player.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			return;
 		}
 
@@ -166,7 +166,7 @@ public class ThreeHearts {
 		PlayerVariables vars = player.getData(ModVariables.PLAYER_VARIABLES);
 
 		if (isThreeHeartsEnabled(player)) {
-			player.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+			player.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			return;
 		}
 
@@ -181,7 +181,7 @@ public class ThreeHearts {
 		var vars = player.getData(ModVariables.PLAYER_VARIABLES);
 
 		if (isThreeHeartsEnabled(player)) {
-			player.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+			player.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			return;
 		}
 

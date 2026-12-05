@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -22,9 +21,9 @@ public class ModDataComponents {
             "energy",
             builder -> builder.persistent(Codec.INT));
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SmartChipData.Transfer>> TRANSFER = register(
-            "transfer",
-            builder -> builder.persistent(SmartChipData.Transfer.CODEC));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<SmartChipData>> SMART_CHIP_DATA = register(
+            "smart_chip_data",
+            builder -> builder.persistent(SmartChipData.CODEC));
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<RelicData>> RELIC_DATA = register(
             "relic_data",

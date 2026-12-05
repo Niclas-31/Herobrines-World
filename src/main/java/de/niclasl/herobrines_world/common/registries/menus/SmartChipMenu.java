@@ -11,7 +11,7 @@ import org.jspecify.annotations.NonNull;
 
 public class SmartChipMenu extends AbstractContainerMenu {
 
-    private final SmartChipData.Transfer transfer;
+    private final SmartChipData data;
 
     public SmartChipMenu(int id, @NonNull Inventory inv, FriendlyByteBuf buf) {
         this(id, inv.player.getMainHandItem());
@@ -19,11 +19,11 @@ public class SmartChipMenu extends AbstractContainerMenu {
 
     public SmartChipMenu(int id, ItemStack chip) {
         super(ModMenuTypes.SMART_CHIP.get(), id);
-        this.transfer = chip.getOrDefault(ModDataComponents.TRANSFER, SmartChipData.Transfer.DEFAULT);
+        this.data = chip.getOrDefault(ModDataComponents.SMART_CHIP_DATA, SmartChipData.DEFAULT);
     }
 
-    public SmartChipData.Transfer getTransferData() {
-        return transfer;
+    public SmartChipData getData() {
+        return data;
     }
 
     @Override

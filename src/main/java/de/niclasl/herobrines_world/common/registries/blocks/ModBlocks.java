@@ -125,7 +125,7 @@ public class ModBlocks {
 			(properties) -> new BossSpawnBlock(properties.strength(-1f, 3600000f).noLootTable()));
 
 	public static ResourceKey<Block> getRK(Block block) {
-		return BuiltInRegistries.BLOCK.getResourceKey(block).get();
+		return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
 	}
 
 	private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {

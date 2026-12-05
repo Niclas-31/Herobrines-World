@@ -171,7 +171,6 @@ public class HerobrineBoss extends Boss {
 
 		output.putInt("abilityCooldown", bossContext.getAbilityCooldown());
 		output.putInt("minionCooldown", bossContext.getMinionCooldown());
-		output.putInt("teleportCooldown", bossContext.getTeleportCooldown());
 		output.putInt("healCooldown", bossContext.getHealCooldown());
 		output.putInt("healChargeTicks", bossContext.getHealChargeTicks());
 		output.putBoolean("healing", bossContext.isHealing());
@@ -202,7 +201,6 @@ public class HerobrineBoss extends Boss {
 
 		bossContext.setAbilityCooldown(input.getIntOr("abilityCooldown", 0));
 		bossContext.setMinionCooldown(input.getIntOr("minionCooldown", 0));
-		bossContext.setTeleportCooldown(input.getIntOr("teleportCooldown", 0));
 		bossContext.setHealCooldown(input.getIntOr("healCooldown", 0));
 		bossContext.setHealChargeTicks(input.getIntOr("healChargeTicks", 0));
 		bossContext.setHealing(input.getBooleanOr("healing", false));

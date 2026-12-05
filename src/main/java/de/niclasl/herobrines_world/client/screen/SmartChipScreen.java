@@ -14,13 +14,8 @@ import org.jspecify.annotations.NonNull;
 
 public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
 
-    private int range;
-    private int speed;
-    private int keepAmount;
-
     private EditBox rangeBox;
     private EditBox speedBox;
-    private EditBox keepAmountBox;
 
     public SmartChipScreen(SmartChipMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -30,7 +25,10 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
     protected void init() {
         super.init();
 
-        loadData();
+        var smartChipData = menu.getData();
+
+        int speed = smartChipData.speed();
+        int range = smartChipData.range();
 
         addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(rangeBox, -1, 16))
                 .bounds(this.leftPos + 10, row(0), 20, 20).build());
@@ -50,41 +48,18 @@ public class SmartChipScreen extends AbstractContainerScreen<SmartChipMenu> {
         addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(speedBox, 1, 2))
                 .bounds(this.leftPos + 120, row(1), 20, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("-"), _ -> adjustBox(keepAmountBox, -1, 64))
-                .bounds(this.leftPos + 10, row(2), 20, 20).build());
-        keepAmountBox = new EditBox(this.font, this.leftPos + 35, row(2), 80, 20, Component.literal("KeepAmount"));
-        keepAmountBox.setValue(String.valueOf(keepAmount));
-        addNumberLimiter(keepAmountBox, 1, 64);
-        addRenderableWidget(keepAmountBox);
-        addRenderableWidget(Button.builder(Component.literal("+"), _ -> adjustBox(keepAmountBox, 1, 64))
-                .bounds(this.leftPos + 120, row(2), 20, 20).build());
-
-        buildSaveButton(row(5));
-    }
-
-    private void loadData() {
-        var transfer = menu.getTransferData();
-
-        speed = transfer.speed();
-        range = transfer.range();
-        keepAmount = transfer.keepAmount();
-    }
-
-    private void buildSaveButton(int row) {
         addRenderableWidget(Button.builder(Component.translatable("gui.herobrines_world.smart_chip.save"), _ -> saveAll())
-                .bounds(this.leftPos + 10, row, 160, 20).build());
+                .bounds(this.leftPos + 10, row(2), 160, 20).build());
     }
 
     private void saveAll() {
         int range = parseBox(rangeBox);
         int speed = parseBox(speedBox);
-        int keepAmount = parseBox(keepAmountBox);
 
         ClientPacketDistributor.sendToServer(
                 new SyncChipPacket(
                         range,
-                        speed,
-                        keepAmount
+                        speed
                 )
         );
     }

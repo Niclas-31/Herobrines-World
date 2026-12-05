@@ -64,7 +64,7 @@ public class ModEntities {
 	}
 
 	public static ResourceKey<EntityType<?>> getRK(EntityType<?> entityType) {
-		return BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).get();
+		return BuiltInRegistries.ENTITY_TYPE.getResourceKey(entityType).orElseThrow();
 	}
 
 	public static void register(IEventBus eventBus) {

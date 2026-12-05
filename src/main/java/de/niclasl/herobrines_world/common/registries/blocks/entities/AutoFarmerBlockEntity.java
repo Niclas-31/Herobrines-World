@@ -130,7 +130,7 @@ public class AutoFarmerBlockEntity extends BlockEntity implements Container, Men
         if (!(level instanceof ServerLevel)) return;
 
         ItemStack chipStack = be.items.get(28);
-        SmartChipData.Transfer chip = chipStack.getOrDefault(ModDataComponents.TRANSFER, SmartChipData.Transfer.DEFAULT);
+        SmartChipData chip = chipStack.getOrDefault(ModDataComponents.SMART_CHIP_DATA, SmartChipData.DEFAULT);
 
         if (chipStack.isEmpty()) {
             level.setBlock(pos, state.setValue(AutoFarmerBlock.POWERED, false), 3);

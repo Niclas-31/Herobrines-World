@@ -13,7 +13,6 @@
   "advancements.herobrines_world.root.title": "Herobrines Welt",
   "advancements.herobrines_world.upgrade_tools.descr": "Baue eine bessere Spitzhacke als diese",
   "advancements.herobrines_world.upgrade_tools.title": "Werkzeuge verbessern",
-
   "biome.herobrines_world.abyssal_wastes": "Abgrundwüsten",
   "biome.herobrines_world.ash_desert": "Aschewüste",
   "biome.herobrines_world.cursed_forest": "Verfluchter Wald",
@@ -21,7 +20,6 @@
   "biome.herobrines_world.frozen_forest": "Gefrorener Wald",
   "biome.herobrines_world.misty_chasms": "Nebelige Schluchten",
   "biome.herobrines_world.void_depths": "Leere Tiefen",
-
   "block.herobrines_world.abyssal_block": "Abgrundblock",
   "block.herobrines_world.ash_block": "Ascheblock",
   "block.herobrines_world.ash_ore": "Ascheerz",
@@ -53,35 +51,30 @@
   "block.herobrines_world.lumberjack_table": "Holzfäller-Tisch",
   "block.herobrines_world.platin_ore": "Platinerz",
   "block.herobrines_world.signal": "Signal",
-
   "commands.souls.query.levels": "%s hat Seelenstufe %s",
   "commands.souls.query.points": "%s hat %s Seelenpunkte",
   "commands.three_hearts.enabled": "Drei Herzen %s",
   "commands.three_hearts.query": "%s hat %s Herzen",
-
   "dataPack.experimental.description": "Aktiviert das experimentelle System",
-
   "effect.herobrines_world.bad_herobrine_effect": "Böser Herobrine",
   "effect.herobrines_world.good_herobrine_effect": "Guter Herobrine",
-
   "enchantment.herobrines_world.heart_of_the_forest": "Herz des Waldes",
   "enchantment.herobrines_world.herobrine": "Herobrine",
   "enchantment.herobrines_world.more_souls": "Mehr Seelen",
   "enchantment.herobrines_world.roots_of_the_earth": "Wurzeln der Erde",
   "enchantment.herobrines_world.wilderness_acumen": "Wildnis-Kenntnis",
-
   "entity.herobrines_world.bad_herobrine": "Böser Herobrine",
   "entity.herobrines_world.christmas_niclasl": "Weihnachts Niclasl",
   "entity.herobrines_world.entity_303": "Entity 303",
+  "entity.herobrines_world.entity_303.defeated": "Du hast Entity 303 besiegt!",
   "entity.herobrines_world.good_herobrine": "Guter Herobrine",
   "entity.herobrines_world.herobrine_boss": "Herobrine Boss",
   "entity.herobrines_world.herobrine_boss.defeated": "Du hast Herobrine besiegt!",
   "entity.herobrines_world.niclasl": "Niclasl",
-  "entity.herobrines_world.red_crystal": "Roterkristall",
-  "entity.herobrines_world.statue_entity_303": "Statue Entity 303",
   "entity.minecraft.villager.herobrines_world.lumberjack": "Holzfäller",
   "entity.villager.herobrines_world.lumberjack": "Holzfäller",
-
+  "gamerule.minecraft.three_hearts": "Three Hearts",
+  "gamerule.minecraft.three_hearts.disabled": "GameRule is disabled!",
   "gui.herobrines_world.delayer.button.save": "Speichern",
   "gui.herobrines_world.rewards.claim_all": "Alles Beanspruchen",
   "gui.herobrines_world.rewards.souls": "Seelen",
@@ -104,11 +97,9 @@
   "gui.herobrines_world.waypoint.edit": "Bearbeiten",
   "gui.herobrines_world.waypoint.save": "Speichern",
   "gui.herobrines_world.waypoint.title": "Wegpunkte",
-
   "herobrines_world.configuration.section.herobrines.world.common.toml": "Allgemein",
   "herobrines_world.configuration.section.herobrines.world.common.toml.title": "Allgemeine Einstellungen",
   "herobrines_world.configuration.title": "Herobrines World Konfiguration",
-
   "item.herobrines_world.ash_ingot": "Aschebarren",
   "item.herobrines_world.ash_pickaxe": "Aschespitzhacke",
   "item.herobrines_world.bad_herobrine_spawn_egg": "Böses-Herobrine-Spawn-Ei",
@@ -181,7 +172,6 @@
   "item.herobrines_world.underworld": "Unterwelt",
   "item.herobrines_world.waypoint_compass": "Wegpunkt Kompass",
   "item.herobrines_world.waypoint_compass.waypoint_saved": "Wegpunkt gespeichert!",
-
   "item.minecraft.lingering_potion.effect.bad_herobrine_omen": "Verweiltrank des bösen Herobrine-Omens",
   "item.minecraft.lingering_potion.effect.good_herobrine_omen": "Verweiltrank des guten Herobrine-Omens",
   "item.minecraft.potion.effect.bad_herobrine_omen": "Trank des bösen Herobrine-Omens",
@@ -190,7 +180,6 @@
   "item.minecraft.splash_potion.effect.good_herobrine_omen": "Wurftrank des guten Herobrine-Omens",
   "item.minecraft.tipped_arrow.effect.bad_herobrine_omen": "Pfeil des bösen Herobrine-Omens",
   "item.minecraft.tipped_arrow.effect.good_herobrine_omen": "Pfeil des guten Herobrine-Omens",
-
   "itemGroup.herobrine_building_blocks": "Herobrine-Baublöcke",
   "itemGroup.herobrine_colored_blocks": "Herobrine-Farbige Blöcke",
   "itemGroup.herobrine_combat": "Herobrine-Kampf",
@@ -200,6 +189,5 @@
   "itemGroup.herobrine_redstone_blocks": "Herobrine-Redstone",
   "itemGroup.herobrine_spawn_eggs": "Herobrine-Spawn-Eier",
   "itemGroup.herobrine_tools_and_utilities": "Herobrine-Werkzeuge & Hilfsmittel",
-
   "key.herobrines_world.toggle_overlay": "Zeiteinblendung umschalten"
 }

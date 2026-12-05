@@ -27,7 +27,7 @@ public class FrozenHeart extends Item {
 
 		if (!isThreeHeartsEnabled(serverPlayer)) {
 			if (!level.isClientSide()) {
-				serverPlayer.sendSystemMessage(Component.translatable("herobrines_world.configuration.three_hearts.disabled"), true);
+				serverPlayer.sendSystemMessage(Component.translatable("gamerule.minecraft.three_hearts.disabled"), true);
 			}
 			return InteractionResult.SUCCESS;
 		}

@@ -51,7 +51,7 @@ public class UnderworldTeleporter {
 		PoiManager poimanager = this.level.getPoiManager();
 		int i = flag ? 16 : 128;
 		poimanager.ensureLoadedAndValid(this.level, pos, i);
-		return poimanager.getInSquare(holder -> holder.is(poi.unwrapKey().get()), pos, i, PoiManager.Occupancy.ANY).map(PoiRecord::getPos).filter(border::isWithinBounds)
+		return poimanager.getInSquare(holder -> holder.is(poi.unwrapKey().orElseThrow()), pos, i, PoiManager.Occupancy.ANY).map(PoiRecord::getPos).filter(border::isWithinBounds)
 				.filter(pos1 -> this.level.getBlockState(pos1).hasProperty(BlockStateProperties.HORIZONTAL_AXIS)).min(Comparator.<BlockPos>comparingDouble(pos1 -> pos1.distSqr(pos)).thenComparingInt(Vec3i::getY));
 	}
 
@@ -144,7 +144,8 @@ public class UnderworldTeleporter {
 		for (int i = -1; i < 3; i++) {
 			for (int j = -1; j < 4; j++) {
 				mutableBlockPos.setWithOffset(pos, direction1.getStepX() * i + direction1.getStepX() * offset, j, direction1.getStepZ() * i + direction1.getStepZ() * offset);
-				if (j < 0 && !this.level.getBlockState(mutableBlockPos).isSolid()) {
+				if (j < 0 && !this.level.getBlockState(mutableBlockPos)
+                        .isFaceSturdy(this.level, mutableBlockPos, Direction.UP)) {
 					return false;
 				}
 				if (j >= 0 && !this.canPortalReplaceBlock(mutableBlockPos)) {

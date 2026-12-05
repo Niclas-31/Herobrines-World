@@ -315,7 +315,7 @@ public class ModItems {
     );
 
 	public static ResourceKey<Item> getRK(Item item) {
-		return BuiltInRegistries.ITEM.getResourceKey(item).get();
+		return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
 	}
 
 	public static void register(IEventBus eventBus) {
