@@ -50,6 +50,10 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
                 .add(ModBiomes.ASH_DESERT);
         tag(ModTags.Biomes.HAS_CURSED_WELL)
                 .add(ModBiomes.CURSED_FOREST);
+        tag(ModTags.Biomes.HAS_HEROBRINE_TEMPLE)
+                .add(ModBiomes.CURSED_FOREST);
+        tag(ModTags.Biomes.HAS_ENTITY_303_TEMPLE)
+                .add(ModBiomes.ABYSSAL_WASTES);
 
         tag(BiomeTags.HAS_VILLAGE_SNOWY)
                 .add(ModBiomes.FROZEN_FOREST);
@@ -65,5 +69,11 @@ public class ModBiomeTagProvider extends BiomeTagsProvider {
         tag(BiomeTags.HAS_BASTION_REMNANT)
                 .add(ModBiomes.MISTY_CHASMS)
                 .add(ModBiomes.ABYSSAL_WASTES);
+
+        tag(BiomeTags.HAS_TRIAL_CHAMBERS)
+                .add(ModBiomes.ASH_DESERT)
+                .add(ModBiomes.CURSED_FOREST)
+                .add(ModBiomes.FIRE_LAND)
+                .add(ModBiomes.FROZEN_FOREST);
     }
 }

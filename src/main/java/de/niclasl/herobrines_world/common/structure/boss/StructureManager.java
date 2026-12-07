@@ -6,13 +6,13 @@ import de.niclasl.herobrines_world_api.structure.StructureAPI;
 import de.niclasl.herobrines_world_api.structure.StructureDefinition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerLevelAccessor;
 import net.neoforged.neoforge.common.NeoForge;
 
 public class StructureManager implements StructureAPI {
 
     @Override
-    public void spawnStructure(ServerLevel level, Identifier id, BlockPos pos) {
+    public void spawnStructure(ServerLevelAccessor level, Identifier id, BlockPos pos) {
         StructureDefinition definition = HWRegistries.STRUCTURES.get(id);
 
         if(definition == null || !definition.enabled()) {

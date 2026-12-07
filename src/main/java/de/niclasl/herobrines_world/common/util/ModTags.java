@@ -74,6 +74,8 @@ public class ModTags {
 
         public static final TagKey<Biome> HAS_ASH_DESERT_PYRAMID = createTag("has_structure/ash_desert_pyramid");
         public static final TagKey<Biome> HAS_CURSED_WELL = createTag("has_structure/cursed_well");
+        public static final TagKey<Biome> HAS_HEROBRINE_TEMPLE = createTag("has_structure/herobrine_temple");
+        public static final TagKey<Biome> HAS_ENTITY_303_TEMPLE = createTag("has_structure/entity_303_temple");
 
         private static TagKey<Biome> createTag(String name) {
             return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, name));

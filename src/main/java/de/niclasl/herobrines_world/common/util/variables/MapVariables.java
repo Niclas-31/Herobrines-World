@@ -38,8 +38,6 @@ public class MapVariables extends SavedData {
     public long nextSeasonEnd = 0;
     public boolean seasonEndedHandled = false;
     public List<LeaderboardEntry> frozenLeaderboard = new ArrayList<>();
-    public boolean hasSpawnHerobrineTemple = false;
-    public boolean hasSpawnEntity303Temple = false;
     public boolean threeHearts = true;
 
     public void read(CompoundTag nbt) {
@@ -67,8 +65,6 @@ public class MapVariables extends SavedData {
                     )
             );
         }
-        hasSpawnHerobrineTemple = nbt.getBooleanOr("hasSpawnHerobrineTemple", false);
-        hasSpawnEntity303Temple = nbt.getBooleanOr("hasSpawnEntity303Temple", false);
         threeHearts = nbt.getBooleanOr("threeHearts", true);
     }
 
@@ -95,8 +91,6 @@ public class MapVariables extends SavedData {
         }
 
         nbt.put("frozenLeaderboard", list);
-        nbt.putBoolean("hasSpawnHerobrineTemple", hasSpawnHerobrineTemple);
-        nbt.putBoolean("hasSpawnEntity303Temple", hasSpawnEntity303Temple);
         nbt.putBoolean("threeHearts", threeHearts);
         return nbt;
     }

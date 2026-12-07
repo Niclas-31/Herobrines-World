@@ -1,0 +1,42 @@
+package de.niclasl.herobrines_world.common.structure.set;
+
+import de.niclasl.herobrines_world.common.structure.ModStructurePieceType;
+import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
+import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.herobrines_world_api.structure.StructureAPI;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.StructureManager;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.ScatteredFeaturePiece;
+
+public class Entity303TemplePiece extends ScatteredFeaturePiece {
+
+    public Entity303TemplePiece(int west, int north) {
+        super(ModStructurePieceType.ENTITY_303_TEMPLE.get(), west, 64, north, 47, 14, 47, Direction.SOUTH);
+    }
+
+    public Entity303TemplePiece(CompoundTag tag) {
+        super(ModStructurePieceType.ENTITY_303_TEMPLE.get(), tag);
+    }
+
+    @Override
+    public void postProcess(
+            WorldGenLevel level,
+            StructureManager structureManager,
+            ChunkGenerator chunkGenerator,
+            RandomSource randomSource,
+            BoundingBox boundingBox,
+            ChunkPos chunkPos,
+            BlockPos blockPos
+    ) {
+        StructureAPI api = HWRegistries.structures();
+
+        api.spawnStructure(level, HWStructureTypes.ENTITY_303_TEMPLE.id(), blockPos);
+    }
+}
