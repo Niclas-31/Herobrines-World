@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "experience": 0.8,
+  "group": "platin",
+  "ingredient": "herobrines_world:deepslate_platin_ore",
+  "result": {
+    "id": "herobrines_world:platinum_ingot"
+  }
+}

@@ -26,7 +26,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.REPAIRS_HEROBRINE_ARMOR)
                 .add(ModItems.getRK(ModItems.HEROBRINE_DIAMOND.get()));
         tag(ModTags.Items.REPAIRS_PLATIN_ARMOR)
-                .add(ModItems.getRK(ModItems.PLATIN_INGOT.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_INGOT.get()));
 
         tag(ModTags.Items.NATURE_TOOL_MATERIALS)
                 .add(ModItems.getRK(ModItems.GREEN_GEMSTONE.get()));
@@ -35,7 +35,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.HEROBRINE_TOOL_MATERIALS)
                 .add(ModItems.getRK(ModItems.HEROBRINE_DIAMOND.get()));
         tag(ModTags.Items.PLATIN_TOOL_MATERIALS)
-                .add(ModItems.getRK(ModItems.PLATIN_INGOT.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_INGOT.get()));
         tag(ModTags.Items.ASH_TOOL_MATERIALS)
                 .add(ModItems.getRK(ModItems.ASH_INGOT.get()));
 
@@ -43,49 +43,49 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.NATURE_SWORD.get()))
                 .add(ModItems.getRK(ModItems.FIRE_SWORD.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_SWORD.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_SWORD.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_SWORD.get()));
         tag(ItemTags.PICKAXES)
                 .add(ModItems.getRK(ModItems.NATURE_PICKAXE.get()))
                 .add(ModItems.getRK(ModItems.FIRE_PICKAXE.get()))
                 .add(ModItems.getRK(ModItems.ASH_PICKAXE.get()))
                 .add(ModItems.getRK(ModItems.ORE_DETECTOR.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_PICKAXE.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_PICKAXE.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_PICKAXE.get()));
         tag(ItemTags.SHOVELS)
                 .add(ModItems.getRK(ModItems.NATURE_SHOVEL.get()))
                 .add(ModItems.getRK(ModItems.FIRE_SHOVEL.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_SHOVEL.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_SHOVEL.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_SHOVEL.get()));
         tag(ItemTags.AXES)
                 .add(ModItems.getRK(ModItems.NATURE_AXE.get()))
                 .add(ModItems.getRK(ModItems.FIRE_AXE.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_AXE.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_AXE.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_AXE.get()));
         tag(ItemTags.HOES)
                 .add(ModItems.getRK(ModItems.NATURE_HOE.get()))
                 .add(ModItems.getRK(ModItems.FIRE_HOE.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_HOE.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_HOE.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_HOE.get()));
         tag(ItemTags.HEAD_ARMOR)
                 .add(ModItems.getRK(ModItems.NATURE_HELMET.get()))
                 .add(ModItems.getRK(ModItems.FIRE_HELMET.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_HELMET.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_HELMET.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_HELMET.get()));
         tag(ItemTags.CHEST_ARMOR)
                 .add(ModItems.getRK(ModItems.NATURE_CHESTPLATE.get()))
                 .add(ModItems.getRK(ModItems.FIRE_CHESTPLATE.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_CHESTPLATE.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_CHESTPLATE.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_CHESTPLATE.get()));
         tag(ItemTags.LEG_ARMOR)
                 .add(ModItems.getRK(ModItems.NATURE_LEGGINGS.get()))
                 .add(ModItems.getRK(ModItems.FIRE_LEGGINGS.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_LEGGINGS.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_LEGGINGS.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_LEGGINGS.get()));
         tag(ItemTags.FOOT_ARMOR)
                 .add(ModItems.getRK(ModItems.NATURE_BOOTS.get()))
                 .add(ModItems.getRK(ModItems.FIRE_BOOTS.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_BOOTS.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_BOOTS.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_BOOTS.get()));
 
         tag(ItemTags.TRIMMABLE_ARMOR)
                 .add(ModItems.getRK(ModItems.NATURE_HELMET.get()))
@@ -103,9 +103,9 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.HEROBRINE_LEGGINGS.get()))
                 .add(ModItems.getRK(ModItems.HEROBRINE_BOOTS.get()))
 
-                .add(ModItems.getRK(ModItems.PLATIN_HELMET.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_CHESTPLATE.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_LEGGINGS.get()))
-                .add(ModItems.getRK(ModItems.PLATIN_BOOTS.get()));
+                .add(ModItems.getRK(ModItems.PLATINUM_HELMET.get()))
+                .add(ModItems.getRK(ModItems.PLATINUM_CHESTPLATE.get()))
+                .add(ModItems.getRK(ModItems.PLATINUM_LEGGINGS.get()))
+                .add(ModItems.getRK(ModItems.PLATINUM_BOOTS.get()));
     }
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "herobrines_world:platinum_ingot"
+  },
+  "pattern": [
+    "P P",
+    "P P"
+  ],
+  "result": {
+    "id": "herobrines_world:platinum_boots"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 43581790,
+    "separation": 16,
+    "spacing": 48,
+    "spread_type": "triangular"
+  },
+  "structures": [
+    {
+      "structure": "herobrines_world:herobrine_temple",
+      "weight": 1
+    }
+  ]
+}

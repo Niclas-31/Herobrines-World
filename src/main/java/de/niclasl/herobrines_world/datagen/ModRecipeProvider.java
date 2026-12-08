@@ -398,74 +398,74 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('T', Items.STONE_SLAB)
                 .unlockedBy("has_stone_slab", has(Items.STONE_SLAB)).save(output);
 
-        oreSmelting(PLATIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.PLATIN_INGOT, 0.8f, 200, "platin");
-        oreBlasting(PLATIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.PLATIN_INGOT, 0.8f, 100, "platin");
+        oreSmelting(PLATIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.PLATINUM_INGOT, 0.8f, 200, "platin");
+        oreBlasting(PLATIN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.PLATINUM_INGOT, 0.8f, 100, "platin");
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_AXE)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_AXE)
                 .pattern("PP")
                 .pattern("PS")
                 .pattern(" S")
                 .define('S', Items.STICK)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_BOOTS)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_BOOTS)
                 .pattern("P P")
                 .pattern("P P")
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_CHESTPLATE)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_CHESTPLATE)
                 .pattern("P P")
                 .pattern("PPP")
                 .pattern("PPP")
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_HELMET)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_HELMET)
                 .pattern("PPP")
                 .pattern("P P")
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_HOE)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_HOE)
                 .pattern("PP")
                 .pattern(" S")
                 .pattern(" S")
                 .define('S', Items.STICK)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_LEGGINGS)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_LEGGINGS)
                 .pattern("PPP")
                 .pattern("P P")
                 .pattern("P P")
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_PICKAXE)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_PICKAXE)
                 .pattern("PPP")
                 .pattern(" S ")
                 .pattern(" S ")
                 .define('S', Items.STICK)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_SHOVEL)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_SHOVEL)
                 .pattern("P")
                 .pattern("S")
                 .pattern("S")
                 .define('S', Items.STICK)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.PLATIN_SWORD)
+        shaped(RecipeCategory.TOOLS, ModItems.PLATINUM_SWORD)
                 .pattern("P")
                 .pattern("P")
                 .pattern("S")
                 .define('S', Items.STICK)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
         shaped(RecipeCategory.TOOLS, ModItems.UNDERWORLD)
                 .pattern(" A ")
@@ -491,17 +491,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("PRI")
                 .define('I', Items.IRON_INGOT)
                 .define('R', Items.REDSTONE)
-                .define('P', ModItems.PLATIN_INGOT)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .define('P', ModItems.PLATINUM_INGOT)
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
         shaped(RecipeCategory.REDSTONE, ModItems.SMART_CHIP)
                 .pattern("PGP")
                 .pattern("GCG")
                 .pattern("PGP")
-                .define('P', ModItems.PLATIN_INGOT)
+                .define('P', ModItems.PLATINUM_INGOT)
                 .define('G', Items.GOLD_INGOT)
                 .define('C', ModItems.SMART_CHIP_CASE)
-                .unlockedBy("has_platin", has(ModItems.PLATIN_INGOT)).save(output);
+                .unlockedBy("has_platin", has(ModItems.PLATINUM_INGOT)).save(output);
 
         shaped(RecipeCategory.REDSTONE, ModItems.BATTERY)
                 .pattern("IRI")

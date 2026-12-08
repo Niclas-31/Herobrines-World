@@ -118,32 +118,32 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModItems.HEROBRINE_PICKAXE);
 											tabData.accept(ModItems.HEROBRINE_AXE);
 											tabData.accept(ModItems.HEROBRINE_HOE);
-											tabData.accept(ModItems.PLATIN_SHOVEL);
-											tabData.accept(ModItems.PLATIN_PICKAXE);
-											tabData.accept(ModItems.PLATIN_AXE);
-											tabData.accept(ModItems.PLATIN_HOE);
+											tabData.accept(ModItems.PLATINUM_SHOVEL);
+											tabData.accept(ModItems.PLATINUM_PICKAXE);
+											tabData.accept(ModItems.PLATINUM_AXE);
+											tabData.accept(ModItems.PLATINUM_HOE);
 											tabData.accept(ModItems.HEROBRINES_REALM);
 											tabData.accept(ModItems.UNDERWORLD);
 											tabData.accept(ModItems.WAYPOINT_COMPASS);
 										}).build());
 		CREATIVE_MODE_TAB.register("herobrine_combat",
 						() -> CreativeModeTab.builder()
-										.icon(() -> new ItemStack(ModItems.PLATIN_SWORD.get()))
+										.icon(() -> new ItemStack(ModItems.PLATINUM_SWORD.get()))
 										.withTabsBefore(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_tools_and_utilities"))
 										.title(Component.translatable("itemGroup.herobrine_combat"))
 										.displayItems((_, tabData) -> {
 											tabData.accept(ModItems.NATURE_SWORD);
 											tabData.accept(ModItems.FIRE_SWORD);
 											tabData.accept(ModItems.HEROBRINE_SWORD);
-											tabData.accept(ModItems.PLATIN_SWORD);
+											tabData.accept(ModItems.PLATINUM_SWORD);
 											tabData.accept(ModItems.NATURE_SPEAR);
 											tabData.accept(ModItems.FIRE_SPEAR);
 											tabData.accept(ModItems.HEROBRINE_SPEAR);
-											tabData.accept(ModItems.PLATIN_SPEAR);
+											tabData.accept(ModItems.PLATINUM_SPEAR);
 											tabData.accept(ModItems.NATURE_AXE);
 											tabData.accept(ModItems.FIRE_AXE);
 											tabData.accept(ModItems.HEROBRINE_AXE);
-											tabData.accept(ModItems.PLATIN_AXE);
+											tabData.accept(ModItems.PLATINUM_AXE);
 											tabData.accept(ModItems.NATURE_HELMET);
 											tabData.accept(ModItems.NATURE_CHESTPLATE);
 											tabData.accept(ModItems.NATURE_LEGGINGS);
@@ -156,10 +156,10 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModItems.HEROBRINE_CHESTPLATE);
 											tabData.accept(ModItems.HEROBRINE_LEGGINGS);
 											tabData.accept(ModItems.HEROBRINE_BOOTS);
-											tabData.accept(ModItems.PLATIN_HELMET);
-											tabData.accept(ModItems.PLATIN_CHESTPLATE);
-											tabData.accept(ModItems.PLATIN_LEGGINGS);
-											tabData.accept(ModItems.PLATIN_BOOTS);
+											tabData.accept(ModItems.PLATINUM_HELMET);
+											tabData.accept(ModItems.PLATINUM_CHESTPLATE);
+											tabData.accept(ModItems.PLATINUM_LEGGINGS);
+											tabData.accept(ModItems.PLATINUM_BOOTS);
 										}).build());
 		CREATIVE_MODE_TAB.register("herobrine_ingredients",
 						() -> CreativeModeTab.builder()
@@ -170,7 +170,7 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModItems.HEROBRINE_DIAMOND);
 											tabData.accept(ModItems.ASH_INGOT);
 											tabData.accept(ModItems.FROZEN_HEART);
-											tabData.accept(ModItems.PLATIN_INGOT);
+											tabData.accept(ModItems.PLATINUM_INGOT);
 											tabData.accept(ModItems.GREEN_GEMSTONE);
 										}).build());
 		CREATIVE_MODE_TAB.register("herobrine_spawn_eggs",

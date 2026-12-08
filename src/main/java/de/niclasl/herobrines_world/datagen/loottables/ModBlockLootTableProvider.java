@@ -43,8 +43,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_ASH_ORE.get(), block -> createOreDrop(block, ModItems.ASH_INGOT.get()));
         add(ModBlocks.HEROBRINE_ORE.get(), block -> createOreDrop(block, ModItems.HEROBRINE_DIAMOND.get()));
         add(ModBlocks.DEEPSLATE_HEROBRINE_ORE.get(), block -> createOreDrop(block, ModItems.HEROBRINE_DIAMOND.get()));
-        add(ModBlocks.PLATINE_ORE.get(), block -> createOreDrop(block, ModItems.PLATIN_INGOT.get()));
-        add(ModBlocks.DEEPSLATE_PLATIN_ORE.get(), block -> createOreDrop(block, ModItems.PLATIN_INGOT.get()));
+        add(ModBlocks.PLATINE_ORE.get(), block -> createOreDrop(block, ModItems.PLATINUM_INGOT.get()));
+        add(ModBlocks.DEEPSLATE_PLATIN_ORE.get(), block -> createOreDrop(block, ModItems.PLATINUM_INGOT.get()));
 
         dropSelf(ModBlocks.DELAYER.get());
         dropSelf(ModBlocks.LOGIC_GATE_BLOCK.get());

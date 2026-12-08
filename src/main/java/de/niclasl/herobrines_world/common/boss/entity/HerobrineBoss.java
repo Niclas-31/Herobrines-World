@@ -8,7 +8,6 @@ import de.niclasl.herobrines_world.common.registries.components.ModDataComponent
 import de.niclasl.herobrines_world.common.registries.components.RelicData;
 import de.niclasl.herobrines_world.common.registries.entities.ModEntities;
 import de.niclasl.herobrines_world.common.registries.items.ModItems;
-import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
 import de.niclasl.herobrines_world_api.boss.*;
 import de.niclasl.herobrines_world_api.event.BossDeathEvent;
@@ -147,7 +146,7 @@ public class HerobrineBoss extends Boss {
 			if (this.getHealth() >= this.getMaxHealth()) {
 				if (level() instanceof ServerLevel level) {
 					BossFightManager manager = BossFightManager.get(level);
-					manager.startFight(HWStructureTypes.HEROBRINE_TEMPLE.id());
+					manager.startFight(getArenaID());
 				}
 
 				bossContext.setState(BossFightState.ACTIVE);

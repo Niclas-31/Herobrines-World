@@ -96,6 +96,7 @@ public class ModModelProvider extends ModelProvider {
         generateAutoFarmer(blockModels);
         generateBatteryCharger(blockModels);
         generateBossSpawner(blockModels);
+        generateMarkerBlock(blockModels);
 
         itemModels.generateFlatItem(ModItems.HEROBRINE_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ASH_INGOT.get(), ModelTemplates.FLAT_ITEM);
@@ -107,23 +108,7 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.GOOD_HEROBRINE_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BAD_HEROBRINE_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CHRISTMAS_NICLASL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
-
-        TextureMapping oreDetector = new TextureMapping()
-                .put(texture0, TextureMapping.getBlockTexture(Blocks.REDSTONE_BLOCK))
-                .put(texture1, TextureMapping.getBlockTexture(Blocks.POLISHED_BLACKSTONE_BRICKS))
-                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(Blocks.POLISHED_BLACKSTONE_BRICKS));
-
-        Identifier oreDetectorId = generateOreDetector().create(
-                ModItems.ORE_DETECTOR.get(),
-                oreDetector,
-                itemModels.modelOutput
-        );
-
-        itemModels.itemModelOutput.accept(
-                ModItems.ORE_DETECTOR.get(),
-                ItemModelUtils.plainModel(oreDetectorId)
-        );
-
+        generateOreDetector(itemModels);
         itemModels.generateFlatItem(ModItems.NATURE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.NATURE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.NATURE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -139,11 +124,11 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.HEROBRINE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.HEROBRINE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.HEROBRINE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.PLATIN_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.PLATIN_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.PLATIN_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.PLATIN_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.PLATIN_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateTrimmableItem(ModItems.NATURE_HELMET.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
         itemModels.generateTrimmableItem(ModItems.NATURE_CHESTPLATE.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
         itemModels.generateTrimmableItem(ModItems.NATURE_LEGGINGS.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
@@ -156,71 +141,26 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateTrimmableItem(ModItems.HEROBRINE_CHESTPLATE.get(), ModArmorMaterials.HEROBRINE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
         itemModels.generateTrimmableItem(ModItems.HEROBRINE_LEGGINGS.get(), ModArmorMaterials.HEROBRINE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
         itemModels.generateTrimmableItem(ModItems.HEROBRINE_BOOTS.get(), ModArmorMaterials.HEROBRINE, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
-        itemModels.generateTrimmableItem(ModItems.PLATIN_HELMET.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ModItems.PLATIN_CHESTPLATE.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ModItems.PLATIN_LEGGINGS.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ModItems.PLATIN_BOOTS.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModels.generateTrimmableItem(ModItems.PLATINUM_HELMET.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModels.generateTrimmableItem(ModItems.PLATINUM_CHESTPLATE.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModels.generateTrimmableItem(ModItems.PLATINUM_LEGGINGS.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModels.generateTrimmableItem(ModItems.PLATINUM_BOOTS.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
         itemModels.generateFlatItem(ModItems.HEROBRINES_REALM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.UNDERWORLD.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.GREEN_GEMSTONE.get(), ModelTemplates.FLAT_ITEM);
         generateStandardCompassItem(itemModels, ModItems.WAYPOINT_COMPASS.get());
         itemModels.generateFlatItem(ModItems.HEROBRINE_RELIC.get(), ModelTemplates.FLAT_ITEM);
+        generateBattery(itemModels);
+        generateSmartChip(itemModels);
+        generateSmartChipCase(itemModels);
 
-        TextureMapping battery = new TextureMapping()
-                .put(texture0, TextureMapping.getItemTexture(ModItems.BATTERY.get()))
-                .put(texture1, new Material(Identifier.fromNamespaceAndPath(
-                        HerobrinesWorld.MOD_ID, "item/iron_block"
-                )))
-                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.BATTERY.get()));
-
-        Identifier batteryId = generateBattery().create(
-                ModItems.BATTERY.get(),
-                battery,
-                itemModels.modelOutput
-        );
-
-        itemModels.itemModelOutput.accept(
-                ModItems.BATTERY.get(),
-                ItemModelUtils.plainModel(batteryId)
-        );
-
-        TextureMapping smartChip = new TextureMapping()
-                .put(texture0, TextureMapping.getItemTexture(ModItems.SMART_CHIP.get()))
-                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.SMART_CHIP.get()));
-
-        Identifier smartChipId = generateSmartChip().create(
-                ModItems.SMART_CHIP.get(),
-                smartChip,
-                itemModels.modelOutput
-        );
-
-        itemModels.itemModelOutput.accept(
-                ModItems.SMART_CHIP.get(),
-                ItemModelUtils.plainModel(smartChipId)
-        );
-
-        TextureMapping smartChipCase = new TextureMapping()
-                .put(texture0, TextureMapping.getItemTexture(ModItems.SMART_CHIP_CASE.get()))
-                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.SMART_CHIP_CASE.get()));
-
-        Identifier smartChipCaseId = generateSmartChipCase().create(
-                ModItems.SMART_CHIP_CASE.get(),
-                smartChipCase,
-                itemModels.modelOutput
-        );
-
-        itemModels.itemModelOutput.accept(
-                ModItems.SMART_CHIP_CASE.get(),
-                ItemModelUtils.plainModel(smartChipCaseId)
-        );
-
-        itemModels.generateFlatItem(ModItems.PLATIN_INGOT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PLATINUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.HEROBRINE_BOSS_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ENTITY_303_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateSpear(ModItems.NATURE_SPEAR.get());
         itemModels.generateSpear(ModItems.FIRE_SPEAR.get());
         itemModels.generateSpear(ModItems.HEROBRINE_SPEAR.get());
-        itemModels.generateSpear(ModItems.PLATIN_SPEAR.get());
+        itemModels.generateSpear(ModItems.PLATINUM_SPEAR.get());
     }
 
     public BlockModelGenerators.BlockFamilyProvider family(BlockModelGenerators generators, Block block) {
@@ -1389,8 +1329,27 @@ public class ModModelProvider extends ModelProvider {
         );
     }
 
-    private ExtendedModelTemplate generateOreDetector() {
-        return ExtendedModelTemplateBuilder.builder()
+    private void generateMarkerBlock(BlockModelGenerators blockModels) {
+        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
+                .requiredTextureSlot(TextureSlot.PARTICLE)
+                .build();
+
+        TextureMapping textures = new TextureMapping()
+                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModBlocks.MARKER.asItem()));
+
+        Identifier markerId = template.create(
+                ModBlocks.MARKER.get(),
+                textures,
+                blockModels.modelOutput
+        );
+
+        blockModels.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(ModBlocks.MARKER.get(), BlockModelGenerators.plainVariant(markerId))
+        );
+    }
+
+    private void generateOreDetector(ItemModelGenerators itemModels) {
+        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
                 .parent(Identifier.withDefaultNamespace("item/generated"))
                 .requiredTextureSlot(texture0)
                 .requiredTextureSlot(texture1)
@@ -1582,6 +1541,22 @@ public class ModModelProvider extends ModelProvider {
                 .transform(ItemDisplayContext.ON_SHELF, transform -> transform
                         .rotation(0, -180, 0))
                 .build();
+
+        TextureMapping oreDetector = new TextureMapping()
+                .put(texture0, TextureMapping.getBlockTexture(Blocks.REDSTONE_BLOCK))
+                .put(texture1, TextureMapping.getBlockTexture(Blocks.POLISHED_BLACKSTONE_BRICKS))
+                .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(Blocks.POLISHED_BLACKSTONE_BRICKS));
+
+        Identifier oreDetectorId = template.create(
+                ModItems.ORE_DETECTOR.get(),
+                oreDetector,
+                itemModels.modelOutput
+        );
+
+        itemModels.itemModelOutput.accept(
+                ModItems.ORE_DETECTOR.get(),
+                ItemModelUtils.plainModel(oreDetectorId)
+        );
     }
 
     private void generateStandardCompassItem(ItemModelGenerators iMG, Item item) {
@@ -1597,8 +1572,8 @@ public class ModModelProvider extends ModelProvider {
                 );
     }
 
-    private ExtendedModelTemplate generateBattery() {
-        return ExtendedModelTemplateBuilder.builder()
+    private void generateBattery(ItemModelGenerators itemModels) {
+        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
                 .parent(Identifier.withDefaultNamespace("item/generated"))
                 .requiredTextureSlot(texture0)
                 .requiredTextureSlot(texture1)
@@ -1653,10 +1628,28 @@ public class ModModelProvider extends ModelProvider {
                 .transform(ItemDisplayContext.ON_SHELF, transform -> transform
                         .rotation(0, -180, 0))
                 .build();
+
+        TextureMapping battery = new TextureMapping()
+                .put(texture0, TextureMapping.getItemTexture(ModItems.BATTERY.get()))
+                .put(texture1, new Material(Identifier.fromNamespaceAndPath(
+                        HerobrinesWorld.MOD_ID, "item/iron_block"
+                )))
+                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.BATTERY.get()));
+
+        Identifier batteryId = template.create(
+                ModItems.BATTERY.get(),
+                battery,
+                itemModels.modelOutput
+        );
+
+        itemModels.itemModelOutput.accept(
+                ModItems.BATTERY.get(),
+                ItemModelUtils.plainModel(batteryId)
+        );
     }
 
-    private ExtendedModelTemplate generateSmartChip() {
-        return ExtendedModelTemplateBuilder.builder()
+    private void generateSmartChip(ItemModelGenerators itemModels) {
+        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
                 .parent(Identifier.withDefaultNamespace("item/generated"))
                 .requiredTextureSlot(texture0)
                 .requiredTextureSlot(TextureSlot.PARTICLE)
@@ -1819,10 +1812,25 @@ public class ModModelProvider extends ModelProvider {
                 .transform(ItemDisplayContext.ON_SHELF, transform -> transform
                         .rotation(0, -180, 0))
                 .build();
+
+        TextureMapping smartChip = new TextureMapping()
+                .put(texture0, TextureMapping.getItemTexture(ModItems.SMART_CHIP.get()))
+                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.SMART_CHIP.get()));
+
+        Identifier smartChipId = template.create(
+                ModItems.SMART_CHIP.get(),
+                smartChip,
+                itemModels.modelOutput
+        );
+
+        itemModels.itemModelOutput.accept(
+                ModItems.SMART_CHIP.get(),
+                ItemModelUtils.plainModel(smartChipId)
+        );
     }
 
-    private ExtendedModelTemplate generateSmartChipCase() {
-        return ExtendedModelTemplateBuilder.builder()
+    private void generateSmartChipCase(ItemModelGenerators itemModels) {
+        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
                 .parent(Identifier.withDefaultNamespace("item/generated"))
                 .requiredTextureSlot(texture0)
                 .requiredTextureSlot(TextureSlot.PARTICLE)
@@ -1971,5 +1979,20 @@ public class ModModelProvider extends ModelProvider {
                 .transform(ItemDisplayContext.ON_SHELF, transform -> transform
                         .rotation(0, -180, 0))
                 .build();
+
+        TextureMapping smartChipCase = new TextureMapping()
+                .put(texture0, TextureMapping.getItemTexture(ModItems.SMART_CHIP_CASE.get()))
+                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModItems.SMART_CHIP_CASE.get()));
+
+        Identifier smartChipCaseId = template.create(
+                ModItems.SMART_CHIP_CASE.get(),
+                smartChipCase,
+                itemModels.modelOutput
+        );
+
+        itemModels.itemModelOutput.accept(
+                ModItems.SMART_CHIP_CASE.get(),
+                ItemModelUtils.plainModel(smartChipCaseId)
+        );
     }
 }

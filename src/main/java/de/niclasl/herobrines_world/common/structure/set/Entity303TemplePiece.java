@@ -31,12 +31,17 @@ public class Entity303TemplePiece extends ScatteredFeaturePiece {
             StructureManager structureManager,
             ChunkGenerator chunkGenerator,
             RandomSource randomSource,
-            BoundingBox boundingBox,
+            BoundingBox bounds,
             ChunkPos chunkPos,
             BlockPos blockPos
     ) {
         StructureAPI api = HWRegistries.structures();
 
-        api.spawnStructure(level, HWStructureTypes.ENTITY_303_TEMPLE.id(), blockPos);
+        api.spawnStructure(
+                level,
+                HWStructureTypes.ENTITY_303_TEMPLE.structureId(),
+                blockPos,
+                bounds
+        );
     }
 }

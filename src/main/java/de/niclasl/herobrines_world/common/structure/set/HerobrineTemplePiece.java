@@ -31,12 +31,17 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
             StructureManager structureManager,
             ChunkGenerator chunkGenerator,
             RandomSource randomSource,
-            BoundingBox boundingBox,
+            BoundingBox bounds,
             ChunkPos chunkPos,
             BlockPos blockPos
     ) {
         StructureAPI api = HWRegistries.structures();
 
-        api.spawnStructure(level, HWStructureTypes.HEROBRINE_TEMPLE.id(), blockPos);
+        api.spawnStructure(
+                level,
+                HWStructureTypes.HEROBRINE_TEMPLE.structureId(),
+                blockPos,
+                bounds
+        );
     }
 }

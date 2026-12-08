@@ -3,10 +3,14 @@ package de.niclasl.herobrines_world.common.boss;
 import de.niclasl.herobrines_world_api.boss.*;
 import de.niclasl.herobrines_world_api.event.BossSpawnEvent;
 import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.herobrines_world_api.structure.BossArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.common.NeoForge;
+
+import java.util.Map;
+import java.util.UUID;
 
 public class BossSpawner {
 
@@ -29,10 +33,24 @@ public class BossSpawner {
 
         actualBoss.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
 
+        BossArenaStorage storage = BossArenaStorage.get(level);
+
+        Map.Entry<UUID, BossArena> entry = storage.getArenas()
+                .entrySet()
+                .stream()
+                .filter(arena -> arena.getValue().contains(pos))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "No boss arena found at " + pos
+                ));
+
+        UUID arenaId = entry.getKey();
+
         BossContext bossContext = new BossContext(level, actualBoss, BossFightState.STARTING);
         BossFightManager manager = BossFightManager.get(level);
 
         actualBoss.setBossContext(bossContext);
+        actualBoss.setArenaID(arenaId);
 
         actualBoss.setHealth(1.0F);
 

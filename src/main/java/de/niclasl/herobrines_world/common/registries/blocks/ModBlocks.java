@@ -124,6 +124,9 @@ public class ModBlocks {
 	public static final DeferredBlock<Block> BOSS_SPAWNER = registerBlock("boss_spawner",
 			(properties) -> new BossSpawnBlock(properties.strength(-1f, 3600000f).noLootTable()));
 
+    public static final DeferredBlock<Block> MARKER = registerBlock("marker",
+            (properties) -> new MarkerBlock(properties.replaceable().noCollision().noLootTable().noTerrainParticles().pushReaction(PushReaction.DESTROY)));
+
 	public static ResourceKey<Block> getRK(Block block) {
 		return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
 	}

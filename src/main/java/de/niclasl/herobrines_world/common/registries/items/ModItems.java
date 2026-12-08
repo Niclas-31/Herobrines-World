@@ -135,28 +135,28 @@ public class ModItems {
 			(properties) -> new HoeItem(
 					ModToolTiers.HEROBRINE, 5.8f, -2.6f, properties));
 
-	public static final DeferredItem<Item> PLATIN_SWORD = ITEMS.registerItem(
-			"platin_sword",
+	public static final DeferredItem<Item> PLATINUM_SWORD = ITEMS.registerItem(
+			"platinum_sword",
 			(properties) -> new Item(
 					properties.sword(ModToolTiers.PLATIN, 6f, -2f)));
 
-	public static final DeferredItem<Item> PLATIN_SHOVEL = ITEMS.registerItem(
-			"platin_shovel",
+	public static final DeferredItem<Item> PLATINUM_SHOVEL = ITEMS.registerItem(
+			"platinum_shovel",
 			(properties) -> new ShovelItem(
 					ModToolTiers.PLATIN, 2f, -2.6f, properties));
 
-	public static final DeferredItem<Item> PLATIN_PICKAXE = ITEMS.registerItem(
-			"platin_pickaxe",
+	public static final DeferredItem<Item> PLATINUM_PICKAXE = ITEMS.registerItem(
+			"platinum_pickaxe",
 			(properties) -> new Item(
 					properties.pickaxe(ModToolTiers.PLATIN, 2f, -2.4f)));
 
-	public static final DeferredItem<Item> PLATIN_AXE = ITEMS.registerItem(
-			"platin_axe",
+	public static final DeferredItem<Item> PLATINUM_AXE = ITEMS.registerItem(
+			"platinum_axe",
 			(properties) -> new AxeItem(
 					ModToolTiers.PLATIN, 22f, -2.6f, properties));
 
-	public static final DeferredItem<Item> PLATIN_HOE = ITEMS.registerItem(
-			"platin_hoe",
+	public static final DeferredItem<Item> PLATINUM_HOE = ITEMS.registerItem(
+			"platinum_hoe",
 			(properties) -> new HoeItem(
 					ModToolTiers.PLATIN, 6f, -2.4f, properties));
 
@@ -220,23 +220,23 @@ public class ModItems {
 			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.HEROBRINE_ARMOR_MATERIAL,
 					ArmorType.BOOTS)));
 
-	public static final DeferredItem<Item> PLATIN_HELMET = ITEMS.registerItem(
-			"platin_helmet",
+	public static final DeferredItem<Item> PLATINUM_HELMET = ITEMS.registerItem(
+			"platinum_helmet",
 			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.PLATIN_ARMOR_MATERIAL,
 					ArmorType.HELMET)));
 
-	public static final DeferredItem<Item> PLATIN_CHESTPLATE = ITEMS.registerItem(
-			"platin_chestplate",
+	public static final DeferredItem<Item> PLATINUM_CHESTPLATE = ITEMS.registerItem(
+			"platinum_chestplate",
 			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.PLATIN_ARMOR_MATERIAL,
 					ArmorType.CHESTPLATE)));
 
-	public static final DeferredItem<Item> PLATIN_LEGGINGS = ITEMS.registerItem(
-			"platin_leggings",
+	public static final DeferredItem<Item> PLATINUM_LEGGINGS = ITEMS.registerItem(
+			"platinum_leggings",
 			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.PLATIN_ARMOR_MATERIAL,
 					ArmorType.LEGGINGS)));
 
-	public static final DeferredItem<Item> PLATIN_BOOTS = ITEMS.registerItem(
-			"platin_boots",
+	public static final DeferredItem<Item> PLATINUM_BOOTS = ITEMS.registerItem(
+			"platinum_boots",
 			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.PLATIN_ARMOR_MATERIAL,
 					ArmorType.BOOTS)));
 
@@ -278,8 +278,8 @@ public class ModItems {
 			(properties) -> new Item(properties.rarity(Rarity.EPIC).stacksTo(1))
 	);
 
-	public static final DeferredItem<Item> PLATIN_INGOT = ITEMS.registerItem(
-			"platin_ingot",
+	public static final DeferredItem<Item> PLATINUM_INGOT = ITEMS.registerItem(
+			"platinum_ingot",
 			(properties) -> new Item(properties.rarity(Rarity.RARE))
 	);
 
@@ -309,8 +309,8 @@ public class ModItems {
             (properties) -> new Item(properties.spear(ModToolTiers.HEROBRINE, 1.1F, 1.125F, 0.45F, 2.8F, 9.5F, 6.0F, 5.1F, 9.25F, 4.6F))
     );
 
-    public static final DeferredItem<Item> PLATIN_SPEAR = ITEMS.registerItem(
-            "platin_spear",
+    public static final DeferredItem<Item> PLATINUM_SPEAR = ITEMS.registerItem(
+            "platinum_spear",
             (properties) -> new Item(properties.spear(ModToolTiers.PLATIN, 1.0F, 1.115F, 0.35F, 2.6F, 9.0F, 6.2F, 5.1F, 9.0F, 4.6F))
     );
 

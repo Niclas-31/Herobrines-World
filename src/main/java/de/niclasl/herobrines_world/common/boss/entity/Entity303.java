@@ -4,7 +4,6 @@ import de.niclasl.herobrines_world.common.boss.BossFightManager;
 import de.niclasl.herobrines_world.common.boss.BossManager;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
 import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
-import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
 import de.niclasl.herobrines_world_api.boss.*;
 import de.niclasl.herobrines_world_api.event.BossDeathEvent;
@@ -117,7 +116,7 @@ public class Entity303 extends Boss {
             if (this.getHealth() >= this.getMaxHealth()) {
                 if (level() instanceof ServerLevel level) {
                     BossFightManager manager = BossFightManager.get(level);
-                    manager.startFight(HWStructureTypes.ENTITY_303_TEMPLE.id());
+                    manager.startFight(getArenaID());
                 }
 
                 bossContext.setState(BossFightState.ACTIVE);

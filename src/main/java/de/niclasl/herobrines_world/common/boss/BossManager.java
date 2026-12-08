@@ -1,6 +1,6 @@
 package de.niclasl.herobrines_world.common.boss;
 
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerLevelAccessor;
 
 public class BossManager {
 
@@ -10,7 +10,7 @@ public class BossManager {
         return instance;
     }
 
-    public BossFightManager getFightManager(ServerLevel level) {
+    public BossFightManager getFightManager(ServerLevelAccessor level) {
         return BossFightManager.get(level);
     }
 }
