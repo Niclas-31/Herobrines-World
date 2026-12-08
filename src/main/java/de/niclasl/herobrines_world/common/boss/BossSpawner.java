@@ -44,19 +44,20 @@ public class BossSpawner {
                         "No boss arena found at " + pos
                 ));
 
-        UUID arenaId = entry.getKey();
+        UUID structureId = entry.getKey();
+        BossArena arena = entry.getValue();
 
         BossContext bossContext = new BossContext(level, actualBoss, BossFightState.STARTING);
+
         BossFightManager manager = BossFightManager.get(level);
 
-        actualBoss.setBossContext(bossContext);
-        actualBoss.setArenaID(arenaId);
-
+        actualBoss.setContext(bossContext);
+        actualBoss.setArenaID(structureId);
         actualBoss.setHealth(1.0F);
 
         level.addFreshEntity(actualBoss);
 
-        manager.setState(BossFightState.STARTING);
+        manager.closeEntrance(level, arena.entrancePositions());
 
         NeoForge.EVENT_BUS.post(new BossSpawnEvent(level, pos, actualBoss.getBossType(), actualBoss));
     }

@@ -96,7 +96,6 @@ public class ModModelProvider extends ModelProvider {
         generateAutoFarmer(blockModels);
         generateBatteryCharger(blockModels);
         generateBossSpawner(blockModels);
-        generateMarkerBlock(blockModels);
 
         itemModels.generateFlatItem(ModItems.HEROBRINE_DIAMOND.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ASH_INGOT.get(), ModelTemplates.FLAT_ITEM);
@@ -1326,25 +1325,6 @@ public class ModModelProvider extends ModelProvider {
                         .with(PropertyDispatch.initial(BossSpawnBlock.FRAGMENT_TYPE)
                                 .select(BossFragmentType.HEROBRINE, BlockModelGenerators.plainVariant(bossSpawnerId))
                                 .select(BossFragmentType.ENTITY_303, BlockModelGenerators.plainVariant(bossSpawnerId)))
-        );
-    }
-
-    private void generateMarkerBlock(BlockModelGenerators blockModels) {
-        ExtendedModelTemplate template = ExtendedModelTemplateBuilder.builder()
-                .requiredTextureSlot(TextureSlot.PARTICLE)
-                .build();
-
-        TextureMapping textures = new TextureMapping()
-                .put(TextureSlot.PARTICLE, TextureMapping.getItemTexture(ModBlocks.MARKER.asItem()));
-
-        Identifier markerId = template.create(
-                ModBlocks.MARKER.get(),
-                textures,
-                blockModels.modelOutput
-        );
-
-        blockModels.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(ModBlocks.MARKER.get(), BlockModelGenerators.plainVariant(markerId))
         );
     }
 

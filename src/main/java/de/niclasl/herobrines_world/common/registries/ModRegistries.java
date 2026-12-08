@@ -20,9 +20,7 @@ import de.niclasl.herobrines_world.common.registries.villagers.ModVillagers;
 import de.niclasl.herobrines_world.common.structure.ModStructurePieceType;
 import de.niclasl.herobrines_world.common.structure.ModStructureType;
 import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
-import de.niclasl.herobrines_world.common.structure.boss.StructureManager;
 import de.niclasl.herobrines_world.common.util.variables.ModVariables;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
 import net.neoforged.bus.api.IEventBus;
 
 public class ModRegistries {
@@ -32,8 +30,6 @@ public class ModRegistries {
         HWStructureTypes.register();
         BossTypeImpl.register();
         BossImpl.register();
-
-        HWRegistries.registerStructureAPI(new StructureManager());
 
         ModCreativeModeTabs.register(eventBus);
 

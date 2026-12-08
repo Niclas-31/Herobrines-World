@@ -3,7 +3,6 @@ package de.niclasl.herobrines_world.common.boss;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.boss.BossFightState;
 import de.niclasl.herobrines_world_api.structure.BossArena;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
@@ -19,11 +18,8 @@ public class BossArenaStorage extends SavedData {
 
     public static final Codec<BossArenaStorage> CODEC =
             RecordCodecBuilder.create(instance -> instance.group(
-                    Codec.unboundedMap(UUIDUtil.CODEC, BossArena.CODEC).fieldOf("arenas")
-                            .forGetter(storage -> storage.arenas),
-                    BossFightState.CODEC
-                            .optionalFieldOf("fight_state", BossFightState.NOT_STARTED)
-                            .forGetter(BossArenaStorage::getState)
+                    Codec.unboundedMap(UUIDUtil.STRING_CODEC, BossArena.CODEC).fieldOf("arenas")
+                            .forGetter(storage -> storage.arenas)
             ).apply(instance, BossArenaStorage::new));
 
     public static final SavedDataType<BossArenaStorage> TYPE =
@@ -32,7 +28,6 @@ public class BossArenaStorage extends SavedData {
                     BossArenaStorage::new, CODEC);
 
     private final Map<UUID, BossArena> arenas = new HashMap<>();
-    private BossFightState state = BossFightState.NOT_STARTED;
 
     public static BossArenaStorage get(ServerLevel level) {
         return level.getDataStorage().computeIfAbsent(TYPE);
@@ -40,20 +35,8 @@ public class BossArenaStorage extends SavedData {
 
     private BossArenaStorage() {}
 
-    private BossArenaStorage(Map<UUID, BossArena> arenas, BossFightState state) {
+    private BossArenaStorage(Map<UUID, BossArena> arenas) {
         this.arenas.putAll(arenas);
-        this.state = state;
-    }
-
-    public BossFightState getState() {
-        return state;
-    }
-
-    public void setState(BossFightState state) {
-        if (this.state != state) {
-            this.state = state;
-            setDirty();
-        }
     }
 
     public void setArena(UUID structureId, BossArena arena) {

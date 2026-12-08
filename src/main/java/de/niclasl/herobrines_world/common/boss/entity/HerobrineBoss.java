@@ -1,7 +1,6 @@
 package de.niclasl.herobrines_world.common.boss.entity;
 
 import de.niclasl.herobrines_world.common.boss.BossFightManager;
-import de.niclasl.herobrines_world.common.boss.BossManager;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
 import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
 import de.niclasl.herobrines_world.common.registries.components.ModDataComponents;
@@ -59,9 +58,6 @@ public class HerobrineBoss extends Boss {
 					ServerBossEvent.BossBarOverlay.NOTCHED_12
 			);
 
-	private BossContext bossContext;
-    private static final BossManager manager = BossManager.get();
-
 	private BossPhase phase = BossPhase.PHASE_1;
 	private final Random random = new Random();
 
@@ -76,7 +72,7 @@ public class HerobrineBoss extends Boss {
 	public HerobrineBoss(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
 
-		this.bossContext = new BossContext(level, this, BossFightState.NOT_STARTED);
+		this.context = new BossContext(level, this, BossFightState.NOT_STARTED);
 		this.moveControl = new FlyingMoveControl<>(this, 10, false);
 
 		this.xpReward = 500;
@@ -130,7 +126,7 @@ public class HerobrineBoss extends Boss {
 	public void tick() {
 		super.tick();
 
-		BossFightState state = bossContext.getState();
+		BossFightState state = context.getState();
 
 		if (state == BossFightState.STARTING) {
 			this.setInvulnerable(true);
@@ -144,12 +140,7 @@ public class HerobrineBoss extends Boss {
 			}
 
 			if (this.getHealth() >= this.getMaxHealth()) {
-				if (level() instanceof ServerLevel level) {
-					BossFightManager manager = BossFightManager.get(level);
-					manager.startFight(getArenaID());
-				}
-
-				bossContext.setState(BossFightState.ACTIVE);
+				context.setState(BossFightState.ACTIVE);
 
 				this.setInvulnerable(false);
 				this.setNoAi(false);
@@ -166,13 +157,13 @@ public class HerobrineBoss extends Boss {
 		output.putBoolean("OwnedBoss", ownedBoss);
 
 		output.store("phase", BossPhase.CODEC, phase);
-		output.store("fight_state", BossFightState.CODEC, bossContext.getState());
+		output.store("fight_state", BossFightState.CODEC, context.getState());
 
-		output.putInt("abilityCooldown", bossContext.getAbilityCooldown());
-		output.putInt("minionCooldown", bossContext.getMinionCooldown());
-		output.putInt("healCooldown", bossContext.getHealCooldown());
-		output.putInt("healChargeTicks", bossContext.getHealChargeTicks());
-		output.putBoolean("healing", bossContext.isHealing());
+		output.putInt("abilityCooldown", context.getAbilityCooldown());
+		output.putInt("minionCooldown", context.getMinionCooldown());
+		output.putInt("healCooldown", context.getHealCooldown());
+		output.putInt("healChargeTicks", context.getHealChargeTicks());
+		output.putBoolean("healing", context.isHealing());
 	}
 
 	@Override
@@ -196,13 +187,13 @@ public class HerobrineBoss extends Boss {
 
 		BossFightState state = input.read("fight_state", BossFightState.CODEC).orElse(BossFightState.NOT_STARTED);
 
-		bossContext.setState(state);
+		context.setState(state);
 
-		bossContext.setAbilityCooldown(input.getIntOr("abilityCooldown", 0));
-		bossContext.setMinionCooldown(input.getIntOr("minionCooldown", 0));
-		bossContext.setHealCooldown(input.getIntOr("healCooldown", 0));
-		bossContext.setHealChargeTicks(input.getIntOr("healChargeTicks", 0));
-		bossContext.setHealing(input.getBooleanOr("healing", false));
+		context.setAbilityCooldown(input.getIntOr("abilityCooldown", 0));
+		context.setMinionCooldown(input.getIntOr("minionCooldown", 0));
+		context.setHealCooldown(input.getIntOr("healCooldown", 0));
+		context.setHealChargeTicks(input.getIntOr("healChargeTicks", 0));
+		context.setHealing(input.getBooleanOr("healing", false));
 	}
 
 	@Override
@@ -239,11 +230,6 @@ public class HerobrineBoss extends Boss {
 	}
 
 	@Override
-	public void setBossContext(BossContext bossContext) {
-		this.bossContext = bossContext;
-	}
-
-	@Override
 	public void startSeenByPlayer(@NotNull ServerPlayer player) {
 		if (hideBossBar) return;
 		super.startSeenByPlayer(player);
@@ -273,11 +259,11 @@ public class HerobrineBoss extends Boss {
 	protected void customServerAiStep(@NotNull ServerLevel level) {
 		super.customServerAiStep(level);
 
-		if (bossContext == null) {
+		if (context == null) {
 			return;
 		}
 
-		bossContext.tick();
+		context.tick();
 
 		updateAbilities();
 		updateTarget();
@@ -293,11 +279,11 @@ public class HerobrineBoss extends Boss {
 			return false;
 		}
 
-		if (bossContext == null) {
+		if (context == null) {
 			return super.hurtServer(level, source, amount);
 		}
 
-		if (bossContext.getState() != BossFightState.ACTIVE) {
+		if (context.getState() != BossFightState.ACTIVE) {
 			return false;
 		}
 
@@ -307,8 +293,9 @@ public class HerobrineBoss extends Boss {
 				return false;
 			}
 
-			bossContext.setState(BossFightState.DEFEATED);
-			manager.getFightManager(level).endFight();
+			context.setState(BossFightState.DEFEATED);
+            BossFightManager manager = BossFightManager.get(level);
+			manager.endFight(this, level);
 
 			return super.hurtServer(level, source, amount);
 		}
@@ -329,8 +316,8 @@ public class HerobrineBoss extends Boss {
 
 		applyPhaseAttributes();
 
-		bossContext.setAbilityCooldown(0);
-		bossContext.setMinionCooldown(0);
+		context.setAbilityCooldown(0);
+		context.setMinionCooldown(0);
 	}
 
     private void applyPhaseAttributes() {
@@ -359,15 +346,15 @@ public class HerobrineBoss extends Boss {
 		) {
 			List<EntityType<?>> entities = List.of(EntityTypes.ZOMBIE);
 
-			AbilityImpl.SUMMON.execute(bossContext, 2, entities);
+			AbilityImpl.SUMMON.execute(context, 2, entities);
 		}
 
 		if (phase == BossPhase.PHASE_3) {
-			AbilityImpl.FIREBALL.execute(bossContext, 3);
+			AbilityImpl.FIREBALL.execute(context, 3);
 		}
 
 		if (phase == BossPhase.PHASE_2 || phase == BossPhase.PHASE_3) {
-			AbilityImpl.HEALING.execute(bossContext, 10);
+			AbilityImpl.HEALING.execute(context, 10);
 		}
 	}
 
