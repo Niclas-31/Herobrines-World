@@ -16,6 +16,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -30,7 +31,7 @@ import java.util.*;
 public class HerobrineTemplePiece extends ScatteredFeaturePiece {
 
     private static final String TEMPLATE_PATH =
-            "/data/herobrines_world/structures/herobrine_temple.nbt";
+            "/data/herobrines_world/structure/herobrine_temple.nbt";
 
     private static volatile List<TemplateBlock> cachedBlocks;
     private static volatile List<BlockPos> cachedMarkerPositions;
@@ -40,10 +41,10 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
     private boolean postEventFired;
     private final Set<Long> processedChunks = new HashSet<>();
 
-    public HerobrineTemplePiece(int west, int north) {
+    public HerobrineTemplePiece(int west, int floor, int north) {
         super(
                 ModStructurePieceType.HEROBRINE_TEMPLE_PIECE.get(),
-                west, 64, north,
+                west, floor, north,
                 47, 14, 47,
                 Direction.SOUTH
         );
@@ -101,9 +102,13 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
         List<TemplateBlock> blocks = getTemplateBlocks(level);
 
         for (TemplateBlock block : blocks) {
+            BlockState state = block.state();
+
+            state = state.mirror(Mirror.LEFT_RIGHT);
+
             placeBlock(
                     level,
-                    block.state(),
+                    state,
                     block.x(),
                     block.y(),
                     block.z(),
@@ -136,7 +141,7 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
         return processedChunks.size() >= expectedChunks;
     }
 
-    private static List<TemplateBlock> getTemplateBlocks(WorldGenLevel level) {
+    private List<TemplateBlock> getTemplateBlocks(WorldGenLevel level) {
         if (cachedBlocks != null) {
             return cachedBlocks;
         }
@@ -146,19 +151,13 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
                 return cachedBlocks;
             }
 
-            try (InputStream input =
-                         HerobrinesWorld.class.getResourceAsStream(TEMPLATE_PATH)) {
+            try (InputStream input = HerobrinesWorld.class.getResourceAsStream(TEMPLATE_PATH)) {
 
                 if (input == null) {
-                    throw new IllegalStateException(
-                            "Could not find structure: " + TEMPLATE_PATH
-                    );
+                    throw new IllegalStateException("Could not find structure: " + TEMPLATE_PATH);
                 }
 
-                CompoundTag root = NbtIo.readCompressed(
-                        input,
-                        NbtAccounter.unlimitedHeap()
-                );
+                CompoundTag root = NbtIo.readCompressed(input, NbtAccounter.unlimitedHeap());
 
                 ListTag entities = root.getListOrEmpty("entities");
 
@@ -172,20 +171,17 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
                         continue;
                     }
 
-                    int[] blockPos = entity.getIntArray("blockPos")
-                            .orElseThrow();
+                    ListTag blockPos = entity.getListOrEmpty("blockPos");
 
-                    if (blockPos.length != 3) {
-                        continue;
+                    if (blockPos.size() != 3) {
+                        throw new IllegalStateException("Invalid marker position at entity index " + i);
                     }
 
-                    markerPositions.add(
-                            new BlockPos(
-                                    blockPos[0],
-                                    blockPos[1],
-                                    blockPos[2]
-                            )
-                    );
+                    int x = blockPos.getInt(0).orElseThrow();
+                    int y = blockPos.getInt(1).orElseThrow();
+                    int z = blockPos.getInt(2).orElseThrow();
+
+                    markerPositions.add(new BlockPos(x, y, z));
                 }
 
                 cachedMarkerPositions = List.copyOf(markerPositions);
@@ -193,18 +189,12 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
                 ListTag palette = root.getListOrEmpty("palette");
                 ListTag blocks = root.getListOrEmpty("blocks");
 
-                HolderLookup<Block> blockLookup =
-                        level.registryAccess().lookupOrThrow(Registries.BLOCK);
+                HolderLookup<Block> blockLookup = level.registryAccess().lookupOrThrow(Registries.BLOCK);
 
                 List<BlockState> states = new ArrayList<>();
 
                 for (int i = 0; i < palette.size(); i++) {
-                    states.add(
-                            NbtUtils.readBlockState(
-                                    blockLookup,
-                                    palette.getCompoundOrEmpty(i)
-                            )
-                    );
+                    states.add(NbtUtils.readBlockState(blockLookup, palette.getCompoundOrEmpty(i)));
                 }
 
                 List<TemplateBlock> result = new ArrayList<>(blocks.size());
@@ -212,23 +202,21 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
                 for (int i = 0; i < blocks.size(); i++) {
                     CompoundTag block = blocks.getCompoundOrEmpty(i);
 
-                    int[] pos = block.getIntArray("pos")
-                            .orElseThrow();
+                    ListTag pos = block.getListOrEmpty("pos");
 
-                    int stateIndex = block.getIntOr("state", -1);
+                    int stateIndex = block.getIntOr("state", 0);
 
-                    if (pos.length != 3 ||
-                            stateIndex < 0 ||
-                            stateIndex >= states.size()) {
+                    if (pos.size() != 3 || stateIndex < 0 || stateIndex >= states.size()) {
                         continue;
                     }
 
-                    result.add(new TemplateBlock(
-                            pos[0],
-                            pos[1],
-                            pos[2],
-                            states.get(stateIndex)
-                    ));
+                    int x = pos.getInt(0).orElseThrow();
+                    int y = pos.getInt(1).orElseThrow();
+                    int z = pos.getInt(2).orElseThrow();
+
+                    BlockState state = states.get(stateIndex);
+
+                    result.add(new TemplateBlock(x, y, z, state));
                 }
 
                 cachedBlocks = List.copyOf(result);
@@ -236,27 +224,21 @@ public class HerobrineTemplePiece extends ScatteredFeaturePiece {
                 return cachedBlocks;
 
             } catch (IOException exception) {
-                throw new IllegalStateException(
-                        "Failed to load Herobrine Temple NBT",
-                        exception
-                );
+                throw new IllegalStateException("Failed to load Herobrine Temple NBT", exception);
             }
         }
     }
 
     private void registerArena(WorldGenLevel level) {
         List<BlockPos> worldMarkers = cachedMarkerPositions.stream()
-                .map(pos -> getWorldPos(
-                        pos.getX(),
-                        pos.getY(),
-                        pos.getZ()
-                ).immutable())
-                .toList();
+                .map(pos -> getWorldPos(pos.getX(), pos.getY(), pos.getZ()).immutable()).toList();
 
         BossArena arena = new BossArena(getBoundingBox(), worldMarkers);
 
         BossFightManager manager = BossFightManager.get(level);
         manager.setArena(structureId, arena);
+
+        HerobrinesWorld.LOGGER.info("Arena registriert!");
     }
 
     private record TemplateBlock(

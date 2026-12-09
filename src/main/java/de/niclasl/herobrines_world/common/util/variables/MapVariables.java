@@ -6,14 +6,11 @@ import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.UUID;
 
 public class MapVariables extends SavedData {
@@ -102,11 +99,7 @@ public class MapVariables extends SavedData {
 
     public static MapVariables clientSide = new MapVariables();
 
-    public static MapVariables get(LevelAccessor world) {
-        if (world instanceof ServerLevelAccessor serverLevelAccessor) {
-            return Objects.requireNonNull(serverLevelAccessor.getServer()).getDataStorage().computeIfAbsent(MapVariables.TYPE);
-        } else {
-            return clientSide;
-        }
+    public static MapVariables getClientSide() {
+        return clientSide;
     }
 }

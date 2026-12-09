@@ -283,19 +283,11 @@ public class HerobrineBoss extends Boss {
 			return super.hurtServer(level, source, amount);
 		}
 
-		if (context.getState() != BossFightState.ACTIVE) {
-			return false;
-		}
-
 		if (getHealth() - amount <= 0) {
 			if (phase != BossPhase.PHASE_3) {
 				nextPhase();
 				return false;
 			}
-
-			context.setState(BossFightState.DEFEATED);
-            BossFightManager manager = BossFightManager.get(level);
-			manager.endFight(this, level);
 
 			return super.hurtServer(level, source, amount);
 		}
@@ -423,6 +415,10 @@ public class HerobrineBoss extends Boss {
 			map.markSyncDirty();
 			player.sendSystemMessage(Component.translatable("entity.herobrines_world.herobrine_boss.defeated"));
 		}
+
+        context.setState(BossFightState.DEFEATED);
+        BossFightManager manager = BossFightManager.get(level);
+        manager.endFight(this, level);
 
 		NeoForge.EVENT_BUS.post(new BossDeathEvent(level, blockPosition(), this.getBossType(), this));
 	}

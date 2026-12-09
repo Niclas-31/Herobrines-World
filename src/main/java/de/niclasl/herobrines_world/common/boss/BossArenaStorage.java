@@ -6,7 +6,6 @@ import de.niclasl.herobrines_world.HerobrinesWorld;
 import de.niclasl.herobrines_world_api.structure.BossArena;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -28,10 +27,6 @@ public class BossArenaStorage extends SavedData {
                     BossArenaStorage::new, CODEC);
 
     private final Map<UUID, BossArena> arenas = new HashMap<>();
-
-    public static BossArenaStorage get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(TYPE);
-    }
 
     private BossArenaStorage() {}
 

@@ -18,22 +18,18 @@ public class BossSpawner {
         BossFactory factory = HWRegistries.BOSSES.get(bossId);
 
         if (factory == null) {
-            throw new IllegalStateException(
-                    "Unknown boss: " + bossId
-            );
+            throw new IllegalStateException("Unknown boss: " + bossId);
         }
 
         IBoss boss = factory.create(level);
 
         if (!(boss instanceof Boss actualBoss)) {
-            throw new IllegalStateException(
-                    "Registered boss is not a Boss: " + bossId
-            );
+            throw new IllegalStateException("Registered boss is not a Boss: " + bossId);
         }
 
         actualBoss.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
 
-        BossArenaStorage storage = BossArenaStorage.get(level);
+        BossArenaStorage storage = level.getServer().getDataStorage().computeIfAbsent(BossArenaStorage.TYPE);
 
         Map.Entry<UUID, BossArena> entry = storage.getArenas()
                 .entrySet()

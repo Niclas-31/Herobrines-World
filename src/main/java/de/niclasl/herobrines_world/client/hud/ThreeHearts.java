@@ -10,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,7 +32,6 @@ public class ThreeHearts {
 
 		Minecraft mc = Minecraft.getInstance();
 		Player player = mc.player;
-        Level level = mc.level;
 
 		if (player == null) return;
 
@@ -41,7 +39,7 @@ public class ThreeHearts {
 		int h = event.getGuiGraphics().guiHeight();
 
 		PlayerVariables vars = player.getData(ModVariables.PLAYER_VARIABLES);
-        MapVariables map = MapVariables.get(level);
+        MapVariables map = MapVariables.getClientSide();
 
 		boolean gamemode = getEntityGameType(player) == GameType.SURVIVAL
 				|| getEntityGameType(player) == GameType.ADVENTURE;

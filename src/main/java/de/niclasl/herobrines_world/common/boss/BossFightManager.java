@@ -1,9 +1,14 @@
 package de.niclasl.herobrines_world.common.boss;
 
-import de.niclasl.herobrines_world_api.boss.BossFightState;
+import de.niclasl.herobrines_world_api.boss.Boss;
+import de.niclasl.herobrines_world_api.boss.BossContext;
 import de.niclasl.herobrines_world_api.structure.BossArena;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -14,11 +19,8 @@ public class BossFightManager {
 
     private final BossArenaStorage storage;
 
-    private BossFightState state;
-
     private BossFightManager(BossArenaStorage storage) {
         this.storage = storage;
-        this.state = storage.getState();
     }
 
     public static BossFightManager get(ServerLevelAccessor level) {
@@ -38,24 +40,46 @@ public class BossFightManager {
         storage.setArena(structureId, arena);
     }
 
-    public BossFightState getState() {
-        return state;
-    }
+    public void endFight(Boss boss, ServerLevel level) {
+        BossContext context = boss.getContext();
 
-    public void setState(BossFightState state) {
-        this.state = state;
-        storage.setState(state);
-    }
-
-    public void startFight(UUID structureId) {
-        if (!storage.getArena(structureId).isActive()) {
+        if (context == null) {
             return;
         }
 
-        state = BossFightState.ACTIVE;
+        UUID structureId = boss.getArenaID();
+        BossArena arena = storage.getArena(structureId);
+
+        if (arena == null) {
+            return;
+        }
+
+        openEntrance(level, arena.entrancePositions());
     }
 
-    public void endFight() {
-        state = BossFightState.NOT_STARTED;
+    public void closeEntrance(ServerLevel level, List<BlockPos> positions) {
+        for (BlockPos pos : positions) {
+            int chunkX = pos.getX() >> 4;
+            int chunkZ = pos.getZ() >> 4;
+
+            if (!level.hasChunk(chunkX, chunkZ)) {
+                continue;
+            }
+
+            level.setBlock(pos, Blocks.BARRIER.defaultBlockState(), 3);
+        }
+    }
+
+    public void openEntrance(ServerLevel level, List<BlockPos> positions) {
+        for (BlockPos pos : positions) {
+            int chunkX = pos.getX() >> 4;
+            int chunkZ = pos.getZ() >> 4;
+
+            if (!level.hasChunk(chunkX, chunkZ)) {
+                continue;
+            }
+
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        }
     }
 }
