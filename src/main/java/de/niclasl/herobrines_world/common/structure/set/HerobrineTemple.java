@@ -35,7 +35,7 @@ public class HerobrineTemple extends Structure {
                 context,
                 Heightmap.Types.WORLD_SURFACE_WG,
                 builder -> builder.addPiece(
-                        new HerobrineTemplePiece(west, floor, north)
+                        new HerobrineTemplePiece(west, floor + 1, north)
                 )
         );
     }

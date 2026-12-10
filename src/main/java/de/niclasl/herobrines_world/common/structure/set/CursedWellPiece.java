@@ -43,13 +43,6 @@ public class CursedWellPiece extends ScatteredFeaturePiece {
     ) {
         if (this.updateHeightPositionToLowestGroundHeight(level, -42)) {
 
-            this.placeBlock(
-                    level,
-                    Blocks.GOLD_BLOCK.defaultBlockState(),
-                    0, 45, 0,
-                    box
-            );
-
             this.generateMossyWall(
                     level,
                     box,

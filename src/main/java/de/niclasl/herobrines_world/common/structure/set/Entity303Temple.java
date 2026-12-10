@@ -35,7 +35,7 @@ public class Entity303Temple extends Structure {
                 context,
                 Heightmap.Types.WORLD_SURFACE_WG,
                 builder -> builder.addPiece(
-                        new Entity303TemplePiece(west, floor, north)
+                        new Entity303TemplePiece(west, floor + 1, north)
                 )
         );
     }
