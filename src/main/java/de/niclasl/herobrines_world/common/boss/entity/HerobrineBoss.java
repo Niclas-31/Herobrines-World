@@ -69,6 +69,8 @@ public class HerobrineBoss extends Boss {
 	private boolean hideBossBar;
 	private boolean ownedBoss = false;
 
+    private float initialMaxHealth;
+
 	public HerobrineBoss(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
 
@@ -140,6 +142,8 @@ public class HerobrineBoss extends Boss {
 			}
 
 			if (this.getHealth() >= this.getMaxHealth()) {
+                initialMaxHealth = getMaxHealth();
+
 				context.setState(BossFightState.ACTIVE);
 
 				this.setInvulnerable(false);
@@ -283,14 +287,13 @@ public class HerobrineBoss extends Boss {
 			return super.hurtServer(level, source, amount);
 		}
 
-		if (getHealth() - amount <= 0) {
-			if (phase != BossPhase.PHASE_3) {
-				nextPhase();
-				return false;
-			}
-
-			return super.hurtServer(level, source, amount);
-		}
+        if (phase == BossPhase.PHASE_1 && getHealth() <= initialMaxHealth * 0.66F) {
+            nextPhase();
+            return false;
+        } else if (phase == BossPhase.PHASE_2 && getHealth() <= initialMaxHealth * 0.33F) {
+            nextPhase();
+            return false;
+        }
 
 		return super.hurtServer(level, source, amount);
 	}

@@ -213,6 +213,7 @@ public class ModSurfaceRuleData {
     SurfaceRules.RuleSource abyssalBlock = SurfaceRules.state(ModBlocks.ABYSSAL_BLOCK.get().defaultBlockState());
     SurfaceRules.RuleSource blackConcrete = SurfaceRules.state(Blocks.CONCRETE.black().defaultBlockState());
     SurfaceRules.RuleSource netherrack = SurfaceRules.state(Blocks.NETHERRACK.defaultBlockState());
+    SurfaceRules.RuleSource warpedNylium = SurfaceRules.state(Blocks.WARPED_NYLIUM.defaultBlockState());
     SurfaceRules.RuleSource lava = SurfaceRules.state(Blocks.LAVA.defaultBlockState());
     SurfaceRules.RuleSource bedrock = SurfaceRules.state(Blocks.BEDROCK.defaultBlockState());
 
@@ -241,7 +242,13 @@ public class ModSurfaceRuleData {
                     ),
                     SurfaceRules.ifTrue(
                             SurfaceRules.ON_FLOOR,
-                            netherrack
+                            SurfaceRules.ifTrue(
+                                    SurfaceRules.yBlockCheck(
+                                            VerticalAnchor.absolute(31),
+                                            0
+                                    ),
+                                    warpedNylium
+                            )
                     )
             ),
             SurfaceRules.ifTrue(

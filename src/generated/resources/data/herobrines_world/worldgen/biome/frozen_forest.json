@@ -1,5 +1,12 @@
 {
   "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.forest"
+      }
+    },
     "minecraft:visual/sky_color": "#990000"
   },
   "carvers": [

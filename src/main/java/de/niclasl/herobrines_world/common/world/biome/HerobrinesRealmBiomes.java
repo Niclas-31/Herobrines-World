@@ -32,14 +32,6 @@ public class HerobrinesRealmBiomes {
                         .grassColorOverride(-6750208).foliageColorOverride(-6750208).build());
     }
 
-    private static Biome.BiomeBuilder baseBiome() {
-        return new Biome.BiomeBuilder()
-                .hasPrecipitation(false)
-                .temperature(2.0F)
-                .downfall(0.0F)
-                .specialEffects(new BiomeSpecialEffects.Builder().waterColor(4159204).build());
-    }
-
     private static void globalOverworldGeneration(BiomeGenerationSettings.Builder generationSettings) {
         BiomeDefaultFeatures.addDefaultCarversAndLakes(generationSettings);
         BiomeDefaultFeatures.addDefaultCrystalFormations(generationSettings);
@@ -63,10 +55,13 @@ public class HerobrinesRealmBiomes {
         BiomeDefaultFeatures.addDefaultMushrooms(biomeBuilder);
         BiomeDefaultFeatures.addDesertExtraVegetation(biomeBuilder);
         BiomeDefaultFeatures.addDesertExtraDecoration(biomeBuilder);
+        EnvironmentAttributeMap environmentattributemap1 = EnvironmentAttributeMap.builder()
+                .set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_DESERT))
+                .set(EnvironmentAttributes.SNOW_GOLEM_MELTS, true)
+                .build();
         return baseBiome(2.0F, 0.0F, -6750208)
                 .hasPrecipitation(false)
-                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_DESERT))
-                .setAttribute(EnvironmentAttributes.SNOW_GOLEM_MELTS, true)
+                .putAttributes(environmentattributemap1)
                 .mobSpawnSettings(mobBuilder.build())
                 .generationSettings(biomeBuilder.build())
                 .build();
@@ -89,8 +84,11 @@ public class HerobrinesRealmBiomes {
         BiomeDefaultFeatures.addTaigaGrass(biomegenerationsettings$builder);
         BiomeDefaultFeatures.addDefaultExtraVegetation(biomegenerationsettings$builder, true);
         BiomeDefaultFeatures.addRareBerryBushes(biomegenerationsettings$builder);
-
+        EnvironmentAttributeMap environmentattributemap1 = EnvironmentAttributeMap.builder()
+                .set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_FOREST))
+                .build();
         return baseBiome(-0.5F, 0.4F, 4020182)
+                .putAttributes(environmentattributemap1)
                 .mobSpawnSettings(mobspawnsettings$builder.build())
                 .generationSettings(biomegenerationsettings$builder.build())
                 .build();
@@ -117,7 +115,7 @@ public class HerobrinesRealmBiomes {
         return baseBiome(0.7F, 0.8F, -6750208)
                 .putAttributes(environmentattributemap1)
                 .specialEffects(new BiomeSpecialEffects.Builder()
-                        .dryFoliageColorOverride(8082228)
+                        .dryFoliageColorOverride(-6750208)
                         .grassColorOverride(-6750208)
                         .waterColor(-6750208)
                         .build()
@@ -149,17 +147,17 @@ public class HerobrinesRealmBiomes {
                 .addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, OrePlacements.ORE_MAGMA)
                 .addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, NetherPlacements.SPRING_CLOSED);
         BiomeDefaultFeatures.addNetherDefaultOres(biomegenerationsettings$builder);
-        return baseBiome()
-                .setAttribute(EnvironmentAttributes.FOG_COLOR, -6750208)
-                .setAttribute(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_NETHER_WASTES))
-                .setAttribute(
-                        EnvironmentAttributes.AMBIENT_SOUNDS,
-                        new AmbientSounds(
-                                Optional.of(SoundEvents.AMBIENT_NETHER_WASTES_LOOP),
-                                Optional.of(new AmbientMoodSettings(SoundEvents.AMBIENT_NETHER_WASTES_MOOD, 6000, 8, 2.0)),
-                                List.of(new AmbientAdditionsSettings(SoundEvents.AMBIENT_NETHER_WASTES_ADDITIONS, 0.0111))
-                        )
-                )
+        EnvironmentAttributeMap environmentattributemap1 = EnvironmentAttributeMap.builder()
+                .set(EnvironmentAttributes.BACKGROUND_MUSIC, new BackgroundMusic(SoundEvents.MUSIC_BIOME_NETHER_WASTES))
+                .set(EnvironmentAttributes.AMBIENT_SOUNDS, new AmbientSounds(
+                        Optional.of(SoundEvents.AMBIENT_NETHER_WASTES_LOOP),
+                        Optional.of(new AmbientMoodSettings(SoundEvents.AMBIENT_NETHER_WASTES_MOOD, 6000, 8, 2.0)),
+                        List.of(new AmbientAdditionsSettings(SoundEvents.AMBIENT_NETHER_WASTES_ADDITIONS, 0.0111))
+                ))
+                .build();
+        return baseBiome(2.0F, 0.0F, -6750208)
+                .hasPrecipitation(false)
+                .putAttributes(environmentattributemap1)
                 .mobSpawnSettings(mobspawnsettings)
                 .generationSettings(biomegenerationsettings$builder.build())
                 .build();

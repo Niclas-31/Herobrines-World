@@ -53,6 +53,8 @@ public class Entity303 extends Boss {
 
 	private final List<Mob> minions = new ArrayList<>();
 
+    private float initialMaxHealth;
+
 	public Entity303(EntityType<Entity303> type, Level level) {
 		super(type, level);
 
@@ -110,6 +112,8 @@ public class Entity303 extends Boss {
             }
 
             if (this.getHealth() >= this.getMaxHealth()) {
+                initialMaxHealth = getMaxHealth();
+
                 context.setState(BossFightState.ACTIVE);
 
                 this.setInvulnerable(false);
@@ -222,13 +226,12 @@ public class Entity303 extends Boss {
             return super.hurtServer(level, source, amount);
         }
 
-        if (getHealth() - amount <= 0) {
-            if (phase != BossPhase.PHASE_3) {
-                nextPhase();
-                return false;
-            }
-
-            return super.hurtServer(level, source, amount);
+        if (phase == BossPhase.PHASE_1 && getHealth() <= initialMaxHealth * 0.666F) {
+            nextPhase();
+            return false;
+        } else if (phase == BossPhase.PHASE_2 && getHealth() <= initialMaxHealth * 0.333F) {
+            nextPhase();
+            return false;
         }
 
         return super.hurtServer(level, source, amount);
