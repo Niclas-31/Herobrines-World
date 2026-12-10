@@ -9,7 +9,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
@@ -61,32 +60,32 @@ public class ModConfiguredFeatures {
         List<OreConfiguration.TargetBlockState> overworldAbyssalBlock = List.of(
                 OreConfiguration.target(stoneReplaceables, ModBlocks.ABYSSAL_BLOCK.get().defaultBlockState()));
 
-        register(context, ORE_ASH_SMALL, Feature.ORE, new OreConfiguration(overworldAshOres, 9));
-        register(context, ORE_ASH, Feature.ORE, new OreConfiguration(overworldAshOres, 4));
+        register(context, ORE_ASH_SMALL, new OreConfiguration(overworldAshOres, 9));
+        register(context, ORE_ASH, new OreConfiguration(overworldAshOres, 4));
 
-        register(context, ORE_FROZEN_HEART_SMALL, Feature.ORE, new OreConfiguration(overworldFrozenHeartOres, 9));
-        register(context, ORE_FROZEN_HEART, Feature.ORE, new OreConfiguration(overworldFrozenHeartOres, 4));
+        register(context, ORE_FROZEN_HEART_SMALL, new OreConfiguration(overworldFrozenHeartOres, 9));
+        register(context, ORE_FROZEN_HEART, new OreConfiguration(overworldFrozenHeartOres, 4));
 
-        register(context, ORE_GREEN_SMALL, Feature.ORE, new OreConfiguration(overworldGreenOres, 9));
-        register(context, ORE_GREEN, Feature.ORE, new OreConfiguration(overworldGreenOres, 4));
+        register(context, ORE_GREEN_SMALL, new OreConfiguration(overworldGreenOres, 9));
+        register(context, ORE_GREEN, new OreConfiguration(overworldGreenOres, 4));
 
-        register(context, ORE_HEROBRINE_SMALL, Feature.ORE, new OreConfiguration(overworldHerobrineOres, 4, 0.5F));
-        register(context, ORE_HEROBRINE_MEDIUM, Feature.ORE, new OreConfiguration(overworldHerobrineOres, 8, 0.5F));
-        register(context, ORE_HEROBRINE_LARGE, Feature.ORE, new OreConfiguration(overworldHerobrineOres, 12, 0.7F));
-        register(context, ORE_HEROBRINE_BURIED, Feature.ORE, new OreConfiguration(overworldHerobrineOres, 8, 1.0F));
+        register(context, ORE_HEROBRINE_SMALL, new OreConfiguration(overworldHerobrineOres, 4, 0.5F));
+        register(context, ORE_HEROBRINE_MEDIUM, new OreConfiguration(overworldHerobrineOres, 8, 0.5F));
+        register(context, ORE_HEROBRINE_LARGE, new OreConfiguration(overworldHerobrineOres, 12, 0.7F));
+        register(context, ORE_HEROBRINE_BURIED, new OreConfiguration(overworldHerobrineOres, 8, 1.0F));
 
-        register(context, ORE_PLATIN, Feature.ORE, new OreConfiguration(overworldPlatinOres, 10));
+        register(context, ORE_PLATIN, new OreConfiguration(overworldPlatinOres, 10));
 
-        register(context, CURSED_STONE_KEY, Feature.ORE, new OreConfiguration(overworldCursedStone, 7));
-        register(context, ABYSSAL_BLOCK_KEY, Feature.ORE, new OreConfiguration(overworldAbyssalBlock, 10));
+        register(context, CURSED_STONE_KEY, new OreConfiguration(overworldCursedStone, 7));
+        register(context, ABYSSAL_BLOCK_KEY, new OreConfiguration(overworldAbyssalBlock, 10));
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> registerKey(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, name));
     }
 
-    private static <FC extends FeatureConfiguration, F extends Feature<FC>> void register(BootstrapContext<ConfiguredFeature<?, ?>> context,
-                                                                                          ResourceKey<ConfiguredFeature<?, ?>> key, F feature, FC configuration) {
-        context.register(key, new ConfiguredFeature<>(feature, configuration));
+    private static void register(BootstrapContext<ConfiguredFeature<?, ?>> context,
+                                 ResourceKey<ConfiguredFeature<?, ?>> key, OreConfiguration configuration) {
+        context.register(key, new ConfiguredFeature<>(Feature.ORE, configuration));
     }
 }

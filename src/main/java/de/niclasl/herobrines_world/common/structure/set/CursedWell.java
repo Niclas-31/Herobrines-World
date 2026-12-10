@@ -2,15 +2,43 @@ package de.niclasl.herobrines_world.common.structure.set;
 
 import com.mojang.serialization.MapCodec;
 import de.niclasl.herobrines_world.common.structure.ModStructureType;
-import net.minecraft.world.level.levelgen.structure.SinglePieceStructure;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import org.jspecify.annotations.NonNull;
 
-public class CursedWell extends SinglePieceStructure {
+import java.util.Optional;
+
+public class CursedWell extends Structure {
     public static final MapCodec<CursedWell> CODEC = simpleCodec(CursedWell::new);
 
     public CursedWell(StructureSettings settings) {
-        super((_, west, north) -> new CursedWellPiece(west, north), 5, 5, settings);
+        super(settings);
+    }
+
+    @Override
+    protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        ChunkPos chunkPos = context.chunkPos();
+
+        int west = chunkPos.getMinBlockX();
+        int north = chunkPos.getMinBlockZ();
+
+        int floor = getMeanFirstOccupiedHeight(
+                context,
+                west,
+                5,
+                north,
+                5
+        );
+
+        return onTopOfChunkCenter(
+                context,
+                Heightmap.Types.WORLD_SURFACE_WG,
+                builder -> builder.addPiece(
+                        new CursedWellPiece(west, floor, north)
+                )
+        );
     }
 
     @Override
