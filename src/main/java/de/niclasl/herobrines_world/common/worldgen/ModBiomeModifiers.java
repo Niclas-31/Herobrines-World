@@ -26,10 +26,6 @@ public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_FROZEN_HEART_ORE_MIDDLE = registerKey("add_frozen_heart_ore_middle");
     public static final ResourceKey<BiomeModifier> ADD_FROZEN_HEART_ORE_UPPER = registerKey("add_frozen_heart_ore_upper");
 
-    public static final ResourceKey<BiomeModifier> ADD_GREEN_ORE_SMALL = registerKey("add_green_ore_small");
-    public static final ResourceKey<BiomeModifier> ADD_GREEN_ORE_MIDDLE = registerKey("add_green_ore_middle");
-    public static final ResourceKey<BiomeModifier> ADD_GREEN_ORE_UPPER = registerKey("add_green_ore_upper");
-
     public static final ResourceKey<BiomeModifier> ADD_HEROBRINE_ORE_SMALL = registerKey("add_herobrine_ore_small");
     public static final ResourceKey<BiomeModifier> ADD_HEROBRINE_ORE_MEDIUM = registerKey("add_herobrine_ore_medium");
     public static final ResourceKey<BiomeModifier> ADD_HEROBRINE_ORE_LARGE = registerKey("add_herobrine_ore_large");
@@ -73,19 +69,6 @@ public class ModBiomeModifiers {
         context.register(ADD_FROZEN_HEART_ORE_UPPER, new BiomeModifiers.AddFeaturesBiomeModifier(
                 biomes.getOrThrow(ModTags.Biomes.IS_ALL_BIOMES),
                 HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_FROZEN_HEART_UPPER)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-
-        context.register(ADD_GREEN_ORE_SMALL, new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomes.getOrThrow(ModTags.Biomes.IS_GREEN_ORE),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_GREEN_SMALL)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-        context.register(ADD_GREEN_ORE_MIDDLE, new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomes.getOrThrow(ModTags.Biomes.IS_GREEN_ORE),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_GREEN_MIDDLE)),
-                GenerationStep.Decoration.UNDERGROUND_ORES));
-        context.register(ADD_GREEN_ORE_UPPER, new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomes.getOrThrow(ModTags.Biomes.IS_GREEN_ORE),
-                HolderSet.direct(placedFeatures.getOrThrow(ModPlacedFeatures.ORE_GREEN_UPPER)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         context.register(ADD_HEROBRINE_ORE_SMALL, new BiomeModifiers.AddFeaturesBiomeModifier(

@@ -24,10 +24,6 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> ORE_FROZEN_HEART_MIDDLE = registerKey("ore_frozen_heart_middle");
     public static final ResourceKey<PlacedFeature> ORE_FROZEN_HEART_UPPER = registerKey("ore_frozen_heart_upper");
 
-    public static final ResourceKey<PlacedFeature> ORE_GREEN_SMALL = registerKey("ore_green_small");
-    public static final ResourceKey<PlacedFeature> ORE_GREEN_MIDDLE = registerKey("ore_green_middle");
-    public static final ResourceKey<PlacedFeature> ORE_GREEN_UPPER = registerKey("ore_green_upper");
-
     public static final ResourceKey<PlacedFeature> ORE_HEROBRINE = registerKey("ore_herobrine");
     public static final ResourceKey<PlacedFeature> ORE_HEROBRINE_BURIED = registerKey("ore_herobrine_buried");
     public static final ResourceKey<PlacedFeature> ORE_HEROBRINE_LARGE = registerKey("ore_herobrine_large");
@@ -54,13 +50,6 @@ public class ModPlacedFeatures {
                 ModOrePlacement.commonOrePlacement(10, HeightRangePlacement.triangle(VerticalAnchor.absolute(-24), VerticalAnchor.absolute(56))));
         register(context, ORE_FROZEN_HEART_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORE_FROZEN_HEART),
                 ModOrePlacement.rareOrePlacement(90, HeightRangePlacement.triangle(VerticalAnchor.absolute(80), VerticalAnchor.absolute(384))));
-
-        register(context, ORE_GREEN_SMALL, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORE_GREEN_SMALL),
-                ModOrePlacement.commonOrePlacement(10, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(0), VerticalAnchor.absolute(72))));
-        register(context, ORE_GREEN_MIDDLE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORE_GREEN),
-                ModOrePlacement.commonOrePlacement(10, HeightRangePlacement.triangle(VerticalAnchor.absolute(-24), VerticalAnchor.absolute(56))));
-        register(context, ORE_GREEN_UPPER, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORE_GREEN),
-                ModOrePlacement.commonOrePlacement(90, HeightRangePlacement.triangle(VerticalAnchor.absolute(80), VerticalAnchor.absolute(384))));
 
         register(context, ORE_HEROBRINE, configuredFeatures.getOrThrow(ModConfiguredFeatures.ORE_HEROBRINE_SMALL),
                 ModOrePlacement.commonOrePlacement(7, HeightRangePlacement.triangle(VerticalAnchor.aboveBottom(-80), VerticalAnchor.aboveBottom(80))));
