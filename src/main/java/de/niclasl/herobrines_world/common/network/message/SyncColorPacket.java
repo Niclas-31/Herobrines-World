@@ -26,11 +26,10 @@ public record SyncColorPacket(int buttonID, int x, int y, int z) implements Cust
 	public static final Type<SyncColorPacket> TYPE =
 			new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "sync_color"));
 
-	public static final StreamCodec<RegistryFriendlyByteBuf, SyncColorPacket> STREAM_CODEC =
-			StreamCodec.of(
-					SyncColorPacket::encode,
-					SyncColorPacket::decode
-			);
+	public static final StreamCodec<RegistryFriendlyByteBuf, SyncColorPacket> STREAM_CODEC = StreamCodec.of(
+            SyncColorPacket::encode,
+            SyncColorPacket::decode
+    );
 
 	private static void encode(RegistryFriendlyByteBuf buf, SyncColorPacket msg) {
 		buf.writeInt(msg.buttonID);
@@ -78,7 +77,6 @@ public record SyncColorPacket(int buttonID, int x, int y, int z) implements Cust
 			EnumProperty<@NonNull T> property,
 			String value
 	) {
-		property.getValue(value).ifPresent(val ->
-				world.setBlock(pos, state.setValue(property, val), 3));
+		property.getValue(value).ifPresent(val -> world.setBlock(pos, state.setValue(property, val), 3));
 	}
 }

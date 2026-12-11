@@ -21,13 +21,14 @@ import java.util.Optional;
 import java.util.UUID;
 
 public record SyncWaypointCompass(UUID id) implements CustomPacketPayload {
+
     public static final Type<SyncWaypointCompass> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "sync_waypoint_compass"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, SyncWaypointCompass> STREAM_CODEC =
-            StreamCodec.of(
-                    SyncWaypointCompass::encode,
-                    SyncWaypointCompass::decode
-            );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SyncWaypointCompass> STREAM_CODEC = StreamCodec.of(
+            SyncWaypointCompass::encode,
+            SyncWaypointCompass::decode
+    );
 
     private static void encode(RegistryFriendlyByteBuf buf, SyncWaypointCompass msg) {
         buf.writeUUID(msg.id);

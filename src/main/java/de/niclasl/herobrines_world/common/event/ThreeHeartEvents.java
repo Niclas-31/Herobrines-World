@@ -12,6 +12,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.level.GameRuleChangedEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 
 @EventBusSubscriber(modid = HerobrinesWorld.MOD_ID)
@@ -37,6 +38,13 @@ public class ThreeHeartEvents {
     }
 
     @SubscribeEvent
+    public static void onGameRuleChange(GameRuleChangedEvent event) {
+        MapVariables vars = event.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE);
+        vars.threeHearts = event.getGameRules().get(ModGameRules.THREE_HEARTS);
+        vars.setDirty();
+    }
+
+    @SubscribeEvent
     public static void onWorldLoad(LevelEvent.Load event) {
         LevelAccessor var2 = event.getLevel();
         if (var2 instanceof ServerLevel level) {
@@ -44,11 +52,11 @@ public class ThreeHeartEvents {
                 level.getGameRules().set(ModGameRules.THREE_HEARTS, false, level.getServer());
                 MapVariables vars = level.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE);
                 vars.threeHearts = false;
-                vars.markSyncDirty();
+                vars.setDirty();
             } else {
                 MapVariables vars = level.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE);
                 vars.threeHearts = level.getGameRules().get(ModGameRules.THREE_HEARTS);
-                vars.markSyncDirty();
+                vars.setDirty();
             }
         }
     }

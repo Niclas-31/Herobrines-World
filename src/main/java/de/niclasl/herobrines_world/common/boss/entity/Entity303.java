@@ -307,7 +307,7 @@ public class Entity303 extends Boss {
 
         if (source.getEntity() instanceof ServerPlayer player && !map.isEntity303Dead) {
             map.isEntity303Dead = true;
-            map.markSyncDirty();
+            map.setDirty();
             player.sendSystemMessage(Component.translatable("entity.herobrines_world.entity_303.defeated"));
         }
 

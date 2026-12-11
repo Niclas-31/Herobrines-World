@@ -31,7 +31,7 @@ public class SeasonManager {
         data.nextSeasonStart = now + 10000;
         data.nextSeasonEnd = data.nextSeasonStart + seasonDuration;
 
-        data.markSyncDirty();
+        data.setDirty();
     }
 
     public static void tick(ServerLevel level) {
@@ -51,7 +51,7 @@ public class SeasonManager {
 
             SeasonRewardGenerator.generate(level, storage);
 
-            data.markSyncDirty();
+            data.setDirty();
         }
 
         if (data.seasonStart != 0
@@ -71,7 +71,7 @@ public class SeasonManager {
             data.nextSeasonStart = now + offseason;
             data.nextSeasonEnd = data.nextSeasonStart + seasonDuration;
 
-            data.markSyncDirty();
+            data.setDirty();
         }
 
         if (data.seasonEndedHandled && now >= data.nextSeasonStart) {
@@ -86,7 +86,7 @@ public class SeasonManager {
 
             data.seasonEndedHandled = false;
 
-            data.markSyncDirty();
+            data.setDirty();
         }
     }
 

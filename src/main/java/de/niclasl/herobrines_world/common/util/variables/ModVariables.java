@@ -9,7 +9,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -30,9 +29,7 @@ public class ModVariables {
 
             PacketDistributor.sendToPlayer(
                     player,
-                    new SavedDataSyncMessage(
-                            level.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE)
-                    )
+                    new SavedDataSyncMessage(level.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE))
             );
         }
     }
@@ -71,18 +68,5 @@ public class ModVariables {
         clone.rank = original.rank;
 
         event.getEntity().setData(PLAYER_VARIABLES, clone);
-    }
-
-    @SubscribeEvent
-    public static void onWorldTick(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel level)) return;
-
-        MapVariables map = level.getServer().getDataStorage().computeIfAbsent(MapVariables.TYPE);
-
-        if (map.syncDirty) {
-            level.getServer().getDataStorage().saveAndJoin();
-            PacketDistributor.sendToAllPlayers(new SavedDataSyncMessage(map));
-            map.syncDirty = false;
-        }
     }
 }

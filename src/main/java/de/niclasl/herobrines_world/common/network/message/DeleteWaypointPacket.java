@@ -22,11 +22,10 @@ public record DeleteWaypointPacket(UUID waypointId) implements CustomPacketPaylo
     public static final Type<DeleteWaypointPacket> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "delete_waypoint"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, DeleteWaypointPacket> STREAM_CODEC =
-            StreamCodec.of(
-                    DeleteWaypointPacket::encode,
-                    DeleteWaypointPacket::decode
-            );
+    public static final StreamCodec<RegistryFriendlyByteBuf, DeleteWaypointPacket> STREAM_CODEC = StreamCodec.of(
+            DeleteWaypointPacket::encode,
+            DeleteWaypointPacket::decode
+    );
 
     private static void encode(RegistryFriendlyByteBuf buf, DeleteWaypointPacket packet) {
         buf.writeUUID(packet.waypointId);
@@ -55,16 +54,11 @@ public record DeleteWaypointPacket(UUID waypointId) implements CustomPacketPaylo
 
             List<SavedWaypoint> copy = new ArrayList<>(waypoints);
 
-            copy.removeIf(
-                    wp -> wp.id().equals(packet.waypointId()));
+            copy.removeIf(wp -> wp.id().equals(packet.waypointId()));
 
-            stack.set(
-                    ModDataComponents.WAYPOINTS,
-                    List.copyOf(copy)
-            );
+            stack.set(ModDataComponents.WAYPOINTS, List.copyOf(copy));
 
-            UUID selected =
-                    stack.get(ModDataComponents.SELECTED_WAYPOINT.get());
+            UUID selected = stack.get(ModDataComponents.SELECTED_WAYPOINT.get());
 
             if (packet.waypointId().equals(selected)) {
                 stack.remove(ModDataComponents.SELECTED_WAYPOINT);

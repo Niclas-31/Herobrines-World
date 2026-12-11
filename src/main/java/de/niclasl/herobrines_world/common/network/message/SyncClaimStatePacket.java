@@ -1,8 +1,7 @@
 package de.niclasl.herobrines_world.common.network.message;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world.common.leaderboard.season.cache.ClientCache;
-import net.minecraft.client.Minecraft;
+import de.niclasl.herobrines_world.client.cache.ClientCache;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -44,15 +43,9 @@ public record SyncClaimStatePacket(Set<UUID> claimed) implements CustomPacketPay
         return new SyncClaimStatePacket(claimed);
     }
 
-    public static void handleSyncClaimState(SyncClaimStatePacket packet, IPayloadContext ctx) {
+    public static void handle(SyncClaimStatePacket packet, IPayloadContext ctx) {
         if (ctx.flow().isClientbound()) {
-            ctx.enqueueWork(() -> {
-                Minecraft mc = Minecraft.getInstance();
-
-                if (mc.level == null) return;
-
-                ClientCache.setClaimed(packet.claimed());
-            });
+            ctx.enqueueWork(() -> ClientCache.setClaimed(packet.claimed()));
         }
     }
 

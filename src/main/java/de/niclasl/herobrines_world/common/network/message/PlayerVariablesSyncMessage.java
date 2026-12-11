@@ -15,18 +15,29 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.NotNull;
 
 public record PlayerVariablesSyncMessage(PlayerVariables data) implements CustomPacketPayload {
-    public static final Type<PlayerVariablesSyncMessage> TYPE = new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "player_variables_sync"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec.of((RegistryFriendlyByteBuf buffer, PlayerVariablesSyncMessage message) -> {
+
+    public static final Type<PlayerVariablesSyncMessage> TYPE =
+            new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "player_variables_sync"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, PlayerVariablesSyncMessage> STREAM_CODEC = StreamCodec.of(
+            PlayerVariablesSyncMessage::encode,
+            PlayerVariablesSyncMessage::decode
+    );
+
+    private static void encode(RegistryFriendlyByteBuf buf, PlayerVariablesSyncMessage msg) {
         TagValueOutput output = TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);
-        message.data.serialize(output);
-        buffer.writeNbt(output.buildResult());
-    }, (RegistryFriendlyByteBuf buffer) -> {
+        msg.data.serialize(output);
+        buf.writeNbt(output.buildResult());
+    }
+
+    private static PlayerVariablesSyncMessage decode(RegistryFriendlyByteBuf buf) {
         PlayerVariablesSyncMessage message = new PlayerVariablesSyncMessage(new PlayerVariables());
-        CompoundTag tag = buffer.readNbt();
+        CompoundTag tag = buf.readNbt();
         if (tag == null) tag = new CompoundTag();
-        message.data.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buffer.registryAccess(), tag));
+        message.data.deserialize(TagValueInput.create(ProblemReporter.DISCARDING, buf.registryAccess(), tag));
+
         return message;
-    });
+    }
 
     @Override
     public @NotNull Type<PlayerVariablesSyncMessage> type() {

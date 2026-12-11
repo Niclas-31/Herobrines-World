@@ -169,7 +169,7 @@ public class ModMessage {
         registrar.playToClient(
                 SyncClaimStatePacket.TYPE,
                 SyncClaimStatePacket.STREAM_CODEC,
-                SyncClaimStatePacket::handleSyncClaimState
+                SyncClaimStatePacket::handle
         );
     }
 }

@@ -1,8 +1,12 @@
 package de.niclasl.herobrines_world.common.network.message;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world.client.ClientHandler;
+import de.niclasl.herobrines_world.client.cache.ClientCache;
+import de.niclasl.herobrines_world.client.screen.SeasonBreakScreen;
+import de.niclasl.herobrines_world.client.screen.SoulLeaderboardScreen;
+import de.niclasl.herobrines_world.common.leaderboard.season.SeasonManager;
 import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -15,6 +19,7 @@ import java.util.List;
 import java.util.UUID;
 
 public record SyncLeaderboardPacket(List<LeaderboardEntry> entries) implements CustomPacketPayload {
+
     public static final Type<SyncLeaderboardPacket> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "sync_leaderboard"));
 
@@ -54,7 +59,27 @@ public record SyncLeaderboardPacket(List<LeaderboardEntry> entries) implements C
 
     public static void handle(SyncLeaderboardPacket msg, IPayloadContext ctx) {
         if (ctx.flow().isClientbound()) {
-            ctx.enqueueWork(() -> ClientHandler.handleOpenLeaderboard(msg));
+            ctx.enqueueWork(() -> {
+                Minecraft mc = Minecraft.getInstance();
+
+                if (mc.player == null) return;
+
+                boolean seasonActive = SeasonManager.isSeasonActive();
+                UUID uuid = mc.player.getUUID();
+
+                boolean claimed = ClientCache.isClaimed(uuid);
+
+                if (seasonActive) {
+                    mc.gui.setScreen(new SoulLeaderboardScreen(msg.entries()));
+                    return;
+                }
+
+                if (claimed) {
+                    mc.gui.setScreen(new SeasonBreakScreen());
+                } else {
+                    mc.gui.setScreen(new SoulLeaderboardScreen(msg.entries()));
+                }
+            });
         }
     }
 

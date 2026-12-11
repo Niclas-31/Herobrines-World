@@ -25,7 +25,6 @@ public class MapVariables extends SavedData {
             new SavedDataType<>(
                     Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "map_variables"),
                     MapVariables::new, CODEC);
-    boolean syncDirty = false;
 
     public boolean isHerobrineDead = false;
     public boolean isEntity303Dead = false;
@@ -92,12 +91,7 @@ public class MapVariables extends SavedData {
         return nbt;
     }
 
-    public void markSyncDirty() {
-        this.setDirty();
-        this.syncDirty = true;
-    }
-
-    public static MapVariables clientSide = new MapVariables();
+    private static final MapVariables clientSide = new MapVariables();
 
     public static MapVariables getClientSide() {
         return clientSide;

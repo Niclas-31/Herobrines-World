@@ -415,7 +415,7 @@ public class HerobrineBoss extends Boss {
 			player.addItem(relicStack);
 
 			map.isHerobrineDead = true;
-			map.markSyncDirty();
+			map.setDirty();
 			player.sendSystemMessage(Component.translatable("entity.herobrines_world.herobrine_boss.defeated"));
 		}
 

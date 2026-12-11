@@ -22,11 +22,10 @@ public record RenameWaypointPacket(UUID waypointId, String newName) implements C
     public static final Type<RenameWaypointPacket> TYPE =
             new Type<>(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "rename_waypoint"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, RenameWaypointPacket> STREAM_CODEC =
-            StreamCodec.of(
-                    RenameWaypointPacket::encode,
-                    RenameWaypointPacket::decode
-            );
+    public static final StreamCodec<RegistryFriendlyByteBuf, RenameWaypointPacket> STREAM_CODEC = StreamCodec.of(
+            RenameWaypointPacket::encode,
+            RenameWaypointPacket::decode
+    );
 
     private static void encode(RegistryFriendlyByteBuf buf, RenameWaypointPacket msg) {
         buf.writeUUID(msg.waypointId());

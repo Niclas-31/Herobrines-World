@@ -47,12 +47,7 @@ public record SyncChipPacket(int range, int speed) implements CustomPacketPayloa
 
             if (!(stack.getItem() instanceof SmartChip)) return;
 
-            stack.set(ModDataComponents.SMART_CHIP_DATA.get(),
-                    new SmartChipData(
-                            msg.range(),
-                            msg.speed()
-                    )
-            );
+            stack.set(ModDataComponents.SMART_CHIP_DATA.get(), new SmartChipData(msg.range(), msg.speed()));
         });
     }
 }

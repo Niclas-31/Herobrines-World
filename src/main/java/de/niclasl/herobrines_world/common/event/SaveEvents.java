@@ -3,12 +3,14 @@ package de.niclasl.herobrines_world.common.event;
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import de.niclasl.herobrines_world.common.boss.BossArenaStorage;
 import de.niclasl.herobrines_world.common.leaderboard.season.SeasonRewardStorage;
+import de.niclasl.herobrines_world.common.network.message.SavedDataSyncMessage;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = HerobrinesWorld.MOD_ID)
 public class SaveEvents {
@@ -37,6 +39,7 @@ public class SaveEvents {
 
         if (map.isDirty()) {
             server.getDataStorage().saveAndJoin();
+            PacketDistributor.sendToAllPlayers(new SavedDataSyncMessage(map));
             map.setDirty(false);
         }
     }
