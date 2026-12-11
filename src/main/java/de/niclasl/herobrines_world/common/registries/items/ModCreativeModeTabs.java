@@ -59,8 +59,6 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModBlocks.ABYSSAL_BLOCK);
 											tabData.accept(ModBlocks.FROZEN_HEART_ORE);
 											tabData.accept(ModBlocks.DEEPSLATE_FROZEN_HEART_ORE);
-											tabData.accept(ModBlocks.GREEN_ORE);
-											tabData.accept(ModBlocks.DEEPSLATE_GREEN_ORE);
 											tabData.accept(ModBlocks.ASH_ORE);
 											tabData.accept(ModBlocks.DEEPSLATE_ASH_ORE);
 											tabData.accept(ModBlocks.HEROBRINE_ORE);

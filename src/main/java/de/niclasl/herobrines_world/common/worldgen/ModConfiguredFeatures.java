@@ -45,9 +45,6 @@ public class ModConfiguredFeatures {
         List<OreConfiguration.TargetBlockState> overworldFrozenHeartOres = List.of(
                 OreConfiguration.target(stoneReplaceables, ModBlocks.FROZEN_HEART_ORE.get().defaultBlockState()),
                 OreConfiguration.target(deepslateReplaceables, ModBlocks.DEEPSLATE_FROZEN_HEART_ORE.get().defaultBlockState()));
-        List<OreConfiguration.TargetBlockState> overworldGreenOres = List.of(
-                OreConfiguration.target(stoneReplaceables, ModBlocks.GREEN_ORE.get().defaultBlockState()),
-                OreConfiguration.target(deepslateReplaceables, ModBlocks.DEEPSLATE_GREEN_ORE.get().defaultBlockState()));
         List<OreConfiguration.TargetBlockState> overworldHerobrineOres = List.of(
                 OreConfiguration.target(stoneReplaceables, ModBlocks.HEROBRINE_ORE.get().defaultBlockState()),
                 OreConfiguration.target(deepslateReplaceables, ModBlocks.DEEPSLATE_HEROBRINE_ORE.get().defaultBlockState()));
@@ -65,9 +62,6 @@ public class ModConfiguredFeatures {
 
         register(context, ORE_FROZEN_HEART_SMALL, new OreConfiguration(overworldFrozenHeartOres, 9));
         register(context, ORE_FROZEN_HEART, new OreConfiguration(overworldFrozenHeartOres, 4));
-
-        register(context, ORE_GREEN_SMALL, new OreConfiguration(overworldGreenOres, 9));
-        register(context, ORE_GREEN, new OreConfiguration(overworldGreenOres, 4));
 
         register(context, ORE_HEROBRINE_SMALL, new OreConfiguration(overworldHerobrineOres, 4, 0.5F));
         register(context, ORE_HEROBRINE_MEDIUM, new OreConfiguration(overworldHerobrineOres, 8, 0.5F));

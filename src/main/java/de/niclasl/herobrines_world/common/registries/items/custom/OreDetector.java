@@ -31,7 +31,7 @@ public class OreDetector extends Item {
 			"emerald", "gold", "iron",
 			"lapis", "quartz", "redstone",
 			"ancient_debris", "platin", "ash",
-			"herobrine", "frozen", "green"
+			"herobrine", "frozen"
 	);
 
 	public OreDetector(Properties properties) {

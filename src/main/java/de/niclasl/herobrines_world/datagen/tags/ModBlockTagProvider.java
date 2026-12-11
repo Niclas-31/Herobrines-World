@@ -24,8 +24,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.ABYSSAL_BLOCK.get()))
                 .add(ModBlocks.getRK(ModBlocks.FROZEN_HEART_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_FROZEN_HEART_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.GREEN_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_GREEN_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.ASH_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_ASH_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.HEROBRINE_ORE.get()))
@@ -55,8 +53,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.FROZEN_HEART_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_FROZEN_HEART_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.GREEN_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_GREEN_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.AUTO_FARMER.get()))
                 .add(ModBlocks.getRK(ModBlocks.BATTERY_CHARGER.get()));
 
@@ -167,10 +163,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.GOLD)
                 .add(BlockItemIds.GOLD_ORE.block())
                 .add(BlockItemIds.DEEPSLATE_GOLD_ORE.block());
-
-        tag(ModTags.Blocks.GREEN)
-                .add(ModBlocks.getRK(ModBlocks.GREEN_ORE.get()))
-                .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_GREEN_ORE.get()));
 
         tag(ModTags.Blocks.HEROBRINE)
                 .add(ModBlocks.getRK(ModBlocks.HEROBRINE_ORE.get()))

@@ -83,8 +83,6 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.ABYSSAL_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.FROZEN_HEART_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_FROZEN_HEART_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.GREEN_ORE.get());
-        blockModels.createTrivialCube(ModBlocks.DEEPSLATE_GREEN_ORE.get());
         blockModels.createTrivialCube(ModBlocks.ASH_ORE.get());
         blockModels.createTrivialCube(ModBlocks.DEEPSLATE_ASH_ORE.get());
         blockModels.createTrivialCube(ModBlocks.HEROBRINE_ORE.get());

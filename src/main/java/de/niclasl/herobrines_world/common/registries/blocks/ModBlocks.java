@@ -85,12 +85,6 @@ public class ModBlocks {
 	public static final DeferredBlock<Block> DEEPSLATE_FROZEN_HEART_ORE = registerBlock("deepslate_frozen_heart_ore",
 			(properties) -> new Block(properties.sound(SoundType.DEEPSLATE).strength(16f).requiresCorrectToolForDrops()));
 
-	public static final DeferredBlock<Block> GREEN_ORE = registerBlock("green_ore",
-			(properties) -> new Block(properties.strength(2.5f).requiresCorrectToolForDrops()));
-
-	public static final DeferredBlock<Block> DEEPSLATE_GREEN_ORE = registerBlock("deepslate_green_ore",
-			(properties) -> new Block(properties.sound(SoundType.DEEPSLATE).strength(3f).requiresCorrectToolForDrops()));
-
 	public static final DeferredBlock<Block> ASH_ORE = registerBlock("ash_ore",
 			(properties) -> new Block(properties.strength(2.5f).requiresCorrectToolForDrops()));
 

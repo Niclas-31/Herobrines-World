@@ -33,7 +33,6 @@ public class ModTags {
         public static final TagKey<Block> EMERALD = createTag("ores/emerald");
         public static final TagKey<Block> FROZEN = createTag("ores/frozen");
         public static final TagKey<Block> GOLD = createTag("ores/gold");
-        public static final TagKey<Block> GREEN = createTag("ores/green");
         public static final TagKey<Block> HEROBRINE = createTag("ores/herobrine");
         public static final TagKey<Block> IRON = createTag("ores/iron");
         public static final TagKey<Block> LAPIS = createTag("ores/lapis");

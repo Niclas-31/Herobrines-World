@@ -1,11 +1,11 @@
 {
-  "parent": "herobrines_world:herobrines_world/mine_green_ore",
+  "parent": "herobrines_world:herobrines_world/root",
   "criteria": {
-    "nature_pickaxe": {
+    "amethyst_pickaxe": {
       "conditions": {
         "items": [
           {
-            "items": "herobrines_world:nature_pickaxe"
+            "items": "herobrines_world:amethyst_pickaxe"
           }
         ]
       },
@@ -17,7 +17,7 @@
       "translate": "advancements.herobrines_world.upgrade_tools.descr"
     },
     "icon": {
-      "id": "herobrines_world:nature_pickaxe"
+      "id": "herobrines_world:amethyst_pickaxe"
     },
     "title": {
       "translate": "advancements.herobrines_world.upgrade_tools.title"
@@ -25,7 +25,7 @@
   },
   "requirements": [
     [
-      "nature_pickaxe"
+      "amethyst_pickaxe"
     ]
   ],
   "sends_telemetry_event": true

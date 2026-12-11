@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:smelting",
-  "experience": 0.5,
-  "group": "green",
-  "ingredient": "herobrines_world:deepslate_green_ore",
-  "result": {
-    "id": "herobrines_world:green_gemstone"
-  }
-}
