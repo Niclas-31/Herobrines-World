@@ -1,18 +1,22 @@
 package de.niclasl.herobrines_world.common.registries.items.custom;
 
+import de.niclasl.herobrines_world.common.registries.blocks.properties.BossFragmentType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 
 public class BossSpawnItem extends Item {
 
-    private final Identifier bossId;
+    private BossFragmentType bossFragmentType;
 
-    public BossSpawnItem(Properties properties, Identifier bossId) {
+    public BossSpawnItem(Properties properties) {
         super(properties);
-        this.bossId = bossId;
+    }
+
+    public void setBossFragmentType(BossFragmentType bossFragmentType) {
+        this.bossFragmentType = bossFragmentType;
     }
 
     public Identifier getBossId() {
-        return bossId;
+        return bossFragmentType.getBossId();
     }
 }

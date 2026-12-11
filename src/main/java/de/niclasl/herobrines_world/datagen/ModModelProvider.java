@@ -154,8 +154,7 @@ public class ModModelProvider extends ModelProvider {
         generateSmartChipCase(itemModels);
 
         itemModels.generateFlatItem(ModItems.PLATINUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.HEROBRINE_BOSS_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.ENTITY_303_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.BOSS_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateSpear(ModItems.NATURE_SPEAR.get());
         itemModels.generateSpear(ModItems.FIRE_SPEAR.get());
         itemModels.generateSpear(ModItems.HEROBRINE_SPEAR.get());

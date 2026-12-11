@@ -222,7 +222,7 @@ public class Entity303TemplePiece extends ScatteredFeaturePiece {
                 return cachedBlocks;
 
             } catch (IOException exception) {
-                throw new IllegalStateException("Failed to load Herobrine Temple NBT", exception);
+                throw new IllegalStateException("Failed to load Entity 303 Temple NBT", exception);
             }
         }
     }

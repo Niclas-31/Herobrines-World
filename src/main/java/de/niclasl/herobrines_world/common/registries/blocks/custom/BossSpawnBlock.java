@@ -114,6 +114,8 @@ public class BossSpawnBlock extends BaseEntityBlock {
 
         BossFragmentType fragmentType = state.getValue(FRAGMENT_TYPE);
 
+        bossSpawnItem.setBossFragmentType(fragmentType);
+
         return fragmentType.getBossId().equals(bossSpawnItem.getBossId());
     }
 

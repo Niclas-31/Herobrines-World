@@ -5,7 +5,6 @@ import de.niclasl.herobrines_world.common.registries.components.ModDataComponent
 import de.niclasl.herobrines_world.common.registries.entities.ModEntities;
 import de.niclasl.herobrines_world.common.registries.items.custom.*;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -283,14 +282,9 @@ public class ModItems {
 			(properties) -> new Item(properties.rarity(Rarity.RARE))
 	);
 
-	public static final DeferredItem<Item> HEROBRINE_BOSS_FRAGMENT = ITEMS.registerItem(
-			"herobrine_boss_fragment",
-			(properties) -> new BossSpawnItem(properties.stacksTo(1), Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_boss"))
-	);
-
-	public static final DeferredItem<Item> ENTITY_303_FRAGMENT = ITEMS.registerItem(
-            "entity_303_fragment",
-            (properties) -> new BossSpawnItem(properties.stacksTo(1), Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "entity_303"))
+	public static final DeferredItem<Item> BOSS_FRAGMENT = ITEMS.registerItem(
+			"boss_fragment",
+			(properties) -> new BossSpawnItem(properties.stacksTo(1))
 	);
 
 	public static final DeferredItem<Item> NATURE_SPEAR = ITEMS.registerItem(
