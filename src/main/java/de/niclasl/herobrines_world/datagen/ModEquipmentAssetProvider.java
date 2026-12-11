@@ -31,7 +31,7 @@ public class ModEquipmentAssetProvider implements DataProvider {
     }
 
     private static void bootstrap(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> consumer) {
-        consumer.accept(ModArmorMaterials.NATURE, onlyHumanoid("nature"));
+        consumer.accept(ModArmorMaterials.AMETHYST, onlyHumanoid("amethyst"));
         consumer.accept(ModArmorMaterials.FIRE, onlyHumanoid("fire"));
         consumer.accept(ModArmorMaterials.HEROBRINE, onlyHumanoid("herobrine"));
         consumer.accept(ModArmorMaterials.PLATIN, onlyHumanoid("platin"));

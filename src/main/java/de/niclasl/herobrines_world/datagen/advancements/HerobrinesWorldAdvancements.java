@@ -38,27 +38,10 @@ public class HerobrinesWorldAdvancements implements AdvancementSubProvider {
                 .addCriterion("entered_herobrines_world", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(ModDimensions.HEROBRINE_REALM))
                 .save(consumer, "herobrines_world:herobrines_world/root");
 
-        AdvancementHolder advancementHolder1 = Builder.advancement()
+        AdvancementHolder advancementHolder2 = Builder.advancement()
                 .parent(advancementHolder)
                 .display(
-                        Items.STONE_PICKAXE,
-                        Component.translatable("advancements.herobrines_world.mine_green_ore.title"),
-                        Component.translatable("advancements.herobrines_world.mine_green_ore.descr"),
-                        null,
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion(
-                        "get_gemstone", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.GREEN_GEMSTONE)
-                )
-                .save(consumer, "herobrines_world:herobrines_world/mine_green_ore");
-
-        AdvancementHolder advancementHolder2 = Builder.advancement()
-                .parent(advancementHolder1)
-                .display(
-                        ModItems.NATURE_PICKAXE,
+                        ModItems.AMETHYST_PICKAXE,
                         Component.translatable("advancements.herobrines_world.upgrade_tools.title"),
                         Component.translatable("advancements.herobrines_world.upgrade_tools.descr"),
                         null,
@@ -68,7 +51,7 @@ public class HerobrinesWorldAdvancements implements AdvancementSubProvider {
                         false
                 )
                 .addCriterion(
-                        "nature_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.NATURE_PICKAXE)
+                        "amethyst_pickaxe", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.AMETHYST_PICKAXE)
                 )
                 .save(consumer, "herobrines_world:herobrines_world/upgrade_tools");
 

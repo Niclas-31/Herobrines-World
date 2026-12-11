@@ -68,7 +68,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_ASH_ORE.get()));
 
 
-        tag(ModTags.Blocks.NEEDS_NATURE_TOOL)
+        tag(ModTags.Blocks.NEEDS_AMETHYST_TOOL)
                 .add(ModBlocks.getRK(ModBlocks.PLATINE_ORE.get()))
                 .add(ModBlocks.getRK(ModBlocks.DEEPSLATE_PLATIN_ORE.get()));
         tag(ModTags.Blocks.NEEDS_ASH_TOOLS);
@@ -76,7 +76,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.NEEDS_PLATIN_TOOL);
         tag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL);
 
-        tag(ModTags.Blocks.INCORRECT_FOR_NATURE_TOOL)
+        tag(ModTags.Blocks.INCORRECT_FOR_AMETHYST_TOOL)
                 .addTag(BlockTags.NEEDS_IRON_TOOL)
                 .addTag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_ASH_TOOLS)
@@ -99,22 +99,22 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.INCORRECT_FOR_HEROBRINE_TOOL);
 
         tag(BlockTags.INCORRECT_FOR_WOODEN_TOOL)
-                .addTag(ModTags.Blocks.NEEDS_NATURE_TOOL)
+                .addTag(ModTags.Blocks.NEEDS_AMETHYST_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_FIRE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_PLATIN_TOOL);
         tag(BlockTags.INCORRECT_FOR_STONE_TOOL)
-                .addTag(ModTags.Blocks.NEEDS_NATURE_TOOL)
+                .addTag(ModTags.Blocks.NEEDS_AMETHYST_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_FIRE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_PLATIN_TOOL);
         tag(BlockTags.INCORRECT_FOR_GOLD_TOOL)
-                .addTag(ModTags.Blocks.NEEDS_NATURE_TOOL)
+                .addTag(ModTags.Blocks.NEEDS_AMETHYST_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_FIRE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_PLATIN_TOOL);
         tag(BlockTags.INCORRECT_FOR_COPPER_TOOL)
-                .addTag(ModTags.Blocks.NEEDS_NATURE_TOOL)
+                .addTag(ModTags.Blocks.NEEDS_AMETHYST_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_FIRE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_HEROBRINE_TOOL)
                 .addTag(ModTags.Blocks.NEEDS_PLATIN_TOOL);

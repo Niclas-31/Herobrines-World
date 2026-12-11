@@ -106,10 +106,10 @@ public class ModCreativeModeTabs {
 										.displayItems((_, tabData) -> {
 											tabData.accept(ModItems.ASH_PICKAXE);
 											tabData.accept(ModItems.ORE_DETECTOR);
-											tabData.accept(ModItems.NATURE_SHOVEL);
-											tabData.accept(ModItems.NATURE_PICKAXE);
-											tabData.accept(ModItems.NATURE_AXE);
-											tabData.accept(ModItems.NATURE_HOE);
+											tabData.accept(ModItems.AMETHYST_SHOVEL);
+											tabData.accept(ModItems.AMETHYST_PICKAXE);
+											tabData.accept(ModItems.AMETHYST_AXE);
+											tabData.accept(ModItems.AMETHYST_HOE);
 											tabData.accept(ModItems.FIRE_SHOVEL);
 											tabData.accept(ModItems.FIRE_PICKAXE);
 											tabData.accept(ModItems.FIRE_AXE);
@@ -132,22 +132,22 @@ public class ModCreativeModeTabs {
 										.withTabsBefore(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_tools_and_utilities"))
 										.title(Component.translatable("itemGroup.herobrine_combat"))
 										.displayItems((_, tabData) -> {
-											tabData.accept(ModItems.NATURE_SWORD);
+											tabData.accept(ModItems.AMETHYST_SWORD);
 											tabData.accept(ModItems.FIRE_SWORD);
 											tabData.accept(ModItems.HEROBRINE_SWORD);
 											tabData.accept(ModItems.PLATINUM_SWORD);
-											tabData.accept(ModItems.NATURE_SPEAR);
+											tabData.accept(ModItems.AMETHYST_SPEAR);
 											tabData.accept(ModItems.FIRE_SPEAR);
 											tabData.accept(ModItems.HEROBRINE_SPEAR);
 											tabData.accept(ModItems.PLATINUM_SPEAR);
-											tabData.accept(ModItems.NATURE_AXE);
+											tabData.accept(ModItems.AMETHYST_AXE);
 											tabData.accept(ModItems.FIRE_AXE);
 											tabData.accept(ModItems.HEROBRINE_AXE);
 											tabData.accept(ModItems.PLATINUM_AXE);
-											tabData.accept(ModItems.NATURE_HELMET);
-											tabData.accept(ModItems.NATURE_CHESTPLATE);
-											tabData.accept(ModItems.NATURE_LEGGINGS);
-											tabData.accept(ModItems.NATURE_BOOTS);
+											tabData.accept(ModItems.AMETHYST_HELMET);
+											tabData.accept(ModItems.AMETHYST_CHESTPLATE);
+											tabData.accept(ModItems.AMETHYST_LEGGINGS);
+											tabData.accept(ModItems.AMETHYST_BOOTS);
 											tabData.accept(ModItems.FIRE_HELMET);
 											tabData.accept(ModItems.FIRE_CHESTPLATE);
 											tabData.accept(ModItems.FIRE_LEGGINGS);
@@ -171,7 +171,6 @@ public class ModCreativeModeTabs {
 											tabData.accept(ModItems.ASH_INGOT);
 											tabData.accept(ModItems.FROZEN_HEART);
 											tabData.accept(ModItems.PLATINUM_INGOT);
-											tabData.accept(ModItems.GREEN_GEMSTONE);
 										}).build());
 		CREATIVE_MODE_TAB.register("herobrine_spawn_eggs",
 						() -> CreativeModeTab.builder()

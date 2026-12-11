@@ -59,30 +59,30 @@ public class ModItems {
 			"ore_detector",
 			(properties) -> new OreDetector(properties.fireResistant()));
 
-	public static final DeferredItem<Item> NATURE_SWORD = ITEMS.registerItem(
-			"nature_sword",
+	public static final DeferredItem<Item> AMETHYST_SWORD = ITEMS.registerItem(
+			"amethyst_sword",
 			(properties) -> new Item(
-					properties.sword(ModToolTiers.NATURE, 5.4f, -2.6f)));
+					properties.sword(ModToolTiers.AMETHYST, 5.4f, -2.6f)));
 
-	public static final DeferredItem<Item> NATURE_SHOVEL = ITEMS.registerItem(
-			"nature_shovel",
+	public static final DeferredItem<Item> AMETHYST_SHOVEL = ITEMS.registerItem(
+			"amethyst_shovel",
 			(properties) -> new ShovelItem(
-					ModToolTiers.NATURE, 1.4f, -3.2f, properties));
+					ModToolTiers.AMETHYST, 1.4f, -3.2f, properties));
 
-	public static final DeferredItem<Item> NATURE_PICKAXE = ITEMS.registerItem(
-			"nature_pickaxe",
+	public static final DeferredItem<Item> AMETHYST_PICKAXE = ITEMS.registerItem(
+			"amethyst_pickaxe",
 			(properties) -> new Item(
-					properties.pickaxe(ModToolTiers.NATURE, 1.4f, -3.0f)));
+					properties.pickaxe(ModToolTiers.AMETHYST, 1.4f, -3.0f)));
 
-	public static final DeferredItem<Item> NATURE_AXE = ITEMS.registerItem(
-			"nature_axe",
+	public static final DeferredItem<Item> AMETHYST_AXE = ITEMS.registerItem(
+			"amethyst_axe",
 			(properties) -> new AxeItem(
-					ModToolTiers.NATURE, 16f, -3.2f, properties));
+					ModToolTiers.AMETHYST, 16f, -3.2f, properties));
 
-	public static final DeferredItem<Item> NATURE_HOE = ITEMS.registerItem(
-			"nature_hoe",
+	public static final DeferredItem<Item> AMETHYST_HOE = ITEMS.registerItem(
+			"amethyst_hoe",
 			(properties) -> new HoeItem(
-					ModToolTiers.NATURE, 5.4f, -3.0f, properties));
+					ModToolTiers.AMETHYST, 5.4f, -3.0f, properties));
 
 	public static final DeferredItem<Item> FIRE_SWORD = ITEMS.registerItem(
 			"fire_sword",
@@ -159,24 +159,24 @@ public class ModItems {
 			(properties) -> new HoeItem(
 					ModToolTiers.PLATIN, 6f, -2.4f, properties));
 
-	public static final DeferredItem<Item> NATURE_HELMET = ITEMS.registerItem(
-			"nature_helmet",
-			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.NATURE_ARMOR_MATERIAL,
+	public static final DeferredItem<Item> AMETHYST_HELMET = ITEMS.registerItem(
+			"amethyst_helmet",
+			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.AMETHYST_ARMOR_MATERIAL,
 					ArmorType.HELMET)));
 
-	public static final DeferredItem<Item> NATURE_CHESTPLATE = ITEMS.registerItem(
-			"nature_chestplate",
-			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.NATURE_ARMOR_MATERIAL,
+	public static final DeferredItem<Item> AMETHYST_CHESTPLATE = ITEMS.registerItem(
+			"amethyst_chestplate",
+			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.AMETHYST_ARMOR_MATERIAL,
 					ArmorType.CHESTPLATE)));
 
-	public static final DeferredItem<Item> NATURE_LEGGINGS = ITEMS.registerItem(
-			"nature_leggings",
-			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.NATURE_ARMOR_MATERIAL,
+	public static final DeferredItem<Item> AMETHYST_LEGGINGS = ITEMS.registerItem(
+			"amethyst_leggings",
+			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.AMETHYST_ARMOR_MATERIAL,
 					ArmorType.LEGGINGS)));
 
-	public static final DeferredItem<Item> NATURE_BOOTS = ITEMS.registerItem(
-			"nature_boots",
-			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.NATURE_ARMOR_MATERIAL,
+	public static final DeferredItem<Item> AMETHYST_BOOTS = ITEMS.registerItem(
+			"amethyst_boots",
+			(properties) -> new Item(properties.humanoidArmor(ModArmorMaterials.AMETHYST_ARMOR_MATERIAL,
 					ArmorType.BOOTS)));
 
 	public static final DeferredItem<Item> FIRE_HELMET = ITEMS.registerItem(
@@ -249,10 +249,6 @@ public class ModItems {
 			(properties) -> new Underworld(properties.stacksTo(1).rarity(Rarity.EPIC)
 					.durability(64)));
 
-	public static final DeferredItem<Item> GREEN_GEMSTONE = ITEMS.registerItem(
-			"green_gemstone",
-			(properties) -> new Item(properties.rarity(Rarity.RARE)));
-
 	public static final DeferredItem<Item> WAYPOINT_COMPASS = ITEMS.registerItem(
 			"waypoint_compass",
 			(properties) -> new WaypointCompass(properties.rarity(Rarity.RARE)
@@ -287,9 +283,9 @@ public class ModItems {
 			(properties) -> new BossSpawnItem(properties.stacksTo(1))
 	);
 
-	public static final DeferredItem<Item> NATURE_SPEAR = ITEMS.registerItem(
-            "nature_spear",
-            (properties) -> new Item(properties.spear(ModToolTiers.NATURE, 0.8F, 0.82F, 0.68F, 4.3F, 12.5F, 8.38F, 5.1F, 13.0F, 4.6F))
+	public static final DeferredItem<Item> AMETHYST_SPEAR = ITEMS.registerItem(
+            "amethyst_spear",
+            (properties) -> new Item(properties.spear(ModToolTiers.AMETHYST, 0.8F, 0.82F, 0.68F, 4.3F, 12.5F, 8.38F, 5.1F, 13.0F, 4.6F))
     );
 
     public static final DeferredItem<Item> FIRE_SPEAR = ITEMS.registerItem(

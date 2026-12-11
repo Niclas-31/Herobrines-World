@@ -13,13 +13,13 @@ import net.minecraft.world.level.block.Block;
 
 public class ModTags {
     public static class Blocks {
-        public static final TagKey<Block> NEEDS_NATURE_TOOL = createTag("needs_nature_tool");
+        public static final TagKey<Block> NEEDS_AMETHYST_TOOL = createTag("needs_amethyst_tool");
         public static final TagKey<Block> NEEDS_FIRE_TOOL = createTag("needs_fire_tool");
         public static final TagKey<Block> NEEDS_HEROBRINE_TOOL = createTag("needs_herobrine_tool");
         public static final TagKey<Block> NEEDS_PLATIN_TOOL = createTag("needs_platin_tool");
         public static final TagKey<Block> NEEDS_ASH_TOOLS = createTag("needs_ash_tools");
 
-        public static final TagKey<Block> INCORRECT_FOR_NATURE_TOOL = createTag("incorrect_for_nature_tool");
+        public static final TagKey<Block> INCORRECT_FOR_AMETHYST_TOOL = createTag("incorrect_for_amethyst_tool");
         public static final TagKey<Block> INCORRECT_FOR_FIRE_TOOL = createTag("incorrect_for_fire_tool");
         public static final TagKey<Block> INCORRECT_FOR_HEROBRINE_TOOL = createTag("incorrect_for_herobrine_tool");
         public static final TagKey<Block> INCORRECT_FOR_PLATIN_TOOL = createTag("incorrect_for_platin_tool");
@@ -47,12 +47,12 @@ public class ModTags {
     }
 
     public static class Items {
-        public static final TagKey<Item> REPAIRS_NATURE_ARMOR = createTag("repairs_nature_armor");
+        public static final TagKey<Item> REPAIRS_AMETHYST_ARMOR = createTag("repairs_amethyst_armor");
         public static final TagKey<Item> REPAIRS_FIRE_ARMOR = createTag("repairs_fire_armor");
         public static final TagKey<Item> REPAIRS_HEROBRINE_ARMOR = createTag("repairs_herobrine_armor");
         public static final TagKey<Item> REPAIRS_PLATIN_ARMOR = createTag("repairs_platin_armor");
 
-        public static final TagKey<Item> NATURE_TOOL_MATERIALS = createTag("nature_tool_materials");
+        public static final TagKey<Item> AMETHYST_TOOL_MATERIALS = createTag("amethyst_tool_materials");
         public static final TagKey<Item> FIRE_TOOL_MATERIALS = createTag("fire_tool_materials");
         public static final TagKey<Item> HEROBRINE_TOOL_MATERIALS = createTag("herorbine_tool_materials");
         public static final TagKey<Item> PLATIN_TOOL_MATERIALS = createTag("platin_tool_materials");

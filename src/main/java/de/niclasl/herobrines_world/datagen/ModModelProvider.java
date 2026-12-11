@@ -108,11 +108,11 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.BAD_HEROBRINE_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CHRISTMAS_NICLASL_SPAWN_EGG.get(), ModelTemplates.FLAT_ITEM);
         generateOreDetector(itemModels);
-        itemModels.generateFlatItem(ModItems.NATURE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.NATURE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.NATURE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.NATURE_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateFlatItem(ModItems.NATURE_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AMETHYST_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AMETHYST_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AMETHYST_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AMETHYST_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModels.generateFlatItem(ModItems.AMETHYST_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FIRE_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FIRE_SHOVEL.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.FIRE_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -128,10 +128,10 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.PLATINUM_PICKAXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.PLATINUM_AXE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModels.generateFlatItem(ModItems.PLATINUM_HOE.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModels.generateTrimmableItem(ModItems.NATURE_HELMET.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModels.generateTrimmableItem(ModItems.NATURE_CHESTPLATE.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModels.generateTrimmableItem(ModItems.NATURE_LEGGINGS.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModels.generateTrimmableItem(ModItems.NATURE_BOOTS.get(), ModArmorMaterials.NATURE, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModels.generateTrimmableItem(ModItems.AMETHYST_HELMET.get(), ModArmorMaterials.AMETHYST, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
+        itemModels.generateTrimmableItem(ModItems.AMETHYST_CHESTPLATE.get(), ModArmorMaterials.AMETHYST, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
+        itemModels.generateTrimmableItem(ModItems.AMETHYST_LEGGINGS.get(), ModArmorMaterials.AMETHYST, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
+        itemModels.generateTrimmableItem(ModItems.AMETHYST_BOOTS.get(), ModArmorMaterials.AMETHYST, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
         itemModels.generateTrimmableItem(ModItems.FIRE_HELMET.get(), ModArmorMaterials.FIRE, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
         itemModels.generateTrimmableItem(ModItems.FIRE_CHESTPLATE.get(), ModArmorMaterials.FIRE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
         itemModels.generateTrimmableItem(ModItems.FIRE_LEGGINGS.get(), ModArmorMaterials.FIRE, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
@@ -146,7 +146,6 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateTrimmableItem(ModItems.PLATINUM_BOOTS.get(), ModArmorMaterials.PLATIN, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
         itemModels.generateFlatItem(ModItems.HEROBRINES_REALM.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.UNDERWORLD.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateFlatItem(ModItems.GREEN_GEMSTONE.get(), ModelTemplates.FLAT_ITEM);
         generateStandardCompassItem(itemModels, ModItems.WAYPOINT_COMPASS.get());
         itemModels.generateFlatItem(ModItems.HEROBRINE_RELIC.get(), ModelTemplates.FLAT_ITEM);
         generateBattery(itemModels);
@@ -155,7 +154,7 @@ public class ModModelProvider extends ModelProvider {
 
         itemModels.generateFlatItem(ModItems.PLATINUM_INGOT.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BOSS_FRAGMENT.get(), ModelTemplates.FLAT_ITEM);
-        itemModels.generateSpear(ModItems.NATURE_SPEAR.get());
+        itemModels.generateSpear(ModItems.AMETHYST_SPEAR.get());
         itemModels.generateSpear(ModItems.FIRE_SPEAR.get());
         itemModels.generateSpear(ModItems.HEROBRINE_SPEAR.get());
         itemModels.generateSpear(ModItems.PLATINUM_SPEAR.get());

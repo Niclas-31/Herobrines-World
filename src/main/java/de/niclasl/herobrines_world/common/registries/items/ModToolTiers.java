@@ -4,13 +4,13 @@ import de.niclasl.herobrines_world.common.util.ModTags;
 import net.minecraft.world.item.ToolMaterial;
 
 public class ModToolTiers {
-    public static final ToolMaterial NATURE = new ToolMaterial(
-            ModTags.Blocks.INCORRECT_FOR_NATURE_TOOL,
+    public static final ToolMaterial AMETHYST = new ToolMaterial(
+            ModTags.Blocks.INCORRECT_FOR_AMETHYST_TOOL,
             150,
             4.5f,
             1.2f,
             8,
-            ModTags.Items.NATURE_TOOL_MATERIALS
+            ModTags.Items.AMETHYST_TOOL_MATERIALS
     );
 
     public static final ToolMaterial FIRE = new ToolMaterial(

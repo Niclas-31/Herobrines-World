@@ -42,8 +42,6 @@ public class ModRecipeProvider extends RecipeProvider {
     protected void buildRecipes() {
         List<ItemLike> ASH_SMELTABLES = List.of(ModBlocks.ASH_ORE,
                 ModBlocks.DEEPSLATE_ASH_ORE);
-        List<ItemLike> GREEN_SMELTABLES = List.of(ModBlocks.GREEN_ORE,
-                ModBlocks.DEEPSLATE_GREEN_ORE);
         List<ItemLike> HEROBRINE_SMELTABLES = List.of(ModBlocks.HEROBRINE_ORE,
                 ModBlocks.DEEPSLATE_HEROBRINE_ORE);
         List<ItemLike> SMOOTH_SMELTABLES = List.of(ModBlocks.BLUE_SANDSTONE);
@@ -224,9 +222,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('M', Items.MAGMA_BLOCK)
                 .unlockedBy("has_magma", has(Items.MAGMA_BLOCK)).save(output);
 
-        oreSmelting(GREEN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.GREEN_GEMSTONE, 0.5f, 200, "green");
-        oreBlasting(GREEN_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.GREEN_GEMSTONE, 0.5f, 100, "green");
-
         shaped(RecipeCategory.TOOLS, ModItems.HEROBRINE_AXE)
                 .pattern("DD")
                 .pattern("DS")
@@ -324,71 +319,71 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('S', Items.SMOOTH_STONE)
                 .unlockedBy("has_redstone", has(Items.REDSTONE)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_AXE)
-                .pattern("GG")
-                .pattern("GS")
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_AXE)
+                .pattern("AA")
+                .pattern("AS")
                 .pattern(" S")
                 .define('S', Items.STICK)
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_BOOTS)
-                .pattern("G G")
-                .pattern("G G")
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_BOOTS)
+                .pattern("A A")
+                .pattern("A A")
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_CHESTPLATE)
-                .pattern("G G")
-                .pattern("GGG")
-                .pattern("GGG")
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_CHESTPLATE)
+                .pattern("A A")
+                .pattern("AAA")
+                .pattern("AAA")
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_HELMET)
-                .pattern("GGG")
-                .pattern("G G")
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_HELMET)
+                .pattern("AAA")
+                .pattern("A A")
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_HOE)
-                .pattern("GG")
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_HOE)
+                .pattern("AA")
                 .pattern(" S")
                 .pattern(" S")
                 .define('S', Items.STICK)
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_LEGGINGS)
-                .pattern("GGG")
-                .pattern("G G")
-                .pattern("G G")
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_LEGGINGS)
+                .pattern("AAA")
+                .pattern("A A")
+                .pattern("A A")
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_PICKAXE)
-                .pattern("GGG")
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_PICKAXE)
+                .pattern("AAA")
                 .pattern(" S ")
                 .pattern(" S ")
                 .define('S', Items.STICK)
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_SHOVEL)
-                .pattern("G")
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_SHOVEL)
+                .pattern("A")
                 .pattern("S")
                 .pattern("S")
                 .define('S', Items.STICK)
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
-        shaped(RecipeCategory.TOOLS, ModItems.NATURE_SWORD)
-                .pattern("G")
-                .pattern("G")
+        shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_SWORD)
+                .pattern("A")
+                .pattern("A")
                 .pattern("S")
                 .define('S', Items.STICK)
-                .define('G', ModItems.GREEN_GEMSTONE)
-                .unlockedBy("has_green", has(ModItems.GREEN_GEMSTONE)).save(output);
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_amethyst_shard", has(Items.AMETHYST_SHARD)).save(output);
 
         shaped(RecipeCategory.MISC, ModItems.ORE_DETECTOR)
                 .pattern(" S ")

@@ -15,12 +15,12 @@ import java.util.EnumMap;
 
 public class ModArmorMaterials {
     static ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID = ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
-    public static ResourceKey<EquipmentAsset> NATURE = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "nature"));
+    public static ResourceKey<EquipmentAsset> AMETHYST = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "amethyst"));
     public static ResourceKey<EquipmentAsset> FIRE = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "fire"));
     public static ResourceKey<EquipmentAsset> HEROBRINE = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine"));
     public static ResourceKey<EquipmentAsset> PLATIN = ResourceKey.create(ROOT_ID, Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "platin"));
 
-    public static final ArmorMaterial NATURE_ARMOR_MATERIAL = new ArmorMaterial(150,
+    public static final ArmorMaterial AMETHYST_ARMOR_MATERIAL = new ArmorMaterial(150,
             Util.make(new EnumMap<>(ArmorType.class), map -> {
                 map.put(ArmorType.BOOTS, 1);
                 map.put(ArmorType.LEGGINGS, 3);
@@ -29,11 +29,11 @@ public class ModArmorMaterials {
                 map.put(ArmorType.BODY, 4);
             }),
             12,
-            SoundEvents.ARMOR_EQUIP_LEATHER,
+            SoundEvents.ARMOR_EQUIP_IRON,
             0.0f,
             0.0f,
-            ModTags.Items.REPAIRS_NATURE_ARMOR,
-            NATURE
+            ModTags.Items.REPAIRS_AMETHYST_ARMOR,
+            AMETHYST
     );
 
     public static final ArmorMaterial FIRE_ARMOR_MATERIAL = new ArmorMaterial(250,
