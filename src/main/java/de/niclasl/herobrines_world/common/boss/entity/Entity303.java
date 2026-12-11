@@ -19,15 +19,12 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -59,7 +56,6 @@ public class Entity303 extends Boss {
 		super(type, level);
 
 		this.context = new BossContext(level, this, BossFightState.NOT_STARTED);
-		this.moveControl = new FlyingMoveControl<>(this, 10, false);
 
 		this.xpReward = 500;
 		this.setPersistenceRequired();
@@ -162,11 +158,6 @@ public class Entity303 extends Boss {
     protected @NonNull SoundEvent getDeathSound() {
         return SoundEvents.WITHER_DEATH;
     }
-
-    @Override
-	protected @NotNull PathNavigation createNavigation(@NotNull Level level) {
-		return new FlyingPathNavigation(this, level);
-	}
 
     @Override
     public BossType getBossType() {

@@ -21,15 +21,12 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -75,7 +72,6 @@ public class HerobrineBoss extends Boss {
 		super(type, level);
 
 		this.context = new BossContext(level, this, BossFightState.NOT_STARTED);
-		this.moveControl = new FlyingMoveControl<>(this, 10, false);
 
 		this.xpReward = 500;
 		this.setPersistenceRequired();
@@ -208,11 +204,6 @@ public class HerobrineBoss extends Boss {
 	@Override
 	protected @NotNull SoundEvent getDeathSound() {
 		return SoundEvents.PLAYER_DEATH;
-	}
-
-	@Override
-	protected @NotNull PathNavigation createNavigation(@NotNull Level level) {
-		return new FlyingPathNavigation(this, level);
 	}
 
 	@Override

@@ -36,7 +36,7 @@ public class CursedWell extends Structure {
                 context,
                 Heightmap.Types.WORLD_SURFACE_WG,
                 builder -> builder.addPiece(
-                        new CursedWellPiece(west, floor, north)
+                        new CursedWellPiece(west, floor + 1, north)
                 )
         );
     }
