@@ -21,13 +21,21 @@ public class ModSurfaceRuleData {
           boolean bedrockFloor
   ) {
     SurfaceRules.ConditionSource aboveWater = SurfaceRules.waterBlockCheck(0, 0);
+      SurfaceRules.RuleSource grassBlock = SurfaceRules.state(Blocks.GRASS_BLOCK.defaultBlockState());
 
     SurfaceRules.RuleSource cursedForest =
             SurfaceRules.sequence(
                     SurfaceRules.ifTrue(
                             SurfaceRules.ON_FLOOR,
-                            SurfaceRules.state(
-                                    Blocks.GRASS_BLOCK.defaultBlockState()
+                            SurfaceRules.ifTrue(
+                                    SurfaceRules.ON_FLOOR,
+                                    SurfaceRules.ifTrue(
+                                            SurfaceRules.yBlockCheck(
+                                                    VerticalAnchor.absolute(62),
+                                                    0
+                                            ),
+                                            grassBlock
+                                    )
                             )
                     ),
                     SurfaceRules.ifTrue(
@@ -64,8 +72,15 @@ public class ModSurfaceRuleData {
                     ),
                     SurfaceRules.ifTrue(
                             SurfaceRules.UNDER_FLOOR,
-                            SurfaceRules.state(
-                                    Blocks.DIRT.defaultBlockState()
+                            SurfaceRules.ifTrue(
+                                    SurfaceRules.ON_FLOOR,
+                                    SurfaceRules.ifTrue(
+                                            SurfaceRules.yBlockCheck(
+                                                    VerticalAnchor.absolute(62),
+                                                    0
+                                            ),
+                                            grassBlock
+                                    )
                             )
                     )
             );

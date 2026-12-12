@@ -8,6 +8,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.biome.OverworldBiomes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -58,8 +59,8 @@ public class ModDimensions {
         HolderGetter<Timeline> timeline = context.lookup(Registries.TIMELINE);
         HolderGetter<WorldClock> worldClock = context.lookup(Registries.WORLD_CLOCK);
         EnvironmentAttributeMap herobrineAttributes = EnvironmentAttributeMap.builder()
-                .set(EnvironmentAttributes.FOG_COLOR, -6750208)
-                .set(EnvironmentAttributes.SKY_COLOR, -6750208)
+                .set(EnvironmentAttributes.FOG_COLOR, -4138753)
+                .set(EnvironmentAttributes.SKY_COLOR, OverworldBiomes.calculateSkyColor(0.8F))
                 .set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, -16119286)
                 .set(EnvironmentAttributes.CLOUD_COLOR, ARGB.white(0.8F))
                 .set(EnvironmentAttributes.CLOUD_HEIGHT, 192.33F)

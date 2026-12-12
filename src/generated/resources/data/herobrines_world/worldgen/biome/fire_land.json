@@ -20,7 +20,7 @@
         "sound": "minecraft:music.nether.nether_wastes"
       }
     },
-    "minecraft:visual/sky_color": "#990000"
+    "minecraft:visual/sky_color": "#6eb1ff"
   },
   "carvers": [
     "minecraft:cave",
@@ -29,9 +29,7 @@
   ],
   "downfall": 0.0,
   "effects": {
-    "foliage_color": "#990000",
-    "grass_color": "#990000",
-    "water_color": "#990000"
+    "water_color": "#3f76e4"
   },
   "features": [
     [],
