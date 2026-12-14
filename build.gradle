@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.149'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 version = mod_version
@@ -40,7 +40,7 @@ neoForge {
             clientData()
 
             programArguments.addAll(
-                    '--mod', mod_id,
+                    '--mod', mod_id as String,
                     '--all',
                     '--output', file('src/generated/resources/').absolutePath,
                     '--existing', file('src/main/resources/').absolutePath
