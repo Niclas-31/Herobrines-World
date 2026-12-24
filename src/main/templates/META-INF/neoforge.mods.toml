@@ -14,14 +14,10 @@ displayURL="https://github.com/Niclas-31/Herobrines-World"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
-# The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
-#[[mixins]]
-#config="${mod_id}.mixins.json"
-
 [[dependencies."${mod_id}"]]
-modId = "herobrines_world_api"
+modId = "voxapi"
 type = "required"
-versionRange = "[3.0,3.1)"
+versionRange = "[0.1.0,0.2.0)"
 ordering = "NONE"
 side = "BOTH"
 

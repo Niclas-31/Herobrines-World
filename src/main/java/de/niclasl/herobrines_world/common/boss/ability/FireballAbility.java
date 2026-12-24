@@ -1,8 +1,8 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.boss.BossAbility;
-import de.niclasl.herobrines_world_api.boss.BossContext;
+import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
+import de.niclasl.voxapi.herobrines_world.boss.BossContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;

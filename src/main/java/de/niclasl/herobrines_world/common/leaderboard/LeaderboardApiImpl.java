@@ -1,8 +1,8 @@
 package de.niclasl.herobrines_world.common.leaderboard;
 
 import de.niclasl.herobrines_world.common.leaderboard.season.SeasonManager;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardAPI;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardAPI;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 
 import java.util.List;
 import java.util.UUID;

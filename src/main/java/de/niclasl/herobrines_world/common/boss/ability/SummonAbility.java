@@ -1,10 +1,10 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.boss.Boss;
-import de.niclasl.herobrines_world_api.boss.BossAbility;
-import de.niclasl.herobrines_world_api.boss.BossContext;
-import de.niclasl.herobrines_world_api.boss.BossFightState;
+import de.niclasl.voxapi.herobrines_world.boss.Boss;
+import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
+import de.niclasl.voxapi.herobrines_world.boss.BossContext;
+import de.niclasl.voxapi.herobrines_world.boss.BossFightState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;

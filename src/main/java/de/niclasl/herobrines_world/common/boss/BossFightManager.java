@@ -1,8 +1,8 @@
 package de.niclasl.herobrines_world.common.boss;
 
-import de.niclasl.herobrines_world_api.boss.Boss;
-import de.niclasl.herobrines_world_api.boss.BossContext;
-import de.niclasl.herobrines_world_api.structure.BossArena;
+import de.niclasl.voxapi.herobrines_world.boss.Boss;
+import de.niclasl.voxapi.herobrines_world.boss.BossContext;
+import de.niclasl.voxapi.herobrines_world.structure.BossArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ServerLevelAccessor;

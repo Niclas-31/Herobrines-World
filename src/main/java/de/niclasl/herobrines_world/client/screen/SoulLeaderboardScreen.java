@@ -2,7 +2,7 @@ package de.niclasl.herobrines_world.client.screen;
 
 import de.niclasl.herobrines_world.common.leaderboard.season.SeasonManager;
 import de.niclasl.herobrines_world.common.network.message.RequestRewardsScreenPacket;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -28,7 +28,7 @@ public class SoulLeaderboardScreen extends Screen {
 
         this.entries = new ArrayList<>(entries);
 
-        this.entries.sort(Comparator.comparingInt(LeaderboardEntry::souls).reversed());
+        this.entries.sort(Comparator.comparingInt(LeaderboardEntry::value).reversed());
     }
 
     @Override
@@ -99,8 +99,8 @@ public class SoulLeaderboardScreen extends Screen {
 
             graphics.text(this.font, "#" + rank, startX, y, rankColor);
             graphics.text(this.font, entry.playerName(), startX + 60, y, 0xFFFFFFFF);
-            graphics.text(this.font, String.valueOf(entry.souls()), startX + 180, y, 0xFFFFFFFF);
-            graphics.text(this.font, String.valueOf(entry.level()), startX + 240, y, 0xFFFFFFFF);
+            graphics.text(this.font, String.valueOf(entry.value()), startX + 180, y, 0xFFFFFFFF);
+            graphics.text(this.font, String.valueOf(entry.value1()), startX + 240, y, 0xFFFFFFFF);
         }
     }
 

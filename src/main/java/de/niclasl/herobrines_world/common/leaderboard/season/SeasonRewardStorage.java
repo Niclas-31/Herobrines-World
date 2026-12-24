@@ -2,10 +2,10 @@ package de.niclasl.herobrines_world.common.leaderboard.season;
 
 import com.mojang.serialization.Codec;
 import de.niclasl.herobrines_world.HerobrinesWorld;
+import de.niclasl.herobrines_world.common.leaderboard.RewardTypeImpl;
 import de.niclasl.herobrines_world.common.network.message.SyncClaimStatePacket;
-import de.niclasl.herobrines_world_api.leaderboard.RewardEntry;
-import de.niclasl.herobrines_world_api.leaderboard.RewardType;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
@@ -56,9 +56,7 @@ public class SeasonRewardStorage extends SavedData {
 
                 String id = r.getStringOr("type", "");
 
-                RewardType type = HWRegistries.REWARD_TYPES.get(
-                        Identifier.parse(id)
-                );
+                RewardType type = RewardTypeImpl.REWARD_TYPES.get(Identifier.parse(id));
 
                 if (type == null) continue;
 

@@ -2,11 +2,13 @@ package de.niclasl.herobrines_world.common.structure.boss;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import de.niclasl.herobrines_world.common.world.ModDimensions;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
-import de.niclasl.herobrines_world_api.structure.StructureDefinition;
+import de.niclasl.voxapi.herobrines_world.structure.StructureDefinition;
+import de.niclasl.voxapi.registry.VoxRegistry;
 import net.minecraft.resources.Identifier;
 
 public class HWStructureTypes {
+    public static final VoxRegistry<StructureDefinition> STRUCTURES = new VoxRegistry<>();
+
     public static final StructureDefinition HEROBRINE_TEMPLE =
             new StructureDefinition(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_temple"), ModDimensions.HEROBRINE_REALM, true);
     public static final StructureDefinition ENTITY_303_TEMPLE =
@@ -18,7 +20,7 @@ public class HWStructureTypes {
     }
 
     public static void registerStructure(Identifier id, StructureDefinition structure) {
-        HWRegistries.STRUCTURES.register(id, structure);
+        STRUCTURES.register(id, structure);
     }
 
     private static Identifier id(String name) {

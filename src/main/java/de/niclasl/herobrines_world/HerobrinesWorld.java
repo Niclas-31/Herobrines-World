@@ -5,7 +5,7 @@ import de.niclasl.herobrines_world.common.leaderboard.LeaderboardApiImpl;
 import de.niclasl.herobrines_world.common.network.ModMessage;
 import de.niclasl.herobrines_world.common.registries.ModRegistries;
 import de.niclasl.herobrines_world.config.Config;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardAPIHolder;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardAPIHolder;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;

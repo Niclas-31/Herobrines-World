@@ -2,7 +2,7 @@ package de.niclasl.herobrines_world.common.util.variables;
 
 import com.mojang.serialization.Codec;
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.Identifier;
@@ -80,8 +80,8 @@ public class MapVariables extends SavedData {
 
             tag.putString("uuid", e.uuid().toString());
             tag.putString("name", e.playerName());
-            tag.putInt("souls", e.souls());
-            tag.putInt("level", e.level());
+            tag.putInt("souls", e.value());
+            tag.putInt("level", e.value1());
 
             list.add(tag);
         }

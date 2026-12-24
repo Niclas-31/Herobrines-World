@@ -2,9 +2,9 @@ package de.niclasl.herobrines_world.common.network.message;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import de.niclasl.herobrines_world.client.screen.RewardScreen;
-import de.niclasl.herobrines_world_api.leaderboard.RewardEntry;
-import de.niclasl.herobrines_world_api.leaderboard.RewardType;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.herobrines_world.common.leaderboard.RewardTypeImpl;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -45,7 +45,7 @@ public record OpenRewardScreenPacket(List<RewardEntry> rewards) implements Custo
             Identifier id = buf.readIdentifier();
             int amount = buf.readInt();
 
-            RewardType type = HWRegistries.REWARD_TYPES.get(id);
+            RewardType type = RewardTypeImpl.REWARD_TYPES.get(id);
 
             rewards.add(new RewardEntry(type, amount));
         }

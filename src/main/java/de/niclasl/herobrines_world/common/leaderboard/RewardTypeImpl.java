@@ -2,11 +2,12 @@ package de.niclasl.herobrines_world.common.leaderboard;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
 import de.niclasl.herobrines_world.common.leaderboard.season.type.*;
-import de.niclasl.herobrines_world_api.leaderboard.RewardType;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardType;
+import de.niclasl.voxapi.registry.VoxRegistry;
 import net.minecraft.resources.Identifier;
 
 public class RewardTypeImpl {
+    public static final VoxRegistry<RewardType> REWARD_TYPES = new VoxRegistry<>();
 
     public static final RewardType SOULS = new SoulsRewardType();
     public static final RewardType XP = new XpRewardType();
@@ -17,7 +18,7 @@ public class RewardTypeImpl {
     }
 
     public static void registerRewardType(Identifier id, RewardType mode) {
-        for (RewardType existing : HWRegistries.REWARD_TYPES.values()) {
+        for (RewardType existing : REWARD_TYPES.values()) {
 
             if (existing.id().equals(id)) {
                 throw new IllegalStateException("RewardType with id " + id + " already exists");
@@ -35,7 +36,7 @@ public class RewardTypeImpl {
             }
         }
 
-        HWRegistries.REWARD_TYPES.register(id, mode);
+        REWARD_TYPES.register(id, mode);
     }
 
     private static Identifier id(String path) {

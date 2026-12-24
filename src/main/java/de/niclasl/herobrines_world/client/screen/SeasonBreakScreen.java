@@ -1,8 +1,8 @@
 package de.niclasl.herobrines_world.client.screen;
 
 import de.niclasl.herobrines_world.common.leaderboard.season.SeasonManager;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardAPIHolder;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardAPIHolder;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -63,7 +63,7 @@ public class SeasonBreakScreen extends Screen {
                 case 1 -> "🥈 ";
                 case 2 -> "🥉 ";
                 default -> (i + 1) + ". ";
-            } + entry.playerName() + " - " + entry.souls();
+            } + entry.playerName() + " - " + entry.value();
 
             graphics.centeredText(
                     this.font,

@@ -3,7 +3,7 @@ package de.niclasl.herobrines_world.common.boss;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.structure.BossArena;
+import de.niclasl.voxapi.herobrines_world.structure.BossArena;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.saveddata.SavedData;

@@ -70,7 +70,7 @@ sourceSets {
 
 
 dependencies {
-    implementation "de.niclasl:herobrines-world-api:3.0"
+    implementation "io.github.niclas-31:VoxAPI:0.1.0"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

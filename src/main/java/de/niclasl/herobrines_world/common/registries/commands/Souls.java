@@ -8,7 +8,7 @@ import de.niclasl.herobrines_world.common.network.message.SyncLeaderboardPacket;
 import de.niclasl.herobrines_world.common.util.math.SoulMath;
 import de.niclasl.herobrines_world.common.util.variables.ModVariables;
 import de.niclasl.herobrines_world.common.util.variables.PlayerVariables;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;

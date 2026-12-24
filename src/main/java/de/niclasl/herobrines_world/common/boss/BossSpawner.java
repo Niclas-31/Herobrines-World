@@ -1,9 +1,9 @@
 package de.niclasl.herobrines_world.common.boss;
 
-import de.niclasl.herobrines_world_api.boss.*;
-import de.niclasl.herobrines_world_api.event.BossSpawnEvent;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
-import de.niclasl.herobrines_world_api.structure.BossArena;
+import de.niclasl.herobrines_world.common.boss.entity.BossImpl;
+import de.niclasl.voxapi.herobrines_world.boss.*;
+import de.niclasl.voxapi.herobrines_world.event.BossSpawnEvent;
+import de.niclasl.voxapi.herobrines_world.structure.BossArena;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -15,7 +15,7 @@ import java.util.UUID;
 public class BossSpawner {
 
     public static void spawn(ServerLevel level, BlockPos pos, Identifier bossId) {
-        BossFactory factory = HWRegistries.BOSSES.get(bossId);
+        BossFactory factory = BossImpl.BOSSES.get(bossId);
 
         if (factory == null) {
             throw new IllegalStateException("Unknown boss: " + bossId);

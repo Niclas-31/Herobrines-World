@@ -5,7 +5,7 @@ import de.niclasl.herobrines_world.client.cache.ClientCache;
 import de.niclasl.herobrines_world.client.screen.SeasonBreakScreen;
 import de.niclasl.herobrines_world.client.screen.SoulLeaderboardScreen;
 import de.niclasl.herobrines_world.common.leaderboard.season.SeasonManager;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -34,8 +34,8 @@ public record SyncLeaderboardPacket(List<LeaderboardEntry> entries) implements C
         for (LeaderboardEntry entry : msg.entries) {
             buf.writeUUID(entry.uuid());
             buf.writeUtf(entry.playerName());
-            buf.writeInt(entry.souls());
-            buf.writeInt(entry.level());
+            buf.writeInt(entry.value());
+            buf.writeInt(entry.value1());
         }
     }
 

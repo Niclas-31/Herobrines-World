@@ -2,8 +2,8 @@ package de.niclasl.herobrines_world.common.leaderboard.season;
 
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
 import de.niclasl.herobrines_world.common.util.variables.ModVariables;
-import de.niclasl.herobrines_world_api.leaderboard.LeaderboardEntry;
-import de.niclasl.herobrines_world_api.leaderboard.RewardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.LeaderboardEntry;
+import de.niclasl.voxapi.herobrines_world.leaderboard.RewardEntry;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -125,8 +125,8 @@ public class SeasonManager {
             ));
         }
 
-        entries.sort(Comparator.comparingInt(LeaderboardEntry::level).reversed()
-                .thenComparing(Comparator.comparingInt(LeaderboardEntry::souls).reversed()));
+        entries.sort(Comparator.comparingInt(LeaderboardEntry::value1).reversed()
+                .thenComparing(Comparator.comparingInt(LeaderboardEntry::value).reversed()));
 
         return entries;
     }

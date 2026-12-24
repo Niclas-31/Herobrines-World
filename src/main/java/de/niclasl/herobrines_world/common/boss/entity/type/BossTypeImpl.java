@@ -1,11 +1,12 @@
 package de.niclasl.herobrines_world.common.boss.entity.type;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.herobrines_world_api.boss.BossType;
-import de.niclasl.herobrines_world_api.registry.HWRegistries;
+import de.niclasl.voxapi.herobrines_world.boss.BossType;
+import de.niclasl.voxapi.registry.VoxRegistry;
 import net.minecraft.resources.Identifier;
 
 public class BossTypeImpl {
+    public static final VoxRegistry<BossType> BOSS_TYPES = new VoxRegistry<>();
 
     public static final BossType HEROBRINE_BOSS = new BossType("Herobrine Boss");
     public static final BossType ENTITY_303 = new BossType("Entity 303");
@@ -16,11 +17,11 @@ public class BossTypeImpl {
     }
 
     public static void registerBossTypes(Identifier id, BossType type) {
-        if (HWRegistries.BOSS_TYPES.contains(id)) {
+        if (BOSS_TYPES.contains(id)) {
             throw new IllegalStateException("Boss Type with id " + id + " already exists");
         }
 
-        HWRegistries.BOSS_TYPES.register(id, type);
+        BOSS_TYPES.register(id, type);
     }
 
     private static Identifier id(String path) {

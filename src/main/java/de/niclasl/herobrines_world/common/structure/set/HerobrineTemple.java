@@ -2,6 +2,8 @@ package de.niclasl.herobrines_world.common.structure.set;
 
 import com.mojang.serialization.MapCodec;
 import de.niclasl.herobrines_world.common.structure.ModStructureType;
+import de.niclasl.herobrines_world.common.structure.boss.HWStructureTypes;
+import de.niclasl.voxapi.herobrines_world.structure.StructureDefinition;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -22,6 +24,12 @@ public class HerobrineTemple extends Structure {
 
         int west = chunkPos.getMinBlockX();
         int north = chunkPos.getMinBlockZ();
+
+        StructureDefinition definition = HWStructureTypes.HEROBRINE_TEMPLE;
+
+        if (!definition.enabled()) {
+            return Optional.empty();
+        }
 
         int floor = getMeanFirstOccupiedHeight(
                 context,
