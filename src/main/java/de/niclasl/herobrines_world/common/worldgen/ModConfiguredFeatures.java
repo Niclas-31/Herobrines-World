@@ -22,9 +22,6 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_FROZEN_HEART_SMALL = registerKey("ore_frozen_heart_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_FROZEN_HEART = registerKey("ore_frozen_heart");
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GREEN_SMALL = registerKey("ore_green_small");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GREEN = registerKey("ore_green");
-
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HEROBRINE_SMALL = registerKey("ore_herobrine_small");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HEROBRINE_MEDIUM = registerKey("ore_herobrine_medium");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_HEROBRINE_LARGE = registerKey("ore_herobrine_large");

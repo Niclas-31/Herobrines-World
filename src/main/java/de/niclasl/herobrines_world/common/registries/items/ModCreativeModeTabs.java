@@ -19,7 +19,7 @@ public class ModCreativeModeTabs {
 	public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TAB =
 			DeferredRegister.create(Registries.CREATIVE_MODE_TAB, HerobrinesWorld.MOD_ID);
 
-	public static void init() {
+	private static void init() {
 		CREATIVE_MODE_TAB.register("herobrine_building_blocks",
 						() -> CreativeModeTab.builder()
 										.icon(() -> new ItemStack(ModBlocks.BLUE_SANDSTONE))

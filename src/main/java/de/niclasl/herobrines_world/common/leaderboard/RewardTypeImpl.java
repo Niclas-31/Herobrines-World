@@ -26,7 +26,7 @@ public class RewardTypeImpl {
 
             if (existing.priority() == mode.priority()) {
                 throw new IllegalStateException(
-                        "Duplicate AccessMode priority "
+                        "Duplicate RewardType priority "
                                 + mode.priority()
                                 + " between "
                                 + existing.id()

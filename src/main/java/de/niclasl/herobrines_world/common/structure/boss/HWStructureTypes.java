@@ -9,14 +9,17 @@ import net.minecraft.resources.Identifier;
 public class HWStructureTypes {
     public static final VoxRegistry<StructureDefinition> STRUCTURES = new VoxRegistry<>();
 
+    public static final Identifier HEROBRINE_TEMPLE_ID = id("herobrine_temple");
+    public static final Identifier ENTITY_303_TEMPLE_ID = id("entity_303_temple");
+
     public static final StructureDefinition HEROBRINE_TEMPLE =
-            new StructureDefinition(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "herobrine_temple"), ModDimensions.HEROBRINE_REALM, true);
+            new StructureDefinition(HEROBRINE_TEMPLE_ID, ModDimensions.HEROBRINE_REALM, true);
     public static final StructureDefinition ENTITY_303_TEMPLE =
-            new StructureDefinition(Identifier.fromNamespaceAndPath(HerobrinesWorld.MOD_ID, "entity_303_temple"), ModDimensions.UNDERWORLD, true);
+            new StructureDefinition(ENTITY_303_TEMPLE_ID, ModDimensions.UNDERWORLD, true);
 
     public static void register() {
-        registerStructure(id("herobrine_temple"), HEROBRINE_TEMPLE);
-        registerStructure(id("entity_303_temple"), ENTITY_303_TEMPLE);
+        registerStructure(HEROBRINE_TEMPLE_ID, HEROBRINE_TEMPLE);
+        registerStructure(ENTITY_303_TEMPLE_ID, ENTITY_303_TEMPLE);
     }
 
     public static void registerStructure(Identifier id, StructureDefinition structure) {
