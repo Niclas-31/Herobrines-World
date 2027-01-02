@@ -10,7 +10,8 @@ featureFlags="META_INF/feature_flags.json"
 updateJSONURL="https://raw.githubusercontent.com/Niclas-31/Herobrines-World/main/updates.json"
 displayURL="https://github.com/Niclas-31/Herobrines-World"
 bannerFile="herobrines_world.png"
-credits="CREDITS.md"
+#credits=""
+issueTrackerURL="https://github.com/Niclas-31/Herobrines-World/issues"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
