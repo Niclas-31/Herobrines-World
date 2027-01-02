@@ -1,6 +1,7 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
+import de.niclasl.voxapi.herobrines_world.argument.types.NumberArgument;
 import de.niclasl.voxapi.herobrines_world.boss.Boss;
 import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
 import de.niclasl.voxapi.herobrines_world.boss.BossContext;
@@ -16,8 +17,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
-
 public class SummonAbility extends BossAbility {
 
     private static final int COOLDOWN = 200;
@@ -27,7 +26,7 @@ public class SummonAbility extends BossAbility {
     }
 
     @Override
-    public void execute(BossContext context, int amount, List<EntityType<?>> entities) {
+    public <I extends NumberArgument<?>> void execute(BossContext context, I amount, EntityType<?>... entities) {
         Level level = context.getLevel();
         Boss boss = context.getBoss();
         RandomSource random = level.getRandom();
@@ -41,7 +40,7 @@ public class SummonAbility extends BossAbility {
         }
 
         for (EntityType<?> type : entities) {
-            for (int i = 0; i < amount; i++) {
+            for (int i = 0; i < amount.getValue().intValue(); i++) {
                 Mob mob = (Mob) type.create(level, EntitySpawnReason.MOB_SUMMONED);
                 if (mob == null) return;
 

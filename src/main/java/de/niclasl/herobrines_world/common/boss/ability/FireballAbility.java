@@ -1,9 +1,11 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
+import de.niclasl.voxapi.herobrines_world.argument.types.NumberArgument;
 import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
 import de.niclasl.voxapi.herobrines_world.boss.BossContext;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
@@ -20,7 +22,7 @@ public class FireballAbility extends BossAbility {
     }
 
     @Override
-    public void execute(BossContext context, int amount) {
+    public <I extends NumberArgument<?>> void execute(BossContext context, I amount, EntityType<?>... entities) {
         Level level = context.getLevel();
         Monster boss = context.getBoss();
         LivingEntity target = boss.getTarget();
@@ -30,7 +32,7 @@ public class FireballAbility extends BossAbility {
             return;
         }
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < amount.getValue().intValue(); i++) {
             double dx = target.getX() - boss.getX() + (level.getRandom().nextDouble() - 0.5) * 2;
             double dy = target.getEyeY() - boss.getEyeY() + (level.getRandom().nextDouble() - 0.5) * 2;
             double dz = target.getZ() - boss.getZ() + (level.getRandom().nextDouble() - 0.5) * 2;

@@ -1,13 +1,12 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
+import de.niclasl.voxapi.herobrines_world.argument.types.NumberArgument;
 import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
 import de.niclasl.voxapi.herobrines_world.boss.BossContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
 
 public class HealingAbility extends BossAbility {
 
@@ -19,7 +18,7 @@ public class HealingAbility extends BossAbility {
   }
 
   @Override
-  public void execute(BossContext context, int amount) {
+  public <I extends NumberArgument<?>> void execute(BossContext context, I amount, EntityType<?>... entities) {
     var boss = context.getBoss();
 
     if (boss == null || !boss.isAlive()) {
@@ -33,7 +32,7 @@ public class HealingAbility extends BossAbility {
       context.setHealChargeTicks(remaining);
 
       if (remaining <= 0) {
-        float healAmount = boss.getMaxHealth() * (amount / 100.0F);
+        float healAmount = boss.getMaxHealth() * (amount.getValue().floatValue() / 100.0F);
 
         boss.heal(healAmount);
 
@@ -55,11 +54,6 @@ public class HealingAbility extends BossAbility {
 
     context.setHealing(true);
     context.setHealChargeTicks(CHARGE_TIME);
-  }
-
-  @Override
-  public void execute(BossContext context, int amount, List<EntityType<?>> entities) {
-    super.execute(context, amount, entities);
   }
 
   @Override

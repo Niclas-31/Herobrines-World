@@ -4,6 +4,7 @@ import de.niclasl.herobrines_world.common.boss.BossFightManager;
 import de.niclasl.herobrines_world.common.boss.ability.AbilityImpl;
 import de.niclasl.herobrines_world.common.boss.entity.type.BossTypeImpl;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
+import de.niclasl.voxapi.herobrines_world.argument.types.IntegerArgument;
 import de.niclasl.voxapi.herobrines_world.boss.*;
 import de.niclasl.voxapi.herobrines_world.event.BossDeathEvent;
 import net.minecraft.network.chat.Component;
@@ -266,18 +267,15 @@ public class Entity303 extends Boss {
 
     private void updateAbilities() {
         if (phase == BossPhase.PHASE_2 && minions.isEmpty()) {
-            List<EntityType<?>> entities = List.of(EntityTypes.WITHER_SKELETON, EntityTypes.PIGLIN);
-
-            AbilityImpl.SUMMON.execute(context, 2, entities);
+            AbilityImpl.SUMMON.execute(context, new IntegerArgument(2), EntityTypes.WITHER_SKELETON);
         }
 
         if (phase == BossPhase.PHASE_3) {
-            AbilityImpl.FIREBALL.execute(context, 3);
+            AbilityImpl.FIREBALL.execute(context, new IntegerArgument(3));
         }
 
         if (phase == BossPhase.PHASE_2 || phase == BossPhase.PHASE_3) {
-
-            AbilityImpl.HEALING.execute(context, 10);
+            AbilityImpl.HEALING.execute(context, new IntegerArgument(10));
         }
     }
 

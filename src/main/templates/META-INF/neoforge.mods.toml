@@ -9,8 +9,8 @@ displayName = "${mod_name}"
 featureFlags="META_INF/feature_flags.json"
 updateJSONURL="https://raw.githubusercontent.com/Niclas-31/Herobrines-World/main/updates.json"
 displayURL="https://github.com/Niclas-31/Herobrines-World"
-#logoFile="herobrines_world.png"
-#credits=""
+bannerFile="herobrines_world.png"
+credits="CREDITS.md"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
