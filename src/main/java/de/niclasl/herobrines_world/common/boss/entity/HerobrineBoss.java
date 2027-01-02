@@ -8,7 +8,8 @@ import de.niclasl.herobrines_world.common.registries.components.RelicData;
 import de.niclasl.herobrines_world.common.registries.entities.ModEntities;
 import de.niclasl.herobrines_world.common.registries.items.ModItems;
 import de.niclasl.herobrines_world.common.util.variables.MapVariables;
-import de.niclasl.voxapi.herobrines_world.argument.types.IntegerArgument;
+import de.niclasl.voxapi.argument.types.FloatArgument;
+import de.niclasl.voxapi.argument.types.IntegerArgument;
 import de.niclasl.voxapi.herobrines_world.boss.*;
 import de.niclasl.voxapi.herobrines_world.event.BossDeathEvent;
 import net.minecraft.network.chat.Component;
@@ -336,7 +337,7 @@ public class HerobrineBoss extends Boss {
 		}
 
 		if (phase == BossPhase.PHASE_2 || phase == BossPhase.PHASE_3) {
-			AbilityImpl.HEALING.execute(context, new IntegerArgument(10));
+			AbilityImpl.HEALING.execute(context, new FloatArgument(10F));
 		}
 	}
 

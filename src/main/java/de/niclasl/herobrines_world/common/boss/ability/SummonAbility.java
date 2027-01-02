@@ -1,7 +1,7 @@
 package de.niclasl.herobrines_world.common.boss.ability;
 
 import de.niclasl.herobrines_world.HerobrinesWorld;
-import de.niclasl.voxapi.herobrines_world.argument.types.NumberArgument;
+import de.niclasl.voxapi.argument.types.NumberArgument;
 import de.niclasl.voxapi.herobrines_world.boss.Boss;
 import de.niclasl.voxapi.herobrines_world.boss.BossAbility;
 import de.niclasl.voxapi.herobrines_world.boss.BossContext;
